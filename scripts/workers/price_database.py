@@ -185,7 +185,8 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
                 availability = normalize_availability(record.get("availability"))
                 upsert_listing_price(cur, product_id=product_id, shop_id=shop_id,
                     source_url=record["source_url"], price=value, currency=record["currency"],
-                    availability=availability, seen_at=started_at)
+                    availability=availability, seen_at=started_at,
+                    preserve_source_url=worker == "variaworld")
                 matched_keys.add(url_key(record["source_url"]))
                 stats["matched"] += 1
                 stats["updated"] += 1

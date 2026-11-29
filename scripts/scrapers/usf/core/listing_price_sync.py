@@ -518,7 +518,9 @@ def upsert_listing_price(
     availability: str,
     seen_at: datetime,
     preserve_availability: bool = False,
+    preserve_source_url: bool = False,
 ) -> tuple[bool, bool]:
+    stored_url = source_url if preserve_source_url else normalize_url(source_url)
     existing = get_existing_price(cur, product_id=product_id, shop_id=shop_id)
     inserted = existing is None
 
@@ -528,7 +530,7 @@ def upsert_listing_price(
             [
                 Decimal(str(existing["price"])).quantize(Decimal("0.01")) != price,
                 str(existing["currency"]) != currency,
-                normalize_url(str(existing["product_url"])) != normalize_url(source_url),
+                (str(existing["product_url"]) if preserve_source_url else normalize_url(str(existing["product_url"]))) != stored_url,
                 False if preserve_availability else str(existing["availability"]) != availability,
             ]
         )
@@ -557,7 +559,7 @@ def upsert_listing_price(
                 shop_id,
                 price,
                 currency,
-                normalize_url(source_url),
+                stored_url,
                 seen_at,
                 seen_at,
             ),
@@ -595,7 +597,7 @@ def upsert_listing_price(
             shop_id,
             price,
             currency,
-            normalize_url(source_url),
+            stored_url,
             availability,
             seen_at,
             seen_at,

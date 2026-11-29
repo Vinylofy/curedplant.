@@ -1,5 +1,8 @@
 import os
 import unittest
+from unittest.mock import Mock, patch
+from decimal import Decimal
+from datetime import datetime, timezone
 from uuid import uuid4
 
 import psycopg
@@ -11,6 +14,24 @@ from scripts.workers.price_database import _variaworld_stored_ean_matches, updat
 
 
 class StoredVariaworldEvidenceTests(unittest.TestCase):
+    def test_new_price_preserves_variaworld_identity_query(self):
+        from scripts.scrapers.usf.core.listing_price_sync import upsert_listing_price
+        cursor = Mock()
+        with patch('scripts.scrapers.usf.core.listing_price_sync.get_existing_price', return_value=None):
+            upsert_listing_price(cursor, product_id='product', shop_id='shop', source_url=NEW,
+                price=Decimal('32.00'), currency='EUR', availability='in_stock',
+                seen_at=datetime.now(timezone.utc), preserve_source_url=True)
+        self.assertEqual(cursor.execute.call_args.args[1][4], NEW)
+
+    def test_default_url_normalization_remains_unchanged(self):
+        from scripts.scrapers.usf.core.listing_price_sync import upsert_listing_price
+        cursor = Mock()
+        with patch('scripts.scrapers.usf.core.listing_price_sync.get_existing_price', return_value=None):
+            upsert_listing_price(cursor, product_id='product', shop_id='shop', source_url=NEW,
+                price=Decimal('32.00'), currency='EUR', availability='in_stock',
+                seen_at=datetime.now(timezone.utc))
+        self.assertNotIn('?', cursor.execute.call_args.args[1][4])
+
     class Cursor:
         def __init__(self, responses):
             self.responses = iter(responses)

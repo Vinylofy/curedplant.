@@ -13,7 +13,8 @@ SCHEMA = """
 create table public.shops(id uuid primary key default gen_random_uuid(),domain text unique);
 create table public.prices(product_id uuid default gen_random_uuid(),shop_id uuid,
  product_url text,price numeric,currency text default 'EUR',availability text default 'in_stock',
- last_seen_at timestamptz,updated_at timestamptz,is_active boolean default true,primary key(product_id,shop_id));
+ first_seen_at timestamptz,last_seen_at timestamptz,created_at timestamptz,
+ updated_at timestamptz,is_active boolean default true,primary key(product_id,shop_id));
 create table public.price_history(product_id uuid,shop_id uuid,price numeric,currency text,
  availability text,captured_at timestamptz,created_at timestamptz);
 """
@@ -113,7 +114,8 @@ class PriceDatabaseTests(unittest.TestCase):
                 conn.execute("insert into public.prices(shop_id,product_url,price) values (%s,%s,10)", (shop,url))
         records = [dict(r, source_url=url, shop_domain='variaworld.nl', price=value)
                    for r,url,value in zip(self.records(2),urls,['24.95','39.90'])]
-        stats = update_existing('variaworld', records, self.started)
+        with patch('scripts.workers.price_database._stored_ean_matches', return_value={}):
+            stats = update_existing('variaworld', records, self.started)
         self.assertEqual(stats['verified'], 2)
         with psycopg.connect(DSN) as conn:
             actual = conn.execute('select price from public.prices where shop_id=%s order by product_url', (shop,)).fetchall()
