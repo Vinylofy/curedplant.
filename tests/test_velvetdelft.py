@@ -20,6 +20,15 @@ def good():
     return shop.enrich(row,fixture('detail'))
 
 class SourceTests(unittest.TestCase):
+    def test_removed_seasonal_collection_does_not_block_core_genres(self):
+        html=''.join(f'<a href="/nl/pagina/{slug}">{slug}</a>' for slug in shop.GENRES+('vinyl-sale',))
+        routes=shop.initial_routes(html)
+        self.assertEqual(set(routes),set(shop.GENRES)|{'vinyl-sale'})
+        self.assertNotIn('national-album-day-2026',routes)
+    def test_missing_core_genre_still_fails_closed(self):
+        html=''.join(f'<a href="/nl/pagina/{slug}">{slug}</a>' for slug in shop.GENRES if slug!='jazz')
+        with self.assertRaisesRegex(ValueError,'Navigation routes missing: jazz'):
+            shop.initial_routes(html)
     def test_genres_and_barcode_verified_on_actual_detail(self):
         self.assertEqual(len(shop.GENRES),13)
         r=good();self.assertEqual(r['gtin14'],'08720589667907');self.assertEqual(r['price'],'19.99');self.assertEqual(r['ean_status'],'verified')

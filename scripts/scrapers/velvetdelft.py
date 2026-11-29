@@ -235,10 +235,10 @@ def enrich(row,html):
 
 def initial_routes(home):
     soup=BeautifulSoup(home,'html.parser');known={urlsplit(urljoin(BASE,a['href'])).path for a in soup.select('a[href]')}
-    mandatory=GENRES+COLLECTIONS
-    missing=[slug for slug in mandatory if '/nl/pagina/'+slug not in known]
+    missing=[slug for slug in GENRES if '/nl/pagina/'+slug not in known]
     if missing:raise ValueError('Navigation routes missing: '+','.join(missing))
-    return {slug:BASE+'/nl/pagina/'+slug for slug in mandatory}
+    routes=GENRES+tuple(slug for slug in COLLECTIONS if '/nl/pagina/'+slug in known)
+    return {slug:BASE+'/nl/pagina/'+slug for slug in routes}
 
 
 def collect(mode='discovery',state_path='output/velvetdelft/state.json',max_pages=25,detail_limit=100,transport=None,refresh=False,automatic=False,max_seconds=4200,extra_initial=False):
@@ -259,6 +259,10 @@ def collect(mode='discovery',state_path='output/velvetdelft/state.json',max_page
                 state['categories']={};state['listing_cycle_started_at']=now()
             state['cycle_mode']=mode
             home_html=client.get(BASE+'/nl');routes=initial_routes(home_html);routes={'home':BASE+'/nl',**routes}
+            # Campaigns can disappear between resumed runs; preserve product
+            # records, but do not leave a vanished campaign pending forever.
+            for category in COLLECTIONS:
+                if category not in routes:state['categories'].pop(category,None)
             for category,url in routes.items():
                 progress=state['categories'].setdefault(category,{'next':url,'pages':[],'seen_ids':[],'complete':False})
                 if category=='home' and not progress['next']:progress['complete']=True
