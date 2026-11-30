@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "topnotch",
   "cursor": {
-    "page": 14,
+    "page": 1,
     "seed": 0,
-    "signature": "9058c1f4a151c28effc92de5286af7a76ac148f15e12365b3d68fbb1f01287bf"
+    "exhausted": true,
+    "exhausted_on": "2026-11-30"
   },
   "budget": {
     "date": "2026-11-30",
