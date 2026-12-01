@@ -2,9 +2,9 @@
   "version": 1,
   "shop": "myrecordstore",
   "cursor": {
-    "page": 8,
+    "page": 9,
     "seed": 0,
-    "signature": "64c7f333d00aa63df498f52ae3e4cda9e115484f5f8436e7c33a5a102c98eb8f"
+    "signature": "e99786fd86e6d7d0d7f4036b58b18d8132e51204c38bd86bcef1d2792eea8b57"
   },
   "budget": {
     "date": "2026-12-01",
