@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "platenzaak",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-11-24"
+    "signature": "6ed046da965e45486d470b58fdd5081283254ee8b447c7f2251abb731f471db6"
   },
   "budget": {
     "date": "2026-12-01",
