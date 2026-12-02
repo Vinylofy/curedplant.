@@ -9,18 +9,18 @@
   },
   "budget": {
     "date": "2026-12-03",
-    "reserved": 100
+    "reserved": 87
   },
   "last_result": {
-    "day": "2026-12-01",
-    "attempted": 19,
-    "details_started": 19,
-    "valid_eans": 16,
+    "day": "2026-12-03",
+    "attempted": 87,
+    "details_started": 87,
+    "valid_eans": 87,
     "missing_ean": 0,
     "unavailable": 0,
     "excluded_non_vinyl": 0,
-    "technical_errors": 3,
-    "status": "red",
+    "technical_errors": 0,
+    "status": "green",
     "outcome": "completed"
   }
 }
