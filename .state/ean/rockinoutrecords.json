@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "rockinoutrecords",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-11-30"
+    "signature": "fb1feca331294a0fc059094475569eb9eb2a4905f0c6be7ff106f1f128441983"
   },
   "budget": {
     "date": "2026-12-07",
