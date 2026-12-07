@@ -116,6 +116,28 @@ def likely_product_container(anchor):
 
     return anchor.parent or anchor
 
+
+def listing_is_last_page(html: str, *, section: str, page: int) -> bool:
+    """Use Sounds' explicit pagination; missing or inconsistent markers fail closed."""
+    soup = BeautifulSoup(html, "html.parser")
+    pagination = soup.select_one(".pagination-box ul.pagination")
+    if pagination is None:
+        return False
+    current = pagination.select("li.current")
+    if len(current) != 1 or current[0].get_text(" ", strip=True) != str(page):
+        raise ValueError(f"Unexpected pagination current page for {section} page {page}")
+    next_items = [li for li in pagination.select("li") if "volgende" in li.get_text(" ", strip=True).lower()]
+    if len(next_items) != 1:
+        raise ValueError(f"Missing or ambiguous next-page control for {section} page {page}")
+    next_item = next_items[0]
+    if "unavailable" in next_item.get("class", []):
+        return True
+    next_link = next_item.find("a", href=True)
+    expected = f"/{section}/{page + 1}/lp/all"
+    if not next_link or next_link["href"] != expected:
+        raise ValueError(f"Unexpected next-page link for {section} page {page}")
+    return False
+
 def parse_listing_page(
     html: str,
     *,
@@ -359,6 +381,9 @@ def main() -> int:
             all_offers.extend(offers)
 
             pages_done += 1
+            if listing_is_last_page(response.text, section=section, page=page):
+                print(f"[LISTING-REFRESH] section={section} page={page} confirmed last page.", flush=True)
+                break
             page += 1
 
             if args.max_pages == 0 or pages_done < args.max_pages:
