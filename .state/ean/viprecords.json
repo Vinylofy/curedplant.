@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "viprecords",
   "cursor": {
-    "page": 48,
+    "page": 1,
     "seed": 0,
-    "signature": "0e0cd2d4978d3d799676890a32cbbff4b1c8aafb173b09d8985ebc076fa08b24"
+    "exhausted": true,
+    "exhausted_on": "2026-12-08"
   },
   "budget": {
     "date": "2026-12-08",
