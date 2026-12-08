@@ -8,10 +8,10 @@
   },
   "budget": {
     "date": "2026-12-08",
-    "reserved": 20000
+    "reserved": 1000
   },
   "last_result": {
-    "day": "2026-12-07",
+    "day": "2026-12-08",
     "attempted": 1000,
     "details_started": 1000,
     "valid_eans": 1000,
