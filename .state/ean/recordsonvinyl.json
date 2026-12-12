@@ -10,12 +10,12 @@
     "reserved": 100
   },
   "last_result": {
-    "day": "2026-12-11",
+    "day": "2026-12-12",
     "attempted": 100,
     "details_started": 100,
-    "valid_eans": 77,
+    "valid_eans": 65,
     "missing_ean": 0,
-    "unavailable": 23,
+    "unavailable": 35,
     "excluded_non_vinyl": 0,
     "technical_errors": 0,
     "status": "green",
