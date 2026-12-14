@@ -1,6 +1,8 @@
 name: Curedplant | 3345 | Verified price recovery
 
 on:
+  schedule:
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -11,6 +13,11 @@ on:
         description: Refresh the confirmed existing offers
         default: false
         type: boolean
+      page:
+        description: Listing page
+        default: "1"
+        type: choice
+        options: ["1", "2", "3"]
 
 permissions:
   contents: read
@@ -22,7 +29,7 @@ concurrency:
 jobs:
   recovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,10 +41,16 @@ jobs:
       - name: Validate variant and refresh confirmed prices
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          RECORD_LIMIT: ${{ inputs.limit }}
-          WRITE_ENABLED: ${{ inputs.write }}
+          RECORD_LIMIT: ${{ inputs.limit || '20' }}
+          WRITE_ENABLED: ${{ github.event_name == 'schedule' || inputs.write }}
+          LISTING_PAGE: ${{ inputs.page || '1' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           args=(--limit "$RECORD_LIMIT")
           if [ "$WRITE_ENABLED" = "true" ]; then args+=(--write); fi
-          python -u -m scripts.workers.restore_shop3345_prices "${args[@]}"
+          pages=("$LISTING_PAGE")
+          if [ "$EVENT_NAME" = "schedule" ]; then pages=(1 2 3); fi
+          for page in "${pages[@]}"; do
+            python -u -m scripts.workers.restore_shop3345_prices "${args[@]}" --page "$page"
+          done
