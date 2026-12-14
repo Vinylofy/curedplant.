@@ -17,7 +17,7 @@ on:
         description: Listing page
         default: "1"
         type: choice
-        options: ["1", "2", "3"]
+        options: ["1", "2", "3", "all"]
 
 permissions:
   contents: read
@@ -50,7 +50,7 @@ jobs:
           args=(--limit "$RECORD_LIMIT")
           if [ "$WRITE_ENABLED" = "true" ]; then args+=(--write); fi
           pages=("$LISTING_PAGE")
-          if [ "$EVENT_NAME" = "schedule" ]; then pages=(1 2 3); fi
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$LISTING_PAGE" = "all" ]; then pages=(1 2 3); fi
           for page in "${pages[@]}"; do
             python -u -m scripts.workers.restore_shop3345_prices "${args[@]}" --page "$page"
           done
