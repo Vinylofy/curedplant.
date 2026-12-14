@@ -255,7 +255,11 @@ def extract_ean(
     ):
         return None
 
-    product = response.json()
+    return variant_ean(response.json(), source_url, listing_payload)
+
+
+def variant_ean(product: Any, source_url: str, listing_payload: dict[str, Any]) -> str | None:
+    expected = urlparse(product_json_url(source_url))
     handle = expected.path.rsplit("/", 1)[-1].removesuffix(".js")
     if not isinstance(product, dict) or product.get("handle") != handle:
         return None
