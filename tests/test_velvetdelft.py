@@ -20,6 +20,53 @@ def good():
     return shop.enrich(row,fixture('detail'))
 
 class SourceTests(unittest.TestCase):
+    def test_price_cycle_restarts_after_error_or_old_checkpoint(self):
+        at=datetime(2026,12,14,12,tzinfo=timezone.utc)
+        state={'cycle_mode':'prices','listing_cycle_started_at':(at-timedelta(hours=1)).isoformat(),'categories':{'jazz':{'next':'page-2'}}}
+        self.assertFalse(shop.restart_price_cycle(state,None,at))
+        self.assertTrue(shop.restart_price_cycle(state,'Duplicate/repeated releases within category pagination',at))
+        state['listing_cycle_started_at']=(at-timedelta(hours=12)).isoformat()
+        self.assertTrue(shop.restart_price_cycle(state,None,at))
+        for value in ('','bad','2026-12-14T01:00:00'):
+            state['listing_cycle_started_at']=value
+            self.assertTrue(shop.restart_price_cycle(state,None,at))
+
+    def test_failed_price_checkpoint_restarts_but_retains_ean_and_product_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'state.json'; r=good()
+            state={'version':1,'shop_id':'velvetdelft','records':{r['source_product_id']:r},
+                   'categories':{'speciale-uitgaven':{'next':'old-page-2','pages':[{}],'seen_ids':['old']}},
+                   'requests':[],'cycle_mode':'prices','listing_cycle_started_at':shop.now(),
+                   'error':'Duplicate/repeated releases within category pagination',
+                   'database':{'processed_detail_at':{r['source_product_id']:r['detail_observed_at']}}}
+            shop.save(p,state)
+            client=Mock(requests=[]);client.get.side_effect=RuntimeError('test stop')
+            with self.assertRaisesRegex(RuntimeError,'test stop'):
+                shop.collect('prices',p,transport=client)
+            saved=json.loads(p.read_text())
+            self.assertEqual(saved['categories'],{})
+            self.assertEqual(saved['records'][r['source_product_id']]['gtin14'],r['gtin14'])
+            self.assertEqual(saved['database'],state['database'])
+            self.assertNotEqual(saved['listing_cycle_started_at'],state['listing_cycle_started_at'])
+
+    def test_repeated_fresh_page_still_stops_the_price_run(self):
+        original=shop.parse_listing
+        def parse(html,url):
+            if url.endswith('prog?page=2'):
+                result=original(html,shop.BASE+'/nl/pagina/prog')
+                result['pagination']['page']=2
+                return result
+            return original(html,url)
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'state.json'
+            client=Mock(requests=[])
+            client.get.side_effect=lambda url:fixture('home') if url==shop.BASE+'/nl' else fixture('controls-prog')
+            client.post_listing.return_value=fixture('filtered-prog-1')
+            with patch('scripts.scrapers.velvetdelft.initial_routes',return_value={'prog':shop.BASE+'/nl/pagina/prog'}), patch('scripts.scrapers.velvetdelft.parse_listing',side_effect=parse):
+                with self.assertRaisesRegex(ValueError,'Duplicate/repeated'):
+                    shop.collect('prices',p,max_pages=3,transport=client)
+            self.assertIn('Duplicate/repeated',json.loads(p.read_text())['error'])
+
     def test_removed_seasonal_collection_does_not_block_core_genres(self):
         html=''.join(f'<a href="/nl/pagina/{slug}">{slug}</a>' for slug in shop.GENRES+('vinyl-sale',))
         routes=shop.initial_routes(html)

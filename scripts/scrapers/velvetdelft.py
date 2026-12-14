@@ -18,6 +18,7 @@ from scripts.importers.common import strict_normalize_gtin
 BASE = 'https://www.velvetdelft.nl'
 SHOP_ID = 'velvetdelft'
 DETAIL_REVISION = 'velvetdelft-detail-v1'
+PRICE_CYCLE_MAX_AGE = timedelta(hours=12)
 USER_AGENT = 'VinylofyVelvetDelftResearch/1.0'
 GENRES = ('countryblues','danceelektronisch','heavy-metal','hip-hop','jazz','kpop','nederlands','poprock','prog','reggae','soulrnb','soundtracks','wereld')
 # Verified against the current Jazz / Sale controls (see source proof).
@@ -241,9 +242,26 @@ def initial_routes(home):
     return {slug:BASE+'/nl/pagina/'+slug for slug in routes}
 
 
+def restart_price_cycle(state, previous_error, current_time):
+    """Keep short interrupted cycles resumable, but never replay a failed or stale traversal."""
+    if state.get('cycle_mode') != 'prices' or previous_error:
+        return True
+    if not any(category.get('next') for category in state.get('categories', {}).values()):
+        return True
+    try:
+        started = datetime.fromisoformat(state.get('listing_cycle_started_at', ''))
+        if started.tzinfo is None:
+            return True
+        age = current_time - started
+        return age < timedelta(0) or age >= PRICE_CYCLE_MAX_AGE
+    except (TypeError, ValueError):
+        return True
+
+
 def collect(mode='discovery',state_path='output/velvetdelft/state.json',max_pages=25,detail_limit=100,transport=None,refresh=False,automatic=False,max_seconds=4200,extra_initial=False):
     path=Path(state_path);state=json.loads(path.read_text()) if path.exists() else {'version':1,'shop_id':SHOP_ID,'records':{},'categories':{},'requests':[]}
     if state.get('shop_id')!=SHOP_ID or state.get('version')!=1:raise ValueError('Wrong checkpoint')
+    previous_error=state.get('error')
     client=transport;state['error']=None;processed=0;checks=0;phase=None;started=time.monotonic()
     if extra_initial:automatic=True
     if automatic and mode!='details':raise ValueError('Automatic budget is EAN-only')
@@ -255,7 +273,7 @@ def collect(mode='discovery',state_path='output/velvetdelft/state.json',max_page
         if client is None:client=Transport()
         if mode in ('discovery','prices'):
             if refresh and mode!='prices':state['categories']={}
-            if mode=='prices' and (state.get('cycle_mode')!='prices' or not any(c.get('next') for c in state['categories'].values())):
+            if mode=='prices' and restart_price_cycle(state,previous_error,datetime.now(timezone.utc)):
                 state['categories']={};state['listing_cycle_started_at']=now()
             state['cycle_mode']=mode
             home_html=client.get(BASE+'/nl');routes=initial_routes(home_html);routes={'home':BASE+'/nl',**routes}
