@@ -291,6 +291,15 @@ class EanSource:
                   "is_secondhand": str(payload.get("is_secondhand", "false")).lower() in {"true", "yes", "ja", "1"}}
         if shop == "fiftiesstore":
             result["ean_parser_version"] = 2
+        if shop == "shop3345":
+            native = module("usf.jobs.detail_shop3345")
+            response = self.get(native.product_json_url(url))
+            ean = native.extract_ean(response, url, payload)
+            if ean and not title:
+                result["title"] = response.json().get("title")
+            return {**result, "ean": ean, "detail_url": response.url,
+                    "detail_sha256": hashlib.sha256(response.content).hexdigest(),
+                    "issue": None if ean else "missing_or_ambiguous_variant_gtin"}
         if shop in {"everythingjazz", "atthemovies", "recordsonvinyl", "discords"}:
             detail_url = url.rstrip("/") + ".js"
             if shop == "recordsonvinyl":
@@ -409,8 +418,6 @@ class EanSource:
                 elif shop == "myrecordstore":
                     native = module("usf.jobs.detail_myrecordstore")
                     raw = native.extract_ean(soup, native.clean(soup.get_text(" ", strip=True)))
-                elif shop == "shop3345":
-                    raw = module("usf.jobs.detail_shop3345").extract_ean(html, url)
                 elif shop == "soundshaarlem":
                     native = module("usf.jobs.detail_soundshaarlem")
                     parsed = native.parse_product_page(html, url, payload)

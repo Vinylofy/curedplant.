@@ -7,12 +7,13 @@ import re
 import time
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 from psycopg.rows import dict_row
 
+from scripts.importers.common import strict_normalize_gtin
 from scripts.scrapers.usf.core.db import db_connection
 from scripts.scrapers.usf.core.link_registry import (
     insert_raw_shop_scrape,
@@ -232,41 +233,52 @@ def get_listing_availability(row: dict[str, Any]) -> str:
     return normalize_availability(payload.get("availability"))
 
 
-def extract_ean_from_url(source_url: str) -> str | None:
-    slug = urlparse(source_url).path.strip("/").split("/")[-1]
-    for match in re.finditer(r"(\d{12,14})", slug):
-        ean = normalize_ean(match.group(1))
-        if ean:
-            return ean
-    return None
+def product_json_url(source_url: str) -> str:
+    url = urlparse(source_url)
+    match = re.fullmatch(r"(?:/collections/[a-zA-Z0-9-]+)?/products/([a-zA-Z0-9-]+)/?", url.path)
+    if url.scheme != "https" or url.netloc not in {"3345.nl", "www.3345.nl"} or not match:
+        raise ValueError("Invalid 3345 product URL")
+    return f"{BASE_URL}/products/{match.group(1)}.js"
 
 
-def extract_ean(html: str, source_url: str) -> str | None:
-    patterns = [
-        r'\bBarcode\b\s*:?\s*(\d{8,14})\b',
-        r'"barcode"\s*:\s*"(\d{8,14})"',
-        r'"gtin(?:8|12|13|14)?"\s*:\s*"(\d{8,14})"',
-        r'\b(?:EAN|GTIN|Barcode|Streepjescode)\D{0,80}(\d{8,14})\b',
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, html, flags=re.IGNORECASE | re.DOTALL)
-        if match:
-            ean = normalize_ean(match.group(1))
-            if ean:
-                return ean
+def extract_ean(
+    response: requests.Response,
+    source_url: str,
+    listing_payload: dict[str, Any],
+) -> str | None:
+    expected = urlparse(product_json_url(source_url))
+    actual = urlparse(response.url)
+    if (
+        actual.scheme != expected.scheme
+        or actual.netloc.removeprefix("www.") != expected.netloc
+        or actual.path != expected.path
+    ):
+        return None
 
-    ean_from_url = extract_ean_from_url(source_url)
-    if ean_from_url:
-        return ean_from_url
+    product = response.json()
+    handle = expected.path.rsplit("/", 1)[-1].removesuffix(".js")
+    if not isinstance(product, dict) or product.get("handle") != handle:
+        return None
 
-    # Sounds Venlo detail pages often show the barcode as an unlabeled numeric
-    # metadata line. Prefer 12-14 digit candidates and ignore shorter product IDs.
-    candidates = []
-    for match in re.finditer(r"\b(\d{12,14})\b", html):
-        ean = normalize_ean(match.group(1))
-        if ean and ean not in candidates:
-            candidates.append(ean)
-    return candidates[0] if candidates else None
+    selected_ids = set(parse_qs(urlparse(source_url).query, keep_blank_values=True).get("variant", []))
+    selected_ids.update(
+        str(listing_payload[field])
+        for field in ("variant_id", "shopify_variant_id")
+        if listing_payload.get(field) not in (None, "")
+    )
+    if len(selected_ids) > 1 or any(not re.fullmatch(r"[0-9]+", value) for value in selected_ids):
+        return None
+
+    variants = product.get("variants")
+    if not isinstance(variants, list) or not all(isinstance(variant, dict) for variant in variants):
+        return None
+    if selected_ids:
+        variants = [variant for variant in variants if str(variant.get("id")) in selected_ids]
+    if len(variants) != 1 or not re.fullmatch(r"[0-9]+", str(variants[0].get("id", ""))):
+        return None
+
+    barcode = str(variants[0].get("barcode") or "").strip()
+    return strict_normalize_gtin(barcode) if re.fullmatch(r"[0-9]+", barcode) else None
 
 
 def extract_image_url(html: str) -> str | None:
@@ -445,7 +457,21 @@ def main() -> int:
             continue
 
         html = response.text
-        ean_raw = extract_ean(html, source_url)
+        try:
+            catalogue = session.get(product_json_url(source_url), timeout=30)
+            catalogue.raise_for_status()
+            ean_raw = extract_ean(catalogue, link["source_url"], listing_payload)
+        except requests.HTTPError as exc:
+            errors += 1
+            if exc.response is not None and exc.response.status_code in {403, 429}:
+                print("[DETAIL][WARN] catalogue blocked, stopping safely.", flush=True)
+                break
+            skipped += 1
+            continue
+        except (requests.RequestException, ValueError):
+            errors += 1
+            skipped += 1
+            continue
         fetched += 1
         ean_hits += bool(ean_raw)
         metadata = extract_detail_metadata(html)

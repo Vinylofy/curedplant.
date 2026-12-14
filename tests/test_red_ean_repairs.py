@@ -8,7 +8,8 @@ from bs4 import BeautifulSoup
 from scripts.workers.run_ean_detail import command_for, preflight_command
 from scripts.scrapers.usf.jobs import detail_shop3345, detail_soundsvenlo
 from scripts.scrapers.usf.jobs.refresh_myrecordstore_listing_prices import extract_listing_card_prices
-from scripts.scrapers.usf.jobs.live_detail_pilot import discover
+from scripts.scrapers.usf.jobs.live_detail_pilot import discover, parse
+from scripts.workers.ean_sources import EanSource
 
 
 class RedRepairsTests(unittest.TestCase):
@@ -39,7 +40,9 @@ class RedRepairsTests(unittest.TestCase):
         self.assertIn('--register-only', preflight_command('soundshaarlem', 25, True))
 
     def run_native(self, module, write=False):
-        row = {'id': 'link-1', 'source_url': module.BASE_URL + '/product/',
+        is_3345 = module is detail_shop3345
+        path = '/products/album' if is_3345 else '/product/'
+        row = {'id': 'link-1', 'source_url': module.BASE_URL + path,
                'payload': {'availability': 'in_stock', 'price': '27.99', 'title': 'Album'}}
         response = Mock(status_code=200, text='<h1>Album</h1><p>EAN 8719262044807</p>')
         response.raise_for_status.return_value = None
@@ -48,7 +51,12 @@ class RedRepairsTests(unittest.TestCase):
             session = stack.enter_context(patch.object(module, 'SoundsVenloSession')) if module is detail_soundsvenlo else stack.enter_context(patch.object(module.requests, 'Session'))
             if module is detail_soundsvenlo:
                 session.return_value.__enter__.return_value = session.return_value
-            session.return_value.get.return_value = response
+            if is_3345:
+                catalogue = Mock(url=module.BASE_URL + '/products/album.js')
+                catalogue.json.return_value = {'handle': 'album', 'variants': [{'id': 42, 'barcode': '8719262044807'}]}
+                session.return_value.get.side_effect = [response, catalogue]
+            else:
+                session.return_value.get.return_value = response
             insert = stack.enter_context(patch.object(module, 'insert_raw_shop_scrape', return_value='raw-1'))
             mark = stack.enter_context(patch.object(module, 'mark_detail_scraped'))
             if module is detail_shop3345:
@@ -56,7 +64,7 @@ class RedRepairsTests(unittest.TestCase):
             stack.enter_context(patch('sys.argv', ['worker', '--limit', '1', '--sleep', '0'] + (['--write'] if write else [])))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
             self.assertEqual(module.main(), 0)
-            session.return_value.get.assert_called_once()
+            self.assertEqual(session.return_value.get.call_count, 2 if is_3345 else 1)
             if not write:
                 insert.assert_not_called()
                 mark.assert_not_called()
@@ -72,6 +80,62 @@ class RedRepairsTests(unittest.TestCase):
         insert = self.run_native(detail_shop3345, write=True)
         self.assertIsNone(insert.call_args.kwargs['price_raw'])
         self.assertIsNone(insert.call_args.kwargs['availability_raw'])
+        self.assertEqual(insert.call_args.kwargs['ean_raw'], '08719262044807')
+
+    def test_shop3345_only_reads_barcode_of_selected_variant(self):
+        source_url = 'https://3345.nl/products/album'
+        response = Mock(url=source_url + '.js')
+        response.json.return_value = {
+            'handle': 'album',
+            'variants': [
+                {'id': 40333361446971, 'barcode': None, 'sku': '8719262044807'},
+                {'id': 42, 'barcode': '8719262044807'},
+            ],
+        }
+        cases = [
+            ('', {}, None),
+            ('?variant=40333361446971', {}, None),
+            ('?variant=42', {}, '08719262044807'),
+            ('', {'variant_id': 42}, '08719262044807'),
+            ('?variant=42', {'shopify_variant_id': 40333361446971}, None),
+            ('?variant=999', {}, None),
+            ('?variant=', {'variant_id': 42}, None),
+        ]
+        for suffix, payload, expected in cases:
+            with self.subTest(suffix=suffix, payload=payload):
+                self.assertEqual(detail_shop3345.extract_ean(response, source_url + suffix, payload), expected)
+
+    def test_shop3345_rejects_bad_barcode_and_wrong_product(self):
+        source_url = 'https://3345.nl/products/album'
+        response = Mock(url=source_url + '.js')
+        product = {'handle': 'album', 'variants': [{'id': 42, 'barcode': '8719262044808'}]}
+        response.json.return_value = product
+        self.assertIsNone(detail_shop3345.extract_ean(response, source_url, {}))
+        product['variants'][0]['barcode'] = '8719262044807'
+        product['handle'] = 'other-record'
+        self.assertIsNone(detail_shop3345.extract_ean(response, source_url, {}))
+        product['handle'] = 'album'
+        response.url = 'https://example.org/products/album.js'
+        self.assertIsNone(detail_shop3345.extract_ean(response, source_url, {}))
+
+    def test_shop3345_detail_entrypoints_use_product_json(self):
+        source_url = 'https://3345.nl/products/album'
+        catalogue_url = source_url + '.js'
+        response = Mock(url=catalogue_url, content=b'catalogue')
+        response.json.return_value = {'handle': 'album', 'title': 'Album LP', 'variants': [
+            {'id': 42, 'barcode': '8719262044807'},
+            {'id': 43, 'barcode': '5055869552431'},
+        ]}
+        row = {'source_url': source_url + '?variant=42', 'payload': {}}
+        with EanSource('shop3345').session as session:
+            with patch('scripts.scrapers.usf.jobs.live_detail_pilot.get', return_value=response) as get:
+                self.assertEqual(parse('shop3345', session, row), ('08719262044807', 'Album LP', None))
+                get.assert_called_once_with(session, catalogue_url)
+        source = EanSource('shop3345')
+        self.addCleanup(source.close)
+        with patch.object(source, 'get', return_value=response) as get:
+            self.assertEqual(source.detail(row)['ean'], '08719262044807')
+            get.assert_called_once_with(catalogue_url)
 
 
 if __name__ == '__main__':

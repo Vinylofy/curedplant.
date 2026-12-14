@@ -169,6 +169,12 @@ def parse(shop, session, row):
         data = get(session, source.product_js_url(url)).json()
         parsed = source.parse_detail(link=row, payload=data, detail_url=source.product_js_url(url))
         return parsed["ean_raw"], parsed["title_raw"], parsed["payload"].get("detail_issue")
+    if shop == "shop3345":
+        from scripts.scrapers.usf.jobs import detail_shop3345 as source
+        response = get(session, source.product_json_url(url))
+        ean = source.extract_ean(response, url, payload)
+        title = payload.get("title") or (response.json().get("title") if ean else None)
+        return ean, title, None if ean else "missing_or_ambiguous_variant_gtin"
     if shop == "cdhal":
         from scripts.scrapers.usf.jobs import detail_cdhal as source
         response = get_with_browser(session, url, timeout=(10, 30))
@@ -200,15 +206,11 @@ def parse(shop, session, row):
         from scripts.scrapers.usf.jobs import detail_soundshaarlem as source
         detail = source.parse_product_page(html, url, payload)
         return detail["ean_raw"], source.title_raw_from_detail(detail, payload), None
-    if shop in {"soundsvenlo", "shop3345"}:
-        if shop == "soundsvenlo":
-            from scripts.scrapers.usf.jobs import detail_soundsvenlo as source
-            evidence = source.ean_evidence(html, url)
-            row['detail_evidence'] = evidence
-            return evidence['ean'], source.build_title_raw(payload, html), evidence['issue']
-        else:
-            from scripts.scrapers.usf.jobs import detail_shop3345 as source
-        return source.extract_ean(html, url), source.build_title_raw(payload, html), None
+    if shop == "soundsvenlo":
+        from scripts.scrapers.usf.jobs import detail_soundsvenlo as source
+        evidence = source.ean_evidence(html, url)
+        row['detail_evidence'] = evidence
+        return evidence['ean'], source.build_title_raw(payload, html), evidence['issue']
     if shop == "dgmoutlet":
         soup = BeautifulSoup(html, "html.parser")
         values = [node.get("content") for node in soup.select('[itemprop^="gtin"][content]')]
