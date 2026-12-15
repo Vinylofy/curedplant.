@@ -2,11 +2,9 @@
   "version": 1,
   "shop": "blackvinyl",
   "cursor": {
-    "page": 4,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "signature": "ed9a6ba943b0e68a7c81086ff6513fb67d474df3049173bf339a05eef6cba669",
-    "exhausted_on": "2026-12-08"
+    "signature": "b4e33005a45b6becb2cfe0c8358ad9d8b00d433e402fa4a0a546461727cf1213"
   },
   "budget": {
     "date": "2026-12-15",
