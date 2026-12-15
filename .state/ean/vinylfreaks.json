@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "vinylfreaks",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-08"
+    "signature": "4e2244eaec975460e9604cd23eda659c5a2adcff31e964fc31302d7274cd5f34"
   },
   "budget": {
     "date": "2026-12-15",
