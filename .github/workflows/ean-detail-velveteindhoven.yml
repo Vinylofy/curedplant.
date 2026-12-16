@@ -1,0 +1,30 @@
+name: "Curedplant | EAN/detail | Velvet Eindhoven"
+run-name: "EAN | Velvet Eindhoven | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }} | limit=${{ github.event_name == 'schedule' && '500' || inputs.limit }}"
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum new product detail checks today (1–500); cursor resumes next run"
+        required: true
+        default: "500"
+        type: string
+      write:
+        description: "Save verified EAN metadata and progress; never writes prices"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_daily-ean-worker.yml
+    with:
+      worker: velveteindhoven
+      limit: ${{ github.event_name == 'schedule' && '500' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+    secrets: inherit

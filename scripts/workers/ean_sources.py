@@ -23,7 +23,7 @@ BLOCKED = {"northendhaarlem", "soundsvenlo"}
 LEGACY = {"atthemovies", "bestkeptrecords", "blackvinyl", "getbackmusic", "rockinoutrecords",
           "topnotch", "vinyleers", "vinylfreaks", "viprecords", "suburban", "recordsonvinyl", "platomania"}
 REVIEWED = {"cdhal", "colouredvinyl", "dgmoutlet", "everythingjazz", "fiftiesstore",
-            "myrecordstore", "shop3345", "soundshaarlem", "discords", "basvinyl"}
+            "myrecordstore", "shop3345", "soundshaarlem", "discords", "basvinyl", "velveteindhoven"}
 GREEN = tuple(sorted(LEGACY | REVIEWED | {"bobsvinyl", "platenzaak", "sounds", "variaworld", "imusic", "jpc"}))
 PILOT = {"musiconvinyl"}  # Manual only until the live no-write pilot is verified.
 
@@ -53,6 +53,8 @@ class EanSource:
     def _session(self):
         if self.shop == "basvinyl":
             return module("basvinyl").make_session()
+        if self.shop == "velveteindhoven":
+            return module("velveteindhoven").make_session()
         if self.shop == "musiconvinyl":
             return module("musiconvinyl").make_session()
         if self.shop == "bobsvinyl":
@@ -76,8 +78,22 @@ class EanSource:
         return session
 
     def get(self, url):
+        if self.shop == "velveteindhoven" and not hasattr(self, "velveteindhoven_robots"):
+            source = module("velveteindhoven")
+            robots = self.session.get(source.BASE_URL + "/robots.txt", timeout=(10, 30), allow_redirects=False)
+            robots.raise_for_status()
+            self.velveteindhoven_robots = robots.text
+            self.events.append({"url": robots.url, "status": robots.status_code,
+                                "sha256": hashlib.sha256(robots.content).hexdigest()})
+            self.last_request = time.monotonic()
+        if self.shop == "velveteindhoven":
+            source = module("velveteindhoven")
+            source.safe_url(url)
+            if not source.url_allowed(self.velveteindhoven_robots, url):
+                raise RuntimeError("robots.txt disallows " + url)
         if self.last_request is not None:
-            delay = (30.0 if self.shop == 'musiconvinyl' and '/products.json?' in url
+            delay = (3.0 if self.shop == "velveteindhoven"
+                     else 30.0 if self.shop == 'musiconvinyl' and '/products.json?' in url
                      else 3.0 if self.shop == 'musiconvinyl' else 2.0 if self.shop == "cdhal"
                      else 0.25 if self.shop == "discords" else 1.0)
             remaining = delay - (time.monotonic() - self.last_request)
@@ -98,6 +114,25 @@ class EanSource:
             response = module("usf.jobs.detail_cdhal").request_detail_page(self.session, url, max_attempts=2)
         self.events.append({"url": url, "status": response.status_code,
                             "sha256": hashlib.sha256(response.content).hexdigest()})
+        response.raise_for_status()
+        return response
+
+    def post(self, url, *, data, headers):
+        if self.shop == "velveteindhoven":
+            source = module("velveteindhoven")
+            source.safe_url(url)
+            if not hasattr(self, "velveteindhoven_robots"):
+                raise RuntimeError("Fetch robots.txt before a Velvet Eindhoven POST")
+            if not source.url_allowed(self.velveteindhoven_robots, url):
+                raise RuntimeError("robots.txt disallows " + url)
+        if self.last_request is not None:
+            remaining = 3.0 - (time.monotonic() - self.last_request)
+            if remaining > 0:
+                self.sleeper(remaining)
+        self.last_request = time.monotonic()
+        response = self.session.post(url, data=data, headers=headers, timeout=(10, 30), allow_redirects=False)
+        self.events.append({"url": url, "status": response.status_code,
+                            "sha256": hashlib.sha256(response.content).hexdigest(), "method": "POST"})
         response.raise_for_status()
         return response
 
@@ -273,6 +308,20 @@ class EanSource:
                 rows.append({"source_url": record["source_url"],
                              "source_product_id": record["source_product_id"],
                              "payload": record})
+        elif shop == "velveteindhoven":
+            source = module("velveteindhoven")
+            if not hasattr(self, "velveteindhoven_config"):
+                home = self.get(source.HOME_URL)
+                self.velveteindhoven_config = source.block_config(home.text)
+                self.velveteindhoven_home = home.url
+            url = source.BLOCK_URL
+            response = self.post(url, data=source.page_payload(self.velveteindhoven_config, page),
+                                 headers=source.post_headers(self.velveteindhoven_config, self.velveteindhoven_home))
+            parsed = source.parse_listing(response.text, requested_page=page, listing_url=response.url)
+            rows = [{"source_url": record["source_url"], "source_product_id": record["source_product_id"],
+                     "payload": record} for record in parsed["records"]]
+            if page >= parsed["pages"]:
+                next_cursor["exhausted"] = True
         elif shop == "dgmoutlet":
             source = module("dgmoutlet")
             class ListingOnly(source.DGMOutletLPScraper):
@@ -404,7 +453,7 @@ class EanSource:
                 # Confirmed stale product links in these shop queues are
                 # terminal detail results, not three transport failures. Never
                 # apply this to discovery, access blocks, or other shops.
-                if shop not in {"basvinyl", "bobsvinyl", "cdhal", "fiftiesstore", "soundshaarlem"} or response is None or response.status_code not in {404, 410}:
+                if shop not in {"basvinyl", "bobsvinyl", "cdhal", "fiftiesstore", "soundshaarlem", "velveteindhoven"} or response is None or response.status_code not in {404, 410}:
                     raise
                 return {**result, "ean": None, "unavailable": True,
                         "http_status": response.status_code, "issue": "removed_product",
@@ -498,6 +547,13 @@ class EanSource:
                                 values.append(cells[1].get_text(" ", strip=True))
                     codes = {strict_normalize_gtin(v) for v in values} - {None}
                     raw = next(iter(codes)) if len(codes) == 1 else None
+                elif shop == "velveteindhoven":
+                    parsed = module("velveteindhoven").parse_detail(html, source_url=url,
+                                                                      listing_payload=payload)
+                    raw = parsed["ean"]
+                    result.update(artist=parsed["artist"], title=parsed["title"],
+                                  image_url=parsed["image_url"], format=payload.get("format") or "LP",
+                                  source_title_raw=parsed["source_title_raw"], ean_parser_version=1)
                 else:  # DGM's proved product SKU belongs to the same product URL.
                     raw = payload.get("ean")
             elif shop in {"imusic", "jpc"}:

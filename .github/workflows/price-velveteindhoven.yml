@@ -1,0 +1,37 @@
+name: "Curedplant | Price | Velvet Eindhoven"
+run-name: "Price | Velvet Eindhoven | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }} | limit=${{ github.event_name == 'schedule' && '0' || inputs.limit }}"
+
+on:
+  schedule:
+    - cron: "11 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Listing pages (0 = complete LP catalog)"
+        required: true
+        default: "0"
+        type: string
+      write:
+        description: "Write current prices for exact EAN-linked products"
+        required: true
+        default: false
+        type: boolean
+      approved_dry_run_id:
+        description: "Optional recently approved source run"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_catalog-price-worker.yml
+    with:
+      worker: velveteindhoven
+      limit: ${{ github.event_name == 'schedule' && '0' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+      approved_dry_run_id: ${{ inputs.approved_dry_run_id || '' }}
+    secrets: inherit

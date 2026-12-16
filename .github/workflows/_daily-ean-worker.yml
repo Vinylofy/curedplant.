@@ -49,6 +49,9 @@ jobs:
       - name: Register Bas Vinyl and verified NL/BE shipping
         if: inputs.worker == 'basvinyl' && inputs.write
         run: python -u -m scripts.workers.basvinyl_shop_setup
+      - name: Register Velvet Eindhoven and verified NL shipping
+        if: inputs.worker == 'velveteindhoven' && inputs.write
+        run: python -u -m scripts.workers.velveteindhoven_shop_setup
       - name: Install CDHal browser dependency
         if: inputs.worker == 'cdhal'
         run: |
