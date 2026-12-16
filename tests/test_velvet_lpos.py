@@ -69,6 +69,16 @@ class VelvetLposTests(unittest.TestCase):
         )
         self.assertEqual(parsed["records"], [])
 
+    def test_static_category_deduplicates_same_release_with_carrier_spacing_variants(self):
+        product_url = "/en/release/123/Artist/Album/1-LP/4006381333931"
+        html = card(url=product_url, fmt="2-LP") + card(url=product_url, fmt="2- LP")
+        parsed = velvet_lpos.parse_catalog_page(
+            "velvetdonner", html, listing_url="https://www.velvetdonner.nl/en/page/worldlp",
+            requested_page=1,
+        )
+        self.assertEqual(len(parsed["records"]), 1)
+        self.assertEqual(parsed["records"][0]["format"], "2-LP")
+
     def test_explicit_detail_ean_is_canonical_and_cross_checked(self):
         source_url = "https://www.velvetbreda.nl/en/release/123/Artist/Album/1-LP/4006381333931"
         detail = f'''

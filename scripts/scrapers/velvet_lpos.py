@@ -234,7 +234,10 @@ def _parse_cards(shop: str, html: str, *, listing_url: str, allow_duplicate_urls
             artist = ""
         spans = anchor.select("span")
         title = _text(spans[-1]) if len(spans) > 1 else _text(anchor)
-        carrier = _text(card.select_one(".carrier"))
+        # LPos uses both `2-LP` and `2- LP` for the same carrier on duplicate
+        # cards rendered by curated blocks. Normalize spacing so these
+        # duplicates do not look like conflicting product data.
+        carrier = re.sub(r"\s*-\s*", "-", _text(card.select_one(".carrier")).strip())
         if not title or not VINYL_FORMAT.fullmatch(carrier):
             # A public LP category may contain other media. Do not feed CDs,
             # lightsticks, or unrecognized formats into vinyl EAN matching.
