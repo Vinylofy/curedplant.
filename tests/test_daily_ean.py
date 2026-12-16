@@ -132,10 +132,10 @@ class DailyEanTests(unittest.TestCase):
         self.assertEqual(reserve(state, 300, "2026-11-16"), 200)
         self.assertEqual(reserve(state, 500, "2026-11-16"), 0)
 
-    def test_basvinyl_has_bounded_five_hundred_per_day_budget(self):
+    def test_basvinyl_allows_one_bounded_extra_batch_per_day(self):
         state = initial_state("basvinyl")
-        self.assertEqual(reserve(state, 300, "2026-11-16"), 300)
-        self.assertEqual(reserve(state, 300, "2026-11-16"), 200)
+        self.assertEqual(reserve(state, 500, "2026-11-16"), 500)
+        self.assertEqual(reserve(state, 500, "2026-11-16"), 500)
         self.assertEqual(reserve(state, 500, "2026-11-16"), 0)
 
     def test_variaworld_has_bounded_one_thousand_per_day_budget(self):
@@ -271,7 +271,9 @@ class DailyEanTests(unittest.TestCase):
             cron = config["on"]["schedule"][0]["cron"]
             self.assertNotIn(cron, crons)
             crons.add(cron)
-            expected = f"'{daily_limit(shop)}'"
+            # Bas Vinyl's scheduled batch remains 500, while the day budget
+            # allows one additional manually triggered 500-record batch.
+            expected = "'500'" if shop == "basvinyl" else f"'{daily_limit(shop)}'"
             self.assertIn(expected, config["jobs"]["worker"]["with"]["limit"])
             self.assertTrue(config["jobs"]["worker"]["uses"].endswith("_daily-ean-worker.yml"))
         self.assertEqual(len(crons), len(GREEN))
