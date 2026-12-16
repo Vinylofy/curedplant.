@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import time
 
 from scripts.scrapers import velveteindhoven as source
@@ -80,6 +81,9 @@ def collect(max_pages: int = 0) -> dict:
                    "reported_pages": total_pages, "pages_scanned": last_page,
                    "catalog_cards": catalog_cards, "duplicate_cards": duplicate_cards,
                    "products": len(seen_ids), "priced": prices, "complete": last_page == total_pages}
+        evidence_path = Path("output/price-verification/velveteindhoven/source-summary.json")
+        if evidence_path.parent.exists():
+            evidence_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("[VELVET-EINDHOVEN-PRICE-SOURCE] " + json.dumps(summary), flush=True)
         return summary
     finally:
