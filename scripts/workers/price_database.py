@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 
 from scripts.workers.price_evidence import url_key
 from scripts.importers.common import strict_normalize_gtin
-from scripts.scrapers.usf.core.listing_price_sync import normalize_availability, upsert_listing_price
+from scripts.scrapers.usf.core.listing_price_sync import normalize_availability, normalize_url, upsert_listing_price
 
 
 def shop_domain(worker, rows):
@@ -200,7 +200,11 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
                 stats["matched"] += 1
                 stats["updated"] += 1
                 stats["inserted"] += 1
-                written.append((UUID(str(product_id)), value, availability, record["source_url"]))
+                # upsert_listing_price stores URLs without query strings,
+                # fragments, or a trailing slash. Verify against that exact
+                # representation or the transaction would roll back every
+                # newly EAN-linked offer despite a successful insert.
+                written.append((UUID(str(product_id)), value, availability, normalize_url(record["source_url"])))
                 if len(stats["samples"]) < 12:
                     stats["samples"].append({"url": record["source_url"], "before": None,
                                              "after": str(value), "currency": record["currency"]})

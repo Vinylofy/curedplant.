@@ -4,9 +4,11 @@ import os
 import unittest
 from unittest.mock import patch
 from urllib.parse import urlparse
+from uuid import uuid4
 import psycopg
 
 from scripts.workers.price_database import update_existing
+from scripts.workers.price_evidence import url_key
 
 DSN = os.environ.get("PRICE_TEST_DATABASE_URL")
 SCHEMA = """
@@ -120,3 +122,19 @@ class PriceDatabaseTests(unittest.TestCase):
         with psycopg.connect(DSN) as conn:
             actual = conn.execute('select price from public.prices where shop_id=%s order by product_url', (shop,)).fetchall()
         self.assertEqual([str(r[0]) for r in actual], ['24.95','39.90'])
+
+    def test_basvinyl_exact_ean_insert_verifies_normalized_product_url(self):
+        source_url = "https://basvinyl.nl/webshop/test-record/?utm_source=listing"
+        product_id = uuid4()
+        with psycopg.connect(DSN) as conn:
+            shop = conn.execute("insert into public.shops(domain) values ('basvinyl.nl') returning id").fetchone()[0]
+        record = {"source_url": source_url, "shop_domain": "basvinyl.nl", "price": "24.95",
+                  "currency": "EUR", "availability": "in_stock"}
+        with patch("scripts.workers.price_database._stored_ean_matches",
+                   return_value={url_key(source_url): str(product_id)}):
+            stats = update_existing("basvinyl", [record], self.started)
+        self.assertEqual((stats["inserted"], stats["verified"]), (1, 1))
+        with psycopg.connect(DSN) as conn:
+            stored = conn.execute("select product_url from public.prices where shop_id=%s and product_id=%s",
+                                  (shop, product_id)).fetchone()[0]
+        self.assertEqual(stored, "https://basvinyl.nl/webshop/test-record")
