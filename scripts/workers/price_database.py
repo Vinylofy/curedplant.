@@ -18,7 +18,8 @@ def shop_domain(worker, rows):
     if len(domains) == 1:
         return domains.pop()
     overrides = {"cdhal": "cdhal.nl", "fiftiesstore": "fiftiesstore.nl", "imusic": "imusic.nl",
-                 "jpc": "jpc.de", "musiconvinyl": "musiconvinyl.com", "dgmoutlet": "dgmoutlet.nl"}
+                 "jpc": "jpc.de", "musiconvinyl": "musiconvinyl.com", "dgmoutlet": "dgmoutlet.nl",
+                 "basvinyl": "basvinyl.nl"}
     if worker in overrides:
         return overrides[worker]
     from scripts.importers.registry import get_shop_importer
@@ -120,7 +121,7 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
             registered = cur.fetchall()
             fallbacks = {}
             new_matches = {}
-            if worker in {"sounds", "variaworld", "discords"}:
+            if worker in {"sounds", "variaworld", "discords", "basvinyl"}:
                 stored = _stored_ean_matches(cur, worker, records)
                 registered_ids = {str(row["product_id"]) for row in registered}
                 registered_urls = {url_key(row["product_url"]): str(row["product_id"]) for row in registered}

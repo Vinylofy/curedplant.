@@ -23,7 +23,7 @@ BLOCKED = {"northendhaarlem", "soundsvenlo"}
 LEGACY = {"atthemovies", "bestkeptrecords", "blackvinyl", "getbackmusic", "rockinoutrecords",
           "topnotch", "vinyleers", "vinylfreaks", "viprecords", "suburban", "recordsonvinyl", "platomania"}
 REVIEWED = {"cdhal", "colouredvinyl", "dgmoutlet", "everythingjazz", "fiftiesstore",
-            "myrecordstore", "shop3345", "soundshaarlem", "discords"}
+            "myrecordstore", "shop3345", "soundshaarlem", "discords", "basvinyl"}
 GREEN = tuple(sorted(LEGACY | REVIEWED | {"bobsvinyl", "platenzaak", "sounds", "variaworld", "imusic", "jpc"}))
 PILOT = {"musiconvinyl"}  # Manual only until the live no-write pilot is verified.
 
@@ -47,9 +47,12 @@ class EanSource:
             raise ValueError(f"Shop is not approved for daily EAN collection: {shop}")
         self.shop, self.sleeper, self.last_request = shop, sleeper, None
         self.events = []
+        self.basvinyl_category_ids = None
         self.session = self._session()
 
     def _session(self):
+        if self.shop == "basvinyl":
+            return module("basvinyl").make_session()
         if self.shop == "musiconvinyl":
             return module("musiconvinyl").make_session()
         if self.shop == "bobsvinyl":
@@ -244,6 +247,32 @@ class EanSource:
                 next_cursor["exhausted"] = True
             rows = [link_row(source.listing_row(p, page=page, category_id=source.DEFAULT_CATEGORY_ID,
                        category_slug="lp-nieuw", scraped_at=now.isoformat(), source_api_url=url)) for p in products]
+        elif shop == "basvinyl":
+            source = module("basvinyl")
+            if self.basvinyl_category_ids is None:
+                categories_response = self.get(f"{source.STORE_CATEGORIES_URL}?per_page=100")
+                self.basvinyl_category_ids = source.category_ids_from_api(categories_response.json())
+            url = source.page_url(page)
+            response = self.get(url)
+            products = response.json()
+            try:
+                total_pages = int(response.headers["X-WP-TotalPages"])
+                total = int(response.headers["X-WP-Total"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError("Bas Vinyl Store API pagination headers are missing or invalid") from exc
+            if not isinstance(products, list) or not 1 <= total_pages <= source.MAX_API_PAGES or total < 1:
+                raise ValueError("Bas Vinyl Store API returned invalid catalogue metadata")
+            if page <= total_pages and not products:
+                raise ValueError(f"Bas Vinyl catalogue page {page}/{total_pages} was unexpectedly empty")
+            if page >= total_pages:
+                next_cursor["exhausted"] = True
+            rows = []
+            for product in products:
+                record = source.listing_record(product, page=page, api_url=url, seen_at=now.isoformat(),
+                                               category_ids=self.basvinyl_category_ids)
+                rows.append({"source_url": record["source_url"],
+                             "source_product_id": record["source_product_id"],
+                             "payload": record})
         elif shop == "dgmoutlet":
             source = module("dgmoutlet")
             class ListingOnly(source.DGMOutletLPScraper):
@@ -375,7 +404,7 @@ class EanSource:
                 # Confirmed stale product links in these shop queues are
                 # terminal detail results, not three transport failures. Never
                 # apply this to discovery, access blocks, or other shops.
-                if shop not in {"bobsvinyl", "cdhal", "fiftiesstore", "soundshaarlem"} or response is None or response.status_code not in {404, 410}:
+                if shop not in {"basvinyl", "bobsvinyl", "cdhal", "fiftiesstore", "soundshaarlem"} or response is None or response.status_code not in {404, 410}:
                     raise
                 return {**result, "ean": None, "unavailable": True,
                         "http_status": response.status_code, "issue": "removed_product",
@@ -422,6 +451,33 @@ class EanSource:
                     native = module("usf.jobs.detail_soundshaarlem")
                     parsed = native.parse_product_page(html, url, payload)
                     raw, result["title"] = parsed["ean_raw"], native.title_raw_from_detail(parsed, payload)
+                elif shop == "basvinyl":
+                    native = module("usf.jobs.detail_basvinyl")
+                    from scripts.scrapers.basvinyl import canonical_product_url
+                    try:
+                        same_product = canonical_product_url(response.url) == canonical_product_url(url)
+                    except ValueError:
+                        same_product = False
+                    if not same_product:
+                        return {**result, "ean": None, "unavailable": True,
+                                "http_status": response.status_code,
+                                "issue": "product_redirected_to_different_item",
+                                "detail_url": response.url,
+                                "detail_sha256": hashlib.sha256(response.content).hexdigest()}
+                    try:
+                        parsed = native.parse_product_page(html, url, payload)
+                    except ValueError as exc:
+                        if "canonical URL does not match" not in str(exc):
+                            raise
+                        return {**result, "ean": None, "unavailable": True,
+                                "http_status": response.status_code,
+                                "issue": "product_canonical_changed",
+                                "detail_url": response.url,
+                                "detail_sha256": hashlib.sha256(response.content).hexdigest()}
+                    raw = parsed["ean"]
+                    result.update(artist=parsed["artist"], title=parsed["title"],
+                                  image_url=parsed["image_url"], format="Vinyl",
+                                  source_title_raw=parsed["source_title_raw"])
                 elif shop == "fiftiesstore":
                     own = soup.select_one(".product-info-main")
                     h1 = own.select_one("h1") if own else soup.select_one("h1")

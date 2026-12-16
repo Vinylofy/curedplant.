@@ -73,6 +73,11 @@ def execute(shop, limit, write, *, progress=None, queue=None, source_factory=Ean
             if cursor.get("exhausted"):
                 cursor = state["cursor"] = {"page": 1, "seed": 0}
             state["platenzaak_layout_v2"] = True
+        # Bas Vinyl's category is a finite Store API snapshot. Revisit its 13
+        # pages each day so new LPs enter the queue promptly; completed detail
+        # URLs are filtered by EanQueue and are not fetched again.
+        if shop == "basvinyl" and cursor.get("exhausted"):
+            cursor = state["cursor"] = {"page": 1, "seed": 0}
         exhausted_on = cursor.get("exhausted_on")
         if cursor.get("exhausted") and exhausted_on and today >= (datetime.fromisoformat(exhausted_on) + timedelta(days=7)).date().isoformat():
             cursor = state["cursor"] = {"page": 1, "seed": 0}

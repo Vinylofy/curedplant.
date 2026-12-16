@@ -132,6 +132,12 @@ class DailyEanTests(unittest.TestCase):
         self.assertEqual(reserve(state, 300, "2026-11-16"), 200)
         self.assertEqual(reserve(state, 500, "2026-11-16"), 0)
 
+    def test_basvinyl_has_bounded_five_hundred_per_day_budget(self):
+        state = initial_state("basvinyl")
+        self.assertEqual(reserve(state, 300, "2026-11-16"), 300)
+        self.assertEqual(reserve(state, 300, "2026-11-16"), 200)
+        self.assertEqual(reserve(state, 500, "2026-11-16"), 0)
+
     def test_variaworld_has_bounded_one_thousand_per_day_budget(self):
         state = initial_state("variaworld")
         self.assertEqual(reserve(state, 600, "2026-11-16"), 600)

@@ -22,6 +22,7 @@ def command_for(worker: str, limit: int, source_version: str = "current", write:
     common = [sys.executable, "-u", "-m"]
     commands: dict[str, list[str]] = {
         "bobsvinyl": common + ["scripts.scrapers.usf.jobs.refresh_bobsvinyl_listing_prices", "--start-page", "1", "--max-pages", str(limit)],
+        "basvinyl": common + ["scripts.scrapers.usf.jobs.refresh_basvinyl_listing_prices", "--max-pages", str(limit)],
         "discords": common + ["scripts.scrapers.usf.jobs.refresh_discords_listing_prices", "--max-pages", str(limit),
                                "--start-page", str(start_page), "--delay", "2.0"]
                                + (["--progress-file", progress_file] if progress_file else []),

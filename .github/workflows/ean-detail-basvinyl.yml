@@ -1,0 +1,30 @@
+name: "Curedplant | EAN/detail | Bas Vinyl"
+run-name: "EAN | Bas Vinyl | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }} | limit=${{ github.event_name == 'schedule' && '500' || inputs.limit }}"
+
+on:
+  schedule:
+    - cron: "19 1 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max product details per day (1–500); cursor resumes on the next run"
+        required: true
+        default: "500"
+        type: string
+      write:
+        description: "Save EAN metadata and progress; never writes prices"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_daily-ean-worker.yml
+    with:
+      worker: basvinyl
+      limit: ${{ github.event_name == 'schedule' && '500' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+    secrets: inherit

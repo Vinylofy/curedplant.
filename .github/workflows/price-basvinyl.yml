@@ -1,0 +1,37 @@
+name: "Curedplant | Price | Bas Vinyl"
+run-name: "Price | Bas Vinyl | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }} | limit=${{ github.event_name == 'schedule' && '0' || inputs.limit }}"
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "0 = complete category; positive = number of API pages"
+        required: true
+        default: "0"
+        type: string
+      write:
+        description: "Write verified exact-EAN price matches to the database"
+        required: true
+        default: false
+        type: boolean
+      approved_dry_run_id:
+        description: "Optional recently approved source run"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_catalog-price-worker.yml
+    with:
+      worker: basvinyl
+      limit: ${{ github.event_name == 'schedule' && '0' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+      approved_dry_run_id: ${{ inputs.approved_dry_run_id || '' }}
+    secrets: inherit

@@ -79,6 +79,9 @@ jobs:
           path: output/approved-price-source
       - name: Install scraper dependencies
         run: python -m pip install -r requirements.txt
+      - name: Register Bas Vinyl and verified NL/BE shipping
+        if: inputs.worker == 'basvinyl' && inputs.write
+        run: python -u -m scripts.workers.basvinyl_shop_setup
       - name: Install shop browser transport where required
         if: inputs.approved_dry_run_id == '' && (inputs.worker == 'cdhal' || (inputs.worker == 'soundsvenlo' && inputs.source_version == 'windows-baseline') || (inputs.source_version != 'windows-baseline' && inputs.worker == 'northendhaarlem'))
         run: |

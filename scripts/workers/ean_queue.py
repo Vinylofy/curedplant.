@@ -202,7 +202,8 @@ class EanQueue:
             # price, availability or price-history row. Price is an unused
             # CanonicalRecord field in this metadata-only call.
             if ean and artist and title:
-                record = CanonicalRecord(source_row_number=0, shop_name=shop,
+                record = CanonicalRecord(source_row_number=0,
+                    shop_name={"basvinyl": "Bas Vinyl"}.get(shop, shop),
                     shop_domain=result["domain"], shop_country="NL", ean=ean, artist=artist, title=title,
                     format_label=data.get("format") or data.get("carrier"), cover_url=result.get("image_url"),
                     product_url=row["source_url"], price=0.0, currency=data.get("currency") or "EUR",
