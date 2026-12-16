@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "shop": "velveteindhoven",
+  "cursor": {
+    "page": 1,
+    "seed": 0
+  },
+  "budget": {
+    "date": "2026-12-16",
+    "reserved": 500
+  }
+}
