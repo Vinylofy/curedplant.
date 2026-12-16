@@ -15,6 +15,7 @@ import requests
 
 from scripts.importers.common import strict_normalize_gtin
 from scripts.scrapers.usf.core.db import db_connection
+from scripts.scrapers.usf.jobs import detail_shop3345 as detail
 from scripts.scrapers.usf.jobs import refresh_shop3345_listing_prices as listing
 from scripts.workers.album_offer_sources import Transport
 from scripts.workers.restore_shop3345_prices import verified_offer
@@ -101,6 +102,11 @@ def collect_listings(observed_at, page_limit):
                     stats["excluded_listing"] += 1
                     continue
                 url = candidate["url"]
+                try:
+                    detail.product_json_url(url)
+                except ValueError:
+                    stats["excluded_invalid_product_url"] += 1
+                    continue
                 if url in listings and listings[url][0] != candidate:
                     ambiguous.add(url)
                 else:

@@ -7,7 +7,7 @@ import re
 import time
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -235,10 +235,16 @@ def get_listing_availability(row: dict[str, Any]) -> str:
 
 def product_json_url(source_url: str) -> str:
     url = urlparse(source_url)
-    match = re.fullmatch(r"(?:/collections/[a-zA-Z0-9-]+)?/products/([a-zA-Z0-9-]+)/?", url.path)
+    match = re.fullmatch(r"(?:/collections/[a-zA-Z0-9-]+)?/products/([^/]+)/?", url.path)
     if url.scheme != "https" or url.netloc not in {"3345.nl", "www.3345.nl"} or not match:
         raise ValueError("Invalid 3345 product URL")
-    return f"{BASE_URL}/products/{match.group(1)}.js"
+    handle = unquote(match.group(1))
+    if (
+        not handle or handle in {".", ".."} or "/" in handle or "\\" in handle
+        or any(ord(char) < 0x20 or ord(char) == 0x7F for char in handle)
+    ):
+        raise ValueError("Invalid 3345 product URL")
+    return f"{BASE_URL}/products/{quote(handle, safe='-._~')}.js"
 
 
 def extract_ean(

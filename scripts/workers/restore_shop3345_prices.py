@@ -50,7 +50,10 @@ def verified_offer(product, position, page, observed_at, transport):
         return None, "used_or_ambiguous_listing"
     variant = variants[0]
     url = offer.source_url
-    catalogue_url = detail.product_json_url(url)
+    try:
+        catalogue_url = detail.product_json_url(url)
+    except ValueError:
+        return None, "invalid_product_url"
     catalogue = json.loads(transport.get(catalogue_url))
     variant_id = variant.get("id")
     if not variant_id:
