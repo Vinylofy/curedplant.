@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "getbackmusic",
   "cursor": {
-    "page": 133,
+    "page": 1,
     "seed": 0,
-    "signature": "c4dd79d6917bd3a151dfee24ad8200b78272370705ec1da3e739f5616f3aad19"
+    "exhausted": true,
+    "exhausted_on": "2026-12-16"
   },
   "budget": {
     "date": "2026-12-16",
