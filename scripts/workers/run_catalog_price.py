@@ -24,6 +24,8 @@ def command_for(worker: str, limit: int, source_version: str = "current", write:
         "bobsvinyl": common + ["scripts.scrapers.usf.jobs.refresh_bobsvinyl_listing_prices", "--start-page", "1", "--max-pages", str(limit)],
         "basvinyl": common + ["scripts.scrapers.usf.jobs.refresh_basvinyl_listing_prices", "--max-pages", str(limit)],
         "velveteindhoven": common + ["scripts.scrapers.usf.jobs.refresh_velveteindhoven_listing_prices", "--max-pages", str(limit)],
+        "velvetbreda": common + ["scripts.scrapers.usf.jobs.refresh_velvet_lpos_listing_prices", "--shop", "velvetbreda", "--max-pages", str(limit)],
+        "velvetdonner": common + ["scripts.scrapers.usf.jobs.refresh_velvet_lpos_listing_prices", "--shop", "velvetdonner", "--max-pages", str(limit)],
         "discords": common + ["scripts.scrapers.usf.jobs.refresh_discords_listing_prices", "--max-pages", str(limit),
                                "--start-page", str(start_page), "--delay", "2.0"]
                                + (["--progress-file", progress_file] if progress_file else []),

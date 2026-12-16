@@ -52,6 +52,9 @@ jobs:
       - name: Register Velvet Eindhoven and verified NL shipping
         if: inputs.worker == 'velveteindhoven' && inputs.write
         run: python -u -m scripts.workers.velveteindhoven_shop_setup
+      - name: Register Velvet Breda and Donner in the NL market
+        if: contains(fromJSON('["velvetbreda","velvetdonner"]'), inputs.worker) && inputs.write
+        run: python -u -m scripts.workers.velvet_lpos_shop_setup --shop "${{ inputs.worker }}"
       - name: Install CDHal browser dependency
         if: inputs.worker == 'cdhal'
         run: |

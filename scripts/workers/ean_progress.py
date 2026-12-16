@@ -14,7 +14,8 @@ from zoneinfo import ZoneInfo
 BRANCH = "automation/ean-progress"
 DAILY_LIMIT = 100
 SHOP_DAILY_LIMITS = {"discords": 20000, "sounds": 500, "basvinyl": 1000,
-                     "velveteindhoven": 500, "variaworld": 1000, "groovespin": 1000}
+                     "velveteindhoven": 500, "velvetbreda": 500, "velvetdonner": 500,
+                     "variaworld": 1000, "groovespin": 1000}
 MAX_SAVE_ATTEMPTS = 10
 
 

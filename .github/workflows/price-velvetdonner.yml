@@ -1,0 +1,31 @@
+name: "Curedplant | Price | Velvet Donner"
+run-name: "Price | Velvet Donner | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }} | limit=${{ github.event_name == 'schedule' && '0' || inputs.limit }}"
+
+on:
+  schedule:
+    - cron: "21 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Listing pages (0 = all configured public LP pages)"
+        required: true
+        default: "0"
+        type: string
+      write:
+        description: "Write current prices for exact EAN-linked products"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_catalog-price-worker.yml
+    with:
+      worker: velvetdonner
+      limit: ${{ github.event_name == 'schedule' && '0' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+    secrets: inherit
