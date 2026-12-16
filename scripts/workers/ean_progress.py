@@ -5,6 +5,7 @@ import base64
 from datetime import datetime
 import json
 import os
+import re
 import random
 import subprocess
 import time
@@ -124,10 +125,20 @@ class GitHubProgress:
                 self.sha = result["content"]["sha"]
                 return
             except RuntimeError as exc:
-                if "HTTP 409" not in str(exc) or attempt == MAX_SAVE_ATTEMPTS - 1:
+                message = str(exc)
+                status = re.search(r"HTTP (\d{3})", message)
+                branch_conflict = "HTTP 409" in message
+                transient_server_error = bool(status and 500 <= int(status.group(1)) < 600)
+                if not (branch_conflict or transient_server_error) or attempt == MAX_SAVE_ATTEMPTS - 1:
                     raise
                 old_sha = self.sha
-                self.load()
+                current = self.load()
+                # GitHub can commit a Contents API PUT and return a 5xx before
+                # its response reaches the runner. Confirm the file contents
+                # before retrying so this ambiguous result cannot create a
+                # false checkpoint conflict or duplicate budget reservation.
+                if transient_server_error and self.sha is not None and current == state:
+                    return
                 if self.sha != old_sha:
                     self.conflicted = True
                     raise RuntimeError("Another run changed this shop's checkpoint; refusing to overwrite its budget") from exc

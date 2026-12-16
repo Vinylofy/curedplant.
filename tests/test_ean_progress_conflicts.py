@@ -35,6 +35,41 @@ class CheckpointConflictTests(unittest.TestCase):
                 store.save(initial_state('rockinoutrecords'))
             self.assertEqual(api.call_count, 1)
 
+    def test_ambiguous_502_after_commit_is_confirmed_by_file_contents(self):
+        store = GitHubProgress('rockinoutrecords')
+        store.sha = 'old-own-file'
+        state = initial_state('rockinoutrecords')
+        state['budget'] = {'date': '2026-12-17', 'reserved': 100}
+        api = patch.object(store, '_api', side_effect=RuntimeError('gh: Server Error (HTTP 502)'))
+        def committed_load():
+            store.sha = 'new-own-file'
+            return state
+        with api as request, patch.object(store, 'load', side_effect=committed_load):
+            store.save(state)
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(store.sha, 'new-own-file')
+
+    def test_uncommitted_502_retries_when_checkpoint_sha_is_unchanged(self):
+        store = GitHubProgress('rockinoutrecords')
+        store.sha = 'same-own-file'
+        state = initial_state('rockinoutrecords')
+        state['budget'] = {'date': '2026-12-17', 'reserved': 100}
+        prior = initial_state('rockinoutrecords')
+        def api(method, path, payload=None):
+            if api.calls == 0:
+                api.calls += 1
+                raise RuntimeError('gh: Server Error (HTTP 502)')
+            api.calls += 1
+            return {'content': {'sha': 'saved'}}
+        api.calls = 0
+        with patch.object(store, '_api', side_effect=api), \
+             patch.object(store, 'load', return_value=prior), \
+             patch('scripts.workers.ean_progress.time.sleep') as wait:
+            store.save(state)
+        self.assertEqual(api.calls, 2)
+        self.assertEqual(store.sha, 'saved')
+        wait.assert_called_once()
+
     def test_non_conflict_error_is_not_retried(self):
         store = GitHubProgress('rockinoutrecords')
         with patch.object(store, '_api', side_effect=RuntimeError('HTTP 403')) as api:
