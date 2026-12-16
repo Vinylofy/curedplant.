@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "velvetbreda",
   "cursor": {
-    "page": 1,
-    "seed": 0
+    "page": 2,
+    "seed": 0,
+    "signature": "381f4dfa0334f3ea8296a882e703928e89cd32cd0616a2aa5e41d1f35ba42d12"
   },
   "budget": {
     "date": "2026-12-16",
