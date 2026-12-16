@@ -15,7 +15,9 @@ from scripts.workers.ean_progress import GitHubProgress, daily_limit, day_key, i
 from scripts.workers.ean_queue import EanQueue
 from scripts.workers.ean_sources import EanSource, GREEN, PILOT
 
-MAX_DISCOVERY_PAGES = 10
+# Sounds has roughly 20–25 eligible LPs per catalogue page. The 10-page cap
+# stopped a 500-record daily batch after about half its requested work.
+MAX_DISCOVERY_PAGES = 25
 
 
 def error_text(exc):

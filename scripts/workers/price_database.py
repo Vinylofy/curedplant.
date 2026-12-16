@@ -49,10 +49,18 @@ def _stored_ean_matches(cur, worker, records):
             source_codes[url_key(row["source_url"])] = next(iter(codes))
     if not source_codes:
         return {}
-    cur.execute("""select id,gtin_normalized from public.products
+    cur.execute("""select id,gtin_normalized,to_jsonb(p)->>'format_label' as format_label
+        from public.products p
         where gtin_normalized=any(%s)""", (list(set(source_codes.values())),))
     products = {}
     for row in cur.fetchall():
+        # A shop page under /lp/ is not sufficient to overwrite a product
+        # whose canonical record explicitly says CD or another non-vinyl
+        # format. Unknown formats remain eligible only through exact GTIN.
+        if str(row.get("format_label") or "").strip().casefold() in {
+            "cd", "cassette", "dvd", "blu-ray"
+        }:
+            continue
         products.setdefault(row["gtin_normalized"], []).append(str(row["id"]))
     return {source: products[code][0] for source, code in source_codes.items()
             if len(products.get(code, [])) == 1}
@@ -112,7 +120,7 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
             registered = cur.fetchall()
             fallbacks = {}
             new_matches = {}
-            if worker in {"variaworld", "discords"}:
+            if worker in {"sounds", "variaworld", "discords"}:
                 stored = _stored_ean_matches(cur, worker, records)
                 registered_ids = {str(row["product_id"]) for row in registered}
                 registered_urls = {url_key(row["product_url"]): str(row["product_id"]) for row in registered}
