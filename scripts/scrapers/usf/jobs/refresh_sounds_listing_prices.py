@@ -118,7 +118,12 @@ def likely_product_container(anchor):
 
 
 def listing_is_last_page(html: str, *, section: str, page: int) -> bool:
-    """Use Sounds' explicit pagination; missing or inconsistent markers fail closed."""
+    """Read the visible pager state; this is not a catalogue-end signal.
+
+    Sounds disables the pager after page 10 while direct URLs still serve
+    distinct priced products. Keep this parser for its focused unit coverage,
+    but the crawl must use empty/repeated product pages to detect the end.
+    """
     soup = BeautifulSoup(html, "html.parser")
     pagination = soup.select_one(".pagination-box ul.pagination")
     if pagination is None:
@@ -129,14 +134,8 @@ def listing_is_last_page(html: str, *, section: str, page: int) -> bool:
     next_items = [li for li in pagination.select("li") if "volgende" in li.get_text(" ", strip=True).lower()]
     if len(next_items) != 1:
         raise ValueError(f"Missing or ambiguous next-page control for {section} page {page}")
-    next_item = next_items[0]
-    if "unavailable" in next_item.get("class", []):
-        return True
-    next_link = next_item.find("a", href=True)
-    expected = f"/{section}/{page + 1}/lp/all"
-    if not next_link or next_link["href"] != expected:
-        raise ValueError(f"Unexpected next-page link for {section} page {page}")
-    return False
+    return "unavailable" in next_items[0].get("class", [])
+
 
 def parse_listing_page(
     html: str,
@@ -241,7 +240,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-pages",
         type=int,
         default=5,
-        help="Aantal listingpagina's; 0 = doorlopen tot lege pagina.",
+        help="Aantal listingpagina's; 0 = doorlopen tot een lege of herhaalde pagina.",
     )
     parser.add_argument("--sleep", type=float, default=1.5)
     parser.add_argument(
@@ -381,9 +380,10 @@ def main() -> int:
             all_offers.extend(offers)
 
             pages_done += 1
-            if listing_is_last_page(response.text, section=section, page=page):
-                print(f"[LISTING-REFRESH] section={section} page={page} confirmed last page.", flush=True)
-                break
+            # Sounds disables the visible "Volgende" control after page 10,
+            # even though direct page URLs beyond that still return distinct
+            # products with prices. The page signature check above and an empty
+            # result below are the reliable catalogue end conditions.
             page += 1
 
             if args.max_pages == 0 or pages_done < args.max_pages:
