@@ -319,6 +319,14 @@ def main() -> int:
                 print("[LISTING-REFRESH][WARN] HTTP 429, stopping safely.", flush=True)
                 break
 
+            if response.status_code in {404, 410} and page > args.start_page:
+                # Sounds uses a missing page to end some catalogue sections
+                # (for example, bestsellers page 4). This is a normal section
+                # boundary; continue with the next section instead of failing
+                # the entire price run.
+                print(f"[LISTING-REFRESH] section={section} page={page} returned HTTP {response.status_code}; section complete.", flush=True)
+                break
+
             if response.status_code >= 500:
                 consecutive_page_failures += 1
                 failed_pages.append(page)
