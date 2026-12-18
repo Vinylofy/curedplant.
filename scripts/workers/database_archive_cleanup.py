@@ -1,9 +1,10 @@
-"""Delete only verified, redundantly backed-up historical archive rows."""
+"""Delete only verified, locally archived historical archive rows."""
 
 import argparse
 import hashlib
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -43,16 +44,43 @@ def pending_archives(destination: Path, table: str, limit: int):
     return result
 
 
-def delete_chunk(cur, table: str, ids: list[str]):
-    if table == "raw_shop_scrapes":
-        cur.execute("""
-            delete from public.raw_shop_scrapes r
-             where r.id = any(%s::uuid[])
+def verified_raw_rows(manifest, metadata, ids):
+    body = (manifest.parent / metadata["file"]).read_bytes()
+    digest = hashlib.sha256(body).hexdigest()
+    if (digest != metadata["sha256"] or manifest.name != f"batch-{digest}.manifest.json"
+            or metadata["file"] != f"batch-{digest}.jsonl" or len(body) != metadata["bytes"]):
+        raise ValueError("raw archive content mismatch")
+    lines = body.decode("utf-8").split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    records = [json.loads(line) for line in lines]
+    if ([row["id"] for row in records] != ids
+            or any(row["shop_id"] != metadata["shop_id"] for row in records)):
+        raise ValueError("raw archive source mismatch")
+    return lines
+
+
+RAW_WHERE = """where r.id = any(%s::uuid[])
+               and r.id = (archived.value->>'id')::uuid
+               and r.scraped_at < now() - interval '30 days'
+               and to_jsonb(r) = archived.value
+               and (r.payload->>'source' is distinct from 'curedplant_daily_ean'
+                    or nullif(r.ean_raw, '') is null)
                and not exists (
                    select 1 from public.staged_offers s where s.raw_scrape_id = r.id
-               )
+               )"""
+
+
+def delete_chunk(cur, table: str, ids: list[str], raw_rows=None):
+    if table == "raw_shop_scrapes":
+        if not raw_rows or len(raw_rows) != len(ids):
+            raise ValueError("verified raw records required")
+        cur.execute(f"""
+            delete from public.raw_shop_scrapes r
+             using jsonb_array_elements(%s::jsonb) archived
+             {RAW_WHERE}
             returning r.id::text
-        """, (ids,))
+        """, ("[" + ",".join(raw_rows) + "]", ids))
     else:
         cur.execute("""
             delete from public.price_history p
@@ -100,11 +128,19 @@ def main():
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=False) as conn:
         for manifest, marker, metadata, ids in archives:
             deleted = 0
-            for start in range(0, len(ids), CHUNK_SIZE):
+            raw = args.table == "raw_shop_scrapes"
+            lines = verified_raw_rows(manifest, metadata, ids) if raw else None
+            size = 500 if raw else CHUNK_SIZE
+            for start in range(0, len(ids), size):
                 with conn.cursor() as cur:
                     cur.execute("set local statement_timeout = '30s'")
-                    deleted += len(delete_chunk(cur, args.table, ids[start:start + CHUNK_SIZE]))
+                    if raw:
+                        cur.execute("set local lock_timeout = '2s'")
+                    deleted += len(delete_chunk(cur, args.table, ids[start:start + size],
+                                                lines[start:start + size] if raw else None))
                 conn.commit()
+                if raw:
+                    time.sleep(0.25)
             retained = metadata["count"] - deleted
             write_marker(marker, metadata, deleted, retained)
             total_deleted += deleted

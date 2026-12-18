@@ -17,7 +17,11 @@ class Cursor:
 class ArchiveCleanupTests(unittest.TestCase):
     def test_raw_and_price_safety_predicates_are_mandatory(self):
         raw = Cursor()
-        delete_chunk(raw, "raw_shop_scrapes", ["id"])
+        with self.assertRaises(ValueError):
+            delete_chunk(raw, "raw_shop_scrapes", ["id"])
+        delete_chunk(raw, "raw_shop_scrapes", ["id"], ['{"id":"id"}'])
+        self.assertIn("to_jsonb(r) = archived.value", raw.query)
+        self.assertIn("interval '30 days'", raw.query)
         self.assertIn("staged_offers", raw.query)
         self.assertIn("not exists", raw.query.lower())
         price = Cursor()

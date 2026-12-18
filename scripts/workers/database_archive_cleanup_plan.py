@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from scripts.workers.database_archive_full import PROFILES
+from scripts.workers.database_archive_cleanup import RAW_WHERE, verified_raw_rows
 
 
 def verified_manifests(destination: Path, table: str, limit: int):
@@ -34,18 +35,19 @@ def archive_ids(metadata: dict, archive: Path):
     return ids
 
 
-def raw_counts(cur, ids: list[str]):
-    cur.execute("""
-        select count(*)::bigint,
-               count(*) filter (where exists (
-                   select 1 from public.staged_offers s where s.raw_scrape_id = r.id
-               ))::bigint
-          from public.raw_shop_scrapes r
-         where r.id = any(%s::uuid[])
-    """, (ids,))
-    present, protected = cur.fetchone()
-    return {"present": present, "protected": protected,
-            "eligible": present - protected}
+def raw_counts(cur, ids, lines):
+    present = eligible = 0
+    for start in range(0, len(ids), 500):
+        chunk = ids[start:start + 500]
+        cur.execute("select count(*) from public.raw_shop_scrapes where id = any(%s::uuid[])", (chunk,))
+        present += cur.fetchone()[0]
+        cur.execute(f"""
+            select count(*) from public.raw_shop_scrapes r,
+                jsonb_array_elements(%s::jsonb) archived
+            {RAW_WHERE}
+        """, ("[" + ",".join(lines[start:start + 500]) + "]", chunk))
+        eligible += cur.fetchone()[0]
+    return {"present": present, "protected": present - eligible, "eligible": eligible}
 
 
 def price_counts(cur, ids: list[str]):
@@ -80,21 +82,23 @@ def main():
 
     import psycopg
     all_ids = []
+    lines = []
     for metadata, archive in manifests:
         ids = archive_ids(metadata, archive)
         all_ids.extend(ids)
+        if args.table == "raw_shop_scrapes":
+            lines.extend(verified_raw_rows(archive.with_suffix(".manifest.json"), metadata, ids))
         print(json.dumps({"table": args.table, "file": archive.name,
                           "archived": len(ids), "verified": True,
                           "deleted": 0}), flush=True)
     if len(set(all_ids)) != len(all_ids):
         raise ValueError("duplicate row identity across archive files")
 
-    counter = raw_counts if args.table == "raw_shop_scrapes" else price_counts
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=False) as conn:
         with conn.cursor() as cur:
             cur.execute("set transaction read only")
             cur.execute("set local statement_timeout = '60s'")
-            counts = counter(cur, all_ids)
+            counts = raw_counts(cur, all_ids, lines) if lines else price_counts(cur, all_ids)
         conn.rollback()
     print(json.dumps({"table": args.table, "files": len(manifests),
                       "archived": len(all_ids), **counts,

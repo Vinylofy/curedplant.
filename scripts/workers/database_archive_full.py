@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -85,6 +86,20 @@ def shop_ids(conn, table: str, cutoff: datetime):
     timestamp = PROFILES[table]["timestamp"]
     with conn.cursor() as cur:
         cur.execute("set local statement_timeout = '60s'")
+        if table == "raw_shop_scrapes":
+            # Jump to the next shop using the leading column of the shop/time index.
+            # The batch query applies the age fence, including for newly added shops.
+            cur.execute("""
+                with recursive shops(shop_id) as (
+                    (select shop_id from public.raw_shop_scrapes order by shop_id limit 1)
+                    union all
+                    select n.shop_id from shops s cross join lateral (
+                        select shop_id from public.raw_shop_scrapes
+                        where shop_id > s.shop_id order by shop_id limit 1
+                    ) n
+                ) select shop_id from shops
+            """)
+            return [row[0] for row in cur.fetchall()]
         cur.execute(f"""
             select distinct shop_id::text
               from public.{table}
@@ -214,10 +229,12 @@ def main():
         schema = table_schema(conn, args.table)
         sources = shop_ids(conn, args.table, cutoff)
         conn.rollback()
+        source_count = len(sources)
         total = 0
         batch = 0
         while batch < args.batches:
             progressed = False
+            active = []
             for shop_id in sources:
                 if batch >= args.batches:
                     break
@@ -226,13 +243,19 @@ def main():
                 conn.rollback()
                 if result["rows"] == 0:
                     continue
+                if args.table != "raw_shop_scrapes" or result["rows"] == args.limit:
+                    active.append(shop_id)
+                if args.table == "raw_shop_scrapes":
+                    time.sleep(0.25)
                 progressed = True
                 batch += 1
                 total += result["rows"]
                 print(json.dumps({"batch": batch, "table": args.table, **result}), flush=True)
-            if not progressed:
+            if args.table == "raw_shop_scrapes":
+                sources = active
+            if not progressed or not sources:
                 break
-    print(json.dumps({"table": args.table, "sources": len(sources),
+    print(json.dumps({"table": args.table, "sources": source_count,
                       "batches": batch, "total_exported": total, "deleted": 0}), flush=True)
 
 
