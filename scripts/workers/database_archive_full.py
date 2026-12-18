@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 PROFILES = {
-    "raw_shop_scrapes": {"timestamp": "scraped_at", "min_age": 30, "shop_cast": "text"},
+    "raw_shop_scrapes": {"timestamp": "scraped_at", "min_age": 7, "shop_cast": "text"},
     "price_history": {"timestamp": "captured_at", "min_age": 34, "shop_cast": "uuid"},
 }
 ZERO_UUID = "00000000-0000-0000-0000-000000000000"

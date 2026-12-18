@@ -63,12 +63,13 @@ class VariaworldPriceDatabaseTests(unittest.TestCase):
         dbtests.PriceDatabaseTests.setUpClass.__func__(cls)
         with psycopg.connect(DSN) as conn:
             conn.execute('create table public.products(id uuid primary key,ean text,gtin_normalized text)')
+            conn.execute('create table public.shop_product_links(source_url text,shop_id text,payload jsonb)')
             conn.execute('create table public.raw_shop_scrapes(source_url text,shop_id text,ean_raw text,payload jsonb)')
 
     @classmethod
     def tearDownClass(cls):
         with psycopg.connect(DSN) as conn:
-            conn.execute('drop table public.raw_shop_scrapes')
+            conn.execute('drop table public.raw_shop_scrapes, public.shop_product_links')
             conn.execute('drop table public.products')
         dbtests.PriceDatabaseTests.tearDownClass.__func__(cls)
 
@@ -76,7 +77,7 @@ class VariaworldPriceDatabaseTests(unittest.TestCase):
         dbtests.PriceDatabaseTests.setUp(self)
         with psycopg.connect(DSN) as conn:
             conn.execute('truncate public.products')
-            conn.execute('truncate public.raw_shop_scrapes')
+            conn.execute('truncate public.raw_shop_scrapes, public.shop_product_links')
             conn.execute("update public.shops set domain='variaworld.nl' where id=%s", (self.shop,))
 
     def seed_varia(self, ean=EAN):
@@ -91,6 +92,14 @@ class VariaworldPriceDatabaseTests(unittest.TestCase):
         with psycopg.connect(DSN) as conn:
             conn.execute("insert into public.raw_shop_scrapes values (%s,'variaworld',%s,'{\"source\":\"curedplant_daily_ean\"}')",
                          (url, ean))
+
+    def test_link_evidence_survives_raw_expiry(self):
+        self.seed_varia()
+        with psycopg.connect(DSN) as conn:
+            conn.execute("""insert into shop_product_links values (%s,'variaworld',
+                jsonb_build_object('last_successful_ean',%s::text,'last_successful_ean_at',now(),
+                'curedplant_daily_ean',jsonb_build_object('ean',%s::text)))""", (NEW,EAN,EAN))
+        self.assertEqual(update_existing('variaworld', [record()], self.started)['verified'], 1)
 
     def test_verified_replacement_updates_price_link_and_timestamp(self):
         identifier = self.seed_varia()

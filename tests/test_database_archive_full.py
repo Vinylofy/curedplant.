@@ -16,7 +16,7 @@ class FullArchiveTests(unittest.TestCase):
         effective = datetime(2026, 11, 19, 0, 0, 0, tzinfo=timezone.utc)
         self.assertEqual(retention_days("price_history", before), 90)
         self.assertEqual(retention_days("price_history", effective), 34)
-        self.assertEqual(retention_days("raw_shop_scrapes", effective), 30)
+        self.assertEqual(retention_days("raw_shop_scrapes", effective), 7)
 
     def test_retention_rejects_unknown_table_and_naive_time(self):
         with self.assertRaisesRegex(ValueError, "unknown"):

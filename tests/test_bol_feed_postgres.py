@@ -106,6 +106,28 @@ class BolPostgresTests(unittest.TestCase):
         with psycopg.connect(self.dsn) as conn:
             self.assertEqual(conn.execute("select count(*) from public.price_history").fetchone()[0], 4)
 
+            self.assertEqual(conn.execute("select count(*) from raw_shop_scrapes").fetchone()[0], 4)
+            self.assertEqual(conn.execute("select min(last_seen_at) from prices").fetchone()[0], current)
+
+    def test_bulk_transitions_survive_repetition_and_return_to_original(self):
+        plan = deepcopy(self.plan)
+        original = plan["offers"][0]["price"]
+        changed = "18.99" if original != "18.99" else "19.99"
+        start = datetime.now(timezone.utc) - timedelta(minutes=10)
+        for i, price in enumerate([original, original, changed, original]):
+            stamp = (start + timedelta(minutes=i)).isoformat()
+            plan["captured_at"] = stamp
+            for offer in plan["offers"]:
+                offer["captured_at"] = stamp
+            plan["offers"][0]["price"] = price
+            stats = publish(plan, self.dsn, self.shops, approved=True, bulk=True)
+            self.assertEqual(stats["updated_offers"], 4)
+            self.assertEqual(stats["raw_inserted"], [4, 0, 1, 1][i])
+            self.assertEqual(publish(plan, self.dsn, self.shops, approved=True, bulk=True)["updated_offers"], 0)
+        with psycopg.connect(self.dsn) as conn:
+            for table in ["raw_shop_scrapes", "price_history"]:
+                self.assertEqual(conn.execute(sql.SQL("select count(*) from {}").format(sql.Identifier(table))).fetchone()[0], 6)
+
     def test_batched_read_only_matching_compares_prices_and_detects_conflicts(self):
         self.write()
         review_matches(self.plan, self.dsn, self.shops, batch_size=1)

@@ -22,14 +22,16 @@ class RawRoundTrip(unittest.TestCase):
             data.mkdir()
             server = pgserver.get_server(data)
             table = "raw_shop_scrapes"
-            cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+            cutoff = datetime.now(timezone.utc) - timedelta(days=7)
             with psycopg.connect(server.get_uri()) as db:
                 db.execute("""
                     create table raw_shop_scrapes(id uuid primary key, shop_id text,
-                        scraped_at timestamptz, payload jsonb, title text, ean_raw text);
+                        scraped_at timestamptz, payload jsonb, title text, ean_raw text, source_url text default 'url');
+                    create table shop_product_links(shop_id text,source_url text,payload jsonb,
+                        ean_enrichment_status text,last_detail_scraped_at timestamptz);
                     create table staged_offers(raw_scrape_id uuid references raw_shop_scrapes);
                     insert into raw_shop_scrapes
-                    select gen_random_uuid(), 'a', now() - interval '40 days',
+                    select gen_random_uuid(), 'a', now() - interval '8 days',
                         '{"number":1234567890123456789.123456789}', i::text, null
                     from generate_series(1,5) i;
                     update raw_shop_scrapes set ean_raw='123', payload='{"source":"curedplant_daily_ean"}'
@@ -56,6 +58,9 @@ class RawRoundTrip(unittest.TestCase):
                 self.assertEqual(len(delete_chunk(db.cursor(), table, ids, lines)), 1)
                 self.assertEqual(delete_chunk(db.cursor(), table, ids, lines), [])
                 self.assertEqual(db.execute("select count(*) from raw_shop_scrapes").fetchone()[0], 5)
+                db.execute("""insert into shop_product_links values ('a','url',
+                    '{"curedplant_daily_ean":{"ean":"123"},"last_successful_ean":"123","last_successful_ean_at":"2026-01-01"}','found',now())""")
+                self.assertEqual(len(delete_chunk(db.cursor(), table, ids, lines)), 1)
                 archive.write_bytes(b"corrupt")
                 with self.assertRaises(ValueError):
                     verified_raw_rows(manifest, meta, ids)

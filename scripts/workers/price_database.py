@@ -38,12 +38,19 @@ def _stored_ean_matches(cur, worker, records):
         return {}
     cur.execute("""
         select source_url,array_agg(distinct ean_raw) as eans
-        from public.raw_shop_scrapes
-        where shop_id=%s and source_url=any(%s)
-          and payload->>'source'='curedplant_daily_ean'
-          and nullif(ean_raw,'') is not null
+        from (
+          select source_url, ean_raw from public.raw_shop_scrapes
+          where shop_id=%s and source_url=any(%s)
+            and payload->>'source'='curedplant_daily_ean'
+          union all
+          select source_url, payload->>'last_successful_ean' from public.shop_product_links
+          where shop_id=%s and source_url=any(%s)
+            and payload->>'last_successful_ean_at' is not null
+            and payload->'curedplant_daily_ean'->>'ean'=payload->>'last_successful_ean'
+        ) evidence
+        where nullif(ean_raw,'') is not null
         group by source_url
-    """, (worker, urls))
+    """, (worker, urls, worker, urls))
     source_codes = {}
     for row in cur.fetchall():
         codes = {strict_normalize_gtin(value) for value in row["eans"]} - {None}
@@ -201,11 +208,8 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
                 stats["matched"] += 1
                 stats["updated"] += 1
                 stats["inserted"] += 1
-                # upsert_listing_price stores URLs without query strings,
-                # fragments, or a trailing slash. Verify against that exact
-                # representation or the transaction would roll back every
-                # newly EAN-linked offer despite a successful insert.
-                written.append((UUID(str(product_id)), value, availability, normalize_url(record["source_url"])))
+                stored_url = record["source_url"] if worker == "variaworld" else normalize_url(record["source_url"])
+                written.append((UUID(str(product_id)), value, availability, stored_url))
                 if len(stats["samples"]) < 12:
                     stats["samples"].append({"url": record["source_url"], "before": None,
                                              "after": str(value), "currency": record["currency"]})

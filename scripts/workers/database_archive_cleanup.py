@@ -62,10 +62,19 @@ def verified_raw_rows(manifest, metadata, ids):
 
 RAW_WHERE = """where r.id = any(%s::uuid[])
                and r.id = (archived.value->>'id')::uuid
-               and r.scraped_at < now() - interval '30 days'
+               and r.scraped_at < now() - interval '7 days'
                and to_jsonb(r) = archived.value
                and (r.payload->>'source' is distinct from 'curedplant_daily_ean'
-                    or nullif(r.ean_raw, '') is null)
+                    or nullif(r.ean_raw, '') is null
+                    or exists (
+                        select 1 from public.shop_product_links l
+                         where l.shop_id=r.shop_id and l.source_url=r.source_url
+                           and l.payload->>'last_successful_ean'=r.ean_raw
+                           and l.payload->>'last_successful_ean_at' is not null
+                           and l.payload->'curedplant_daily_ean'->>'ean'=r.ean_raw
+                           and l.ean_enrichment_status='found'
+                           and l.last_detail_scraped_at is not null
+                    ))
                and not exists (
                    select 1 from public.staged_offers s where s.raw_scrape_id = r.id
                )"""
@@ -103,6 +112,8 @@ def write_marker(marker: Path, metadata: dict, deleted: int, retained: int):
         "deleted": deleted, "retained_by_safety_rule": retained,
         "completed_at": datetime.now(timezone.utc).isoformat(),
     }
+    if metadata["table"] == "raw_shop_scrapes":
+        result["policy"] = "rolling-raw-v1"
     pending = marker.with_suffix(".pending")
     with pending.open("x", encoding="utf-8") as output:
         json.dump(result, output, separators=(",", ":"))
@@ -146,6 +157,9 @@ def main():
             total_deleted += deleted
             print(json.dumps({"table": args.table, "manifest": manifest.name,
                               "deleted": deleted, "retained": retained}), flush=True)
+    if args.table == "raw_shop_scrapes":
+        from scripts.workers.raw_archive_rotation import rotate
+        print(json.dumps({"expired_raw_files": rotate(args.destination, args.files)}), flush=True)
     print(json.dumps({"table": args.table, "files": len(archives),
                       "deleted": total_deleted, "mode": "bounded_cleanup"}), flush=True)
 
