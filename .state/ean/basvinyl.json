@@ -2,11 +2,9 @@
   "version": 1,
   "shop": "basvinyl",
   "cursor": {
-    "page": 14,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "signature": "b04da1aa3f8064683216796ae03dad10c070e3f86b4e95212878c3c9d8f1dffc",
-    "exhausted_on": "2026-12-17"
+    "signature": "55810f66f4952ffddb6fb62140c629c86d8403174badf678fa3bdec278d57506"
   },
   "budget": {
     "date": "2026-12-18",
