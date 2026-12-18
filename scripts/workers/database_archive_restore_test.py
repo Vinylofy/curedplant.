@@ -26,7 +26,10 @@ def checkpoint_manifests(destination: Path, table: str, limit: int):
 
 
 def restore_file(conn, table: str, metadata: dict, archive: Path):
-    rows = [line.decode("utf-8") for line in archive.read_bytes().splitlines() if line]
+    body = archive.read_bytes()
+    if metadata["table"] != table or hashlib.sha256(body).hexdigest() != metadata["sha256"]:
+        raise ValueError("restore identity or checksum mismatch")
+    rows = [line.decode("utf-8") for line in body.splitlines() if line]
     if len(rows) != metadata["count"]:
         raise ValueError("restore source count mismatch")
     temporary = f"archive_restore_{table}"
@@ -37,21 +40,22 @@ def restore_file(conn, table: str, metadata: dict, archive: Path):
               (like public.{table} including defaults including generated including constraints)
               on commit drop
         """)
-        for payload in rows:
-            cur.execute(f"""
-                insert into pg_temp.{temporary}
-                select restored.*
-                  from jsonb_populate_record(null::public.{table}, %s::jsonb) restored
-            """, (payload,))
-        cur.execute(f"select count(*), count(distinct id) from pg_temp.{temporary}")
-        count, distinct_ids = cur.fetchone()
-        if count != metadata["count"] or distinct_ids != count:
-            raise RuntimeError("temporary restore count or identity mismatch")
-        cur.execute(f"select min(id::text), max(id::text) from pg_temp.{temporary}")
-        restored_ids = set(cur.fetchone())
-        source_ids = {str(json.loads(row)["id"]) for row in rows}
-        if not restored_ids.issubset(source_ids):
-            raise RuntimeError("temporary restore IDs mismatch")
+        # Pass original JSON text, preserving numeric precision and nested payloads.
+        batch = "[" + ",".join(rows) + "]"
+        cur.execute(f"""
+            insert into pg_temp.{temporary}
+            select * from jsonb_populate_recordset(null::public.{table}, %s::jsonb)
+        """, (batch,))
+        cur.execute(f"""
+            select count(*), count(distinct id),
+                   count(*) filter (where original.value = to_jsonb(t))
+              from pg_temp.{temporary} t
+              left join jsonb_array_elements(%s::jsonb) original
+                on t.id = (original.value->>'id')::uuid
+        """, (batch,))
+        count, distinct_ids, identical = cur.fetchone()
+        if not count or count != metadata["count"] or distinct_ids != count or identical != count:
+            raise RuntimeError("temporary restore count, identity or field mismatch")
     return count
 
 
