@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from scripts.workers.database_archive_full import PROFILES
-from scripts.workers.database_archive_cleanup import RAW_WHERE, verified_raw_rows
+from scripts.workers.database_archive_cleanup import RAW_WHERE, verified_raw_rows, pending_archives
 
 
 def verified_manifests(destination: Path, table: str, limit: int):
@@ -76,7 +76,14 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.files <= 100 or args.destination.drive.upper() != "E:":
         parser.error("1..100 files and an E: destination are required")
-    manifests = verified_manifests(args.destination, args.table, args.files)
+    if args.table == "raw_shop_scrapes":
+        manifests = [(metadata, manifest.parent / metadata["file"])
+                     for manifest, _, metadata, _ in pending_archives(args.destination, args.table, args.files)]
+        if not manifests:
+            print(json.dumps({"table": args.table, "files": 0, "eligible": 0, "deleted": 0}))
+            return
+    else:
+        manifests = verified_manifests(args.destination, args.table, args.files)
     if not manifests:
         raise SystemExit("no verified archives found")
 
@@ -98,6 +105,12 @@ def main():
         with conn.cursor() as cur:
             cur.execute("set transaction read only")
             cur.execute("set local statement_timeout = '60s'")
+            if lines:
+                cur.execute("""select has_table_privilege(current_user,'retention_private.bol_state',
+                               'SELECT') and has_table_privilege(current_user,'retention_private.bol_state',
+                               'INSERT') and has_table_privilege(current_user,'retention_private.bol_state','UPDATE')""")
+                if not cur.fetchone()[0]:
+                    raise RuntimeError("Compact Bol state unavailable for the database role")
             counts = raw_counts(cur, all_ids, lines) if lines else price_counts(cur, all_ids)
         conn.rollback()
     print(json.dumps({"table": args.table, "files": len(manifests),

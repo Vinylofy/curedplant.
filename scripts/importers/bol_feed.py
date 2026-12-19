@@ -599,29 +599,49 @@ def verify_written(cur, written, error):
         raise FeedError(error)
 
 
-def latest_bol_evidence(cur, keys):
-    """Compare only with the most recent state, so A -> B -> A survives."""
-    if not keys:
-        return {}
-    shops, products = zip(*sorted(set(keys)))
+def content_hash(offer):
+    content = {k: v for k, v in offer.items() if k not in {"captured_at", "bol_import_digest"}}
+    return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).digest()
+
+
+def compact_payload(offer, digest):
+    # These fields already have typed columns on raw_shop_scrapes.
+    duplicate = {"title", "product_url", "product_id", "ean", "price", "captured_at"}
+    return {**{k: v for k, v in offer.items() if k not in duplicate}, "bol_import_digest": digest}
+
+
+def unchanged_bol(cur, items):
+    """Update compact evidence atomically with the price. Seed from legacy raw on first use."""
+    if not items:
+        return set()
+    keys = {(shop, str(o["product_id"])): o for shop, o in items}
+    shops, products = zip(*keys)
     cur.execute("""
-        select k.shop, k.product, e.payload
+        select k.shop, k.product, b.content_hash, e.payload
         from unnest(%s::text[], %s::text[]) k(shop, product)
-        cross join lateral (
+        left join retention_private.bol_state b on b.shop_id=k.shop and b.source_product_id=k.product
+        left join lateral (
             select payload from public.raw_shop_scrapes
-            where shop_id=k.shop and source_product_id=k.product
+            where b.content_hash is null and shop_id=k.shop and source_product_id=k.product
               and parse_status='bol_affiliate_evidence'
             order by scraped_at desc, id desc limit 1
-        ) e
+        ) e on true
     """, (list(shops), list(products)))
-    return {(shop, product): payload for shop, product, payload in cur.fetchall()}
-
-
-def same_bol_content(previous, offer):
-    def content(row):
-        return {key: value for key, value in row.items()
-                if key not in {"captured_at", "bol_import_digest"}}
-    return bool(previous) and content(previous) == content(offer)
+    changed, unchanged = [], set()
+    for shop, product, stored, legacy in cur.fetchall():
+        offer = keys[shop, product]
+        digest = content_hash(offer)
+        if stored == digest or (stored is None and legacy and content_hash(legacy) == digest):
+            unchanged.add((shop, product))
+        if stored != digest:
+            changed.append((shop, product, offer["ean"], digest))
+    if changed:
+        cur.execute("""insert into retention_private.bol_state(shop_id,source_product_id,ean,content_hash)
+                       select * from unnest(%s::text[],%s::text[],%s::text[],%s::bytea[])
+                       on conflict (shop_id,source_product_id) do update
+                       set ean=excluded.ean,content_hash=excluded.content_hash""",
+                    tuple(list(col) for col in zip(*changed)))
+    return unchanged
 
 
 def publish_bulk_rows(cur, plan, shops, captured, stats, written, existing_only):
@@ -695,10 +715,10 @@ def publish_bulk_rows(cur, plan, shops, captured, stats, written, existing_only)
         eligible.append((offer,pid,shop,digest))
     if not eligible:
         return
-    latest = latest_bol_evidence(cur, [(shop, o["product_id"]) for o, _, shop, _ in eligible])
+    unchanged = unchanged_bol(cur, [(shop, o) for o, _, shop, _ in eligible])
     eligible = [(o, pid, shop, digest) for o, pid, shop, digest in eligible
                 if not (old.get((pid, shop)) == captured
-                        and same_bol_content(latest.get((shop, o["product_id"])), o))]
+                        and (shop, str(o["product_id"])) in unchanged)]
     if not eligible:
         return
     cur.execute("""select distinct on (product_id,shop_id) product_id,shop_id,price,availability
@@ -711,9 +731,9 @@ def publish_bulk_rows(cur, plan, shops, captured, stats, written, existing_only)
         price_rows.append((pid,shop,record,captured))
         if history.get((pid,shop)) != (record.price,record.availability):
             history_rows.append((pid,shop,record))
-        if not same_bol_content(latest.get((shop, offer["product_id"])), offer):
+        if (shop, str(offer["product_id"])) not in unchanged:
             raw_rows.append((shop,offer['product_url'],offer['product_id'],offer['title'],offer['ean'],
-                             offer['price'],offer['availability'],Jsonb({**offer,'bol_import_digest':digest}),captured))
+                             offer['price'],offer['availability'],Jsonb(compact_payload(offer, digest)),captured))
         written.append((pid,shop,record.price,record.product_url))
     upsert_prices(cur,price_rows)
     insert_history_rows(cur,history_rows)
@@ -823,9 +843,7 @@ def publish(plan, dsn, shops, approved=False, existing_only=False, bulk=False):
                     continue
                 # Repeat of the same snapshot makes no price/history/content writes.
                 digest = hashlib.sha256(json.dumps(offer, sort_keys=True).encode()).hexdigest()
-                key = (str(shop_id), offer["product_id"])
-                previous = latest_bol_evidence(cur, [key]).get(key)
-                unchanged = same_bol_content(previous, offer)
+                unchanged = bool(unchanged_bol(cur, [(str(shop_id), offer)]))
                 if old and old[0] == captured and unchanged:
                     continue
                 upsert_price(cur, str(product_id), shop_id, record, captured)
@@ -843,7 +861,7 @@ def publish(plan, dsn, shops, approved=False, existing_only=False, bulk=False):
                         values (%s,%s,%s,%s,%s,%s,%s,%s,%s,'bol_affiliate_evidence')""",
                                 (str(shop_id), offer["product_url"], offer["product_id"], offer["title"],
                                  offer["ean"], offer["price"], offer["availability"],
-                                 Jsonb({**offer, "bol_import_digest": digest}), captured))
+                                 Jsonb(compact_payload(offer, digest)), captured))
                     stats["raw_inserted"] += 1
                 written.append((str(product_id), shop_id, Decimal(offer["price"]), offer["product_url"]))
                 stats["updated_offers"] += 1

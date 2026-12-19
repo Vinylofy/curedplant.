@@ -26,12 +26,14 @@ class RawRoundTrip(unittest.TestCase):
             with psycopg.connect(server.get_uri()) as db:
                 db.execute("""
                     create table raw_shop_scrapes(id uuid primary key, shop_id text,
-                        scraped_at timestamptz, payload jsonb, title text, ean_raw text, source_url text default 'url');
+                        scraped_at timestamptz, payload jsonb, title text, ean_raw text, source_url text default 'url',
+                        parse_status text default 'raw', source_product_id text);
                     create table shop_product_links(shop_id text,source_url text,payload jsonb,
                         ean_enrichment_status text,last_detail_scraped_at timestamptz);
+                    create table album_offer_queue(last_raw_id uuid);
                     create table staged_offers(raw_scrape_id uuid references raw_shop_scrapes);
                     insert into raw_shop_scrapes
-                    select gen_random_uuid(), 'a', now() - interval '8 days',
+                    select gen_random_uuid(), 'a', now() - interval '31 days',
                         '{"number":1234567890123456789.123456789}', i::text, null
                     from generate_series(1,5) i;
                     update raw_shop_scrapes set ean_raw='123', payload='{"source":"curedplant_daily_ean"}'

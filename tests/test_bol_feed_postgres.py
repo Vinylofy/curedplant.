@@ -49,6 +49,8 @@ class BolPostgresTests(unittest.TestCase):
         cls.dsn = make_conninfo(DSN, dbname=cls.dbname)
         with psycopg.connect(cls.dsn) as conn:
             conn.execute(SCHEMA)
+            ddl = Path("scripts/maintenance/sql/bol_state.sql").read_text()
+            conn.execute(ddl.replace("public, anon, authenticated", "public"))
 
     @classmethod
     def tearDownClass(cls):
@@ -57,7 +59,7 @@ class BolPostgresTests(unittest.TestCase):
 
     def setUp(self):
         with psycopg.connect(self.dsn) as conn:
-            conn.execute("truncate public.raw_shop_scrapes,public.price_history,public.prices,public.products,public.shop_shipping_destinations,public.shops cascade")
+            conn.execute("truncate retention_private.bol_state,public.raw_shop_scrapes,public.price_history,public.prices,public.products,public.shop_shipping_destinations,public.shops cascade")
             self.shops = {}
             for country in ["NL", "BE"]:
                 self.shops[country] = str(conn.execute(
@@ -108,6 +110,33 @@ class BolPostgresTests(unittest.TestCase):
 
             self.assertEqual(conn.execute("select count(*) from raw_shop_scrapes").fetchone()[0], 4)
             self.assertEqual(conn.execute("select min(last_seen_at) from prices").fetchone()[0], current)
+
+    def test_initial_state_reuses_legacy_json_without_duplicate(self):
+        self.write()
+        with psycopg.connect(self.dsn) as db:
+            db.execute("truncate retention_private.bol_state")
+            for offer in self.plan["offers"]:
+                db.execute("update raw_shop_scrapes set payload=%s where shop_id=%s and source_product_id=%s",
+                           (json.dumps(offer), self.shops[offer["country"]],offer["product_id"]))
+        self.assertEqual(self.write()["updated_offers"], 0)
+        with psycopg.connect(self.dsn) as db:
+            self.assertEqual(db.execute("select count(*) from retention_private.bol_state").fetchone()[0], 4)
+
+    def test_compact_state_survives_expired_raw_and_tracks_changes(self):
+        plan = deepcopy(self.plan)
+        for i in range(3):
+            stamp = (datetime.now(timezone.utc) - timedelta(minutes=5-i)).isoformat()
+            plan["captured_at"] = stamp
+            for offer in plan["offers"]:
+                offer["captured_at"] = stamp
+            if i == 2:
+                plan["offers"][0]["title"] += " Limited"
+            stats = publish(plan, self.dsn, self.shops, approved=True, bulk=bool(i))
+            self.assertEqual(stats["raw_inserted"], [4, 0, 1][i])
+            with psycopg.connect(self.dsn) as db:
+                self.assertEqual(db.execute("select count(*) from retention_private.bol_state").fetchone()[0], 4)
+                self.assertEqual(db.execute("select count(*) from raw_shop_scrapes where payload ? 'product_url'").fetchone()[0], 0)
+                db.execute("delete from raw_shop_scrapes")
 
     def test_bulk_transitions_survive_repetition_and_return_to_original(self):
         plan = deepcopy(self.plan)

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.workers.database_archive_full import PROFILES
+from scripts.workers.raw_retention import RAW_WHERE, defer, deferred_state, next_check
 
 # Direct PostgreSQL UUID batches; large enough to reduce commit overhead while
 # keeping each destructive transaction small and independently resumable.
@@ -27,6 +28,10 @@ def pending_archives(destination: Path, table: str, limit: int):
         marker = manifest.with_suffix(".cleanup.json")
         if marker.exists():
             continue
+        if table == "raw_shop_scrapes":
+            state = deferred_state(marker)
+            if state and state[0] >= datetime.now(timezone.utc):
+                continue
         metadata = json.loads(manifest.read_text(encoding="utf-8"))
         archive = manifest.parent / metadata["file"]
         body = archive.read_bytes()
@@ -58,26 +63,6 @@ def verified_raw_rows(manifest, metadata, ids):
             or any(row["shop_id"] != metadata["shop_id"] for row in records)):
         raise ValueError("raw archive source mismatch")
     return lines
-
-
-RAW_WHERE = """where r.id = any(%s::uuid[])
-               and r.id = (archived.value->>'id')::uuid
-               and r.scraped_at < now() - interval '7 days'
-               and to_jsonb(r) = archived.value
-               and (r.payload->>'source' is distinct from 'curedplant_daily_ean'
-                    or nullif(r.ean_raw, '') is null
-                    or exists (
-                        select 1 from public.shop_product_links l
-                         where l.shop_id=r.shop_id and l.source_url=r.source_url
-                           and l.payload->>'last_successful_ean'=r.ean_raw
-                           and l.payload->>'last_successful_ean_at' is not null
-                           and l.payload->'curedplant_daily_ean'->>'ean'=r.ean_raw
-                           and l.ean_enrichment_status='found'
-                           and l.last_detail_scraped_at is not null
-                    ))
-               and not exists (
-                   select 1 from public.staged_offers s where s.raw_scrape_id = r.id
-               )"""
 
 
 def delete_chunk(cur, table: str, ids: list[str], raw_rows=None):
@@ -152,11 +137,26 @@ def main():
                 conn.commit()
                 if raw:
                     time.sleep(0.25)
-            retained = metadata["count"] - deleted
-            write_marker(marker, metadata, deleted, retained)
             total_deleted += deleted
+            previously_deleted = 0
+            after = None
+            if raw:
+                state = deferred_state(marker)
+                previously_deleted = state[1] if state else 0
+                if previously_deleted + deleted < metadata["count"]:
+                    with conn.cursor() as cur:
+                        cur.execute("set local statement_timeout = '30s'")
+                        after = next_check(cur, lines)
+                    conn.rollback()
+            cumulative = previously_deleted + deleted
+            retained = metadata["count"] - cumulative
+            if after:
+                defer(marker, after, cumulative)
+            else:
+                write_marker(marker, metadata, cumulative, retained)
+                marker.with_suffix(".deferred").unlink(missing_ok=True)
             print(json.dumps({"table": args.table, "manifest": manifest.name,
-                              "deleted": deleted, "retained": retained}), flush=True)
+                              "deleted": deleted, "retained": retained, "deferred": bool(after)}), flush=True)
     if args.table == "raw_shop_scrapes":
         from scripts.workers.raw_archive_rotation import rotate
         print(json.dumps({"expired_raw_files": rotate(args.destination, args.files)}), flush=True)

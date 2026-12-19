@@ -2,7 +2,7 @@
 
 Vanaf **19 november 2026 00:00 UTC** gebruikt de bestaande E:-archiefworkflow
 een bewaartermijn van 34 dagen voor `public.price_history`. Tot dat moment blijft
-de oude grens van 90 dagen actief. `raw_shop_scrapes` volgt het [afzonderlijke zevendaagse beleid](raw-archive.md).
+de oude grens van 90 dagen actief. `raw_shop_scrapes` volgt het [afzonderlijke bewaarbeleid](raw-archive.md).
 
 De geplande workflow draait om 00:35, 06:35, 12:35 en 18:35 UTC. Iedere run
 kopieert eerst begrensde batches naar `E:\Vinylofy\database-archive`, valideert

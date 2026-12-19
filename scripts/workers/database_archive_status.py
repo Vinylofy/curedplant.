@@ -56,9 +56,9 @@ def main():
             conn.rollback()
             archived = archived_rows(args.destination, table)
             report["tables"][table] = {
-                "retention_days": days, "database_rows": total,
+                "retention_days": days if table == "price_history" else None, "minimum_export_age_days": days, "database_rows": total,
                 "historical_rows": historical, "archived_rows": archived,
-                "remaining_to_archive": max(0, historical - archived),
+                "remaining_to_archive": None,
             }
     print(json.dumps(report), flush=True)
 

@@ -1,49 +1,45 @@
-# Ruwe scraperdata
+# Bewaarbeleid voor ruwe winkeldata
 
-De workflow database-archive-e-pilot.yml in curedplant. draait vier keer per dag
-op de Windows-runner. De grens voor raw_shop_scrapes is zeven dagen.
-De bestaande JSONL-bestanden op E:\Vinylofy\database-archive zijn de enige
-bekende archiefkopie. Verlies van deze schijf kan dus onherstelbaar zijn.
+De Windows-workflow database-archive-e-pilot.yml kopieert vanaf 48 uur na
+scraped_at naar E:. Het exportmoment en de verwijdertermijn zijn afzonderlijk.
+De prijsreeks behoudt de bestaande 34 dagen en bescherming van de laatste prijs.
 
-Elke winkel heeft een eigen checkpoint op scraped_at en id. Een leesronde
-stopt voor die winkel bij een onvolledige batch. Achteraf ingevoerde records
-met een oudere sleutel vallen buiten die cursor. De historische som van alle
-manifesten zegt daarom niets over de exacte resterende achterstand.
+| Soort waarneming | Minimumleeftijd voor verwijdering |
+|---|---:|
+| Bol met bronproduct, EAN en importhash | 48 uur |
+| Overige succesvolle waarneming met zelfstandig EAN-bewijs | 72 uur |
+| Herkende fout | 7 dagen |
+| Ontbrekende EAN, open match, metadata-uitstel of onbekende status | 30 dagen |
 
-Voor controle gebruik je workflow_dispatch met dataset raw_shop_scrapes en
-operation restore-test. Twee checkpointbestanden worden met SHA-256 gecontroleerd
-en teruggelezen in tijdelijke PostgreSQL-tabellen. De controle vergelijkt
-unieke IDs, aantallen en alle JSON-velden. De transactie wordt teruggedraaid.
-Dit bewijst alleen de leesbaarheid van de geselecteerde bestanden.
+De classificatie staat in scripts/workers/raw_retention.py. Expliciete fouten
+gaan voor ontbrekende EAN's. Staging en de albumwachtrij houden gekoppelde
+rijen vast. Een niet-Bol EAN blijft beschermd als geen bevestigd, gedateerd
+bewijs bij dezelfde winkel en URL bestaat. Voor dagelijkse EAN-verrijking
+moet ook de oorspronkelijke EAN van de worker gelijk zijn.
 
-De geplande cleanup vergelijkt per maximaal 500 rijen de volledige inhoud
-met de kopie, inclusief tijdstip en payload. Records van maximaal zeven dagen,
-stagingverwijzingen en dagelijkse EAN-bewijzen zonder bevestigde kopie blijven beschermd.
-De prijsworker combineert de raw EAN met het eerder vastgelegde, gedateerde
-EAN-bewijs uit shop_product_links. Bij verschillende geldige codes wordt
-geen automatische match gekozen.
-De planmodus gebruikt dezelfde selectie. Een gemarkeerd bestand wordt niet
-automatisch opnieuw verwerkt als een koppeling later vervalt. Bij een afwijking
-in het bestandsformaat of de controlesom stopt de verwerking. Onderzoek dan
-het manifest en de schijf voordat je de workflow hervat. Verwijder geen
-checkpointbestanden om een herstart te forceren.
+De geplande taak verwerkt maximaal 60 batches van 2.000 regels per run en
+maximaal 60 cleanupbestanden. Iedere transactie verwijdert maximaal 500
+raw records na SHA-256-controle van de export en vergelijking van alle velden
+met de actuele rij. Bestanden met meerdere termijnen krijgen een deferred-bestand
+voor de volgende termijn. Alleen een afgerond bestand krijgt een cleanupmarker.
+Later vrijgegeven koppelingen en invoer achter een reeds gepasseerd
+checkpoint vragen een aparte controle. Verplaats de cursor niet handmatig.
 
-De prijsretentie en de levensduur van bestaande bestanden op E: zijn ongewijzigd.
+Kies cleanup-plan met dataset raw_shop_scrapes voor een alleen-lezen controle
+van maximaal tien wachtende bestanden. Restore-test leest twee checkpoints
+terug in tijdelijke tabellen. De E:-schijf is de enige bekende archiefkopie.
+Zeven dagen na afronding vervallen bestanden met de rolling-raw-v1-markering,
+behalve het laatste herstelpunt per winkel. Oudere bestanden zonder markering
+blijven buiten de automatische rotatie.
 
+## Bol
 
-Per geplande run verwerkt de taak maximaal 60 nieuwe raw batches van 2.000
-rijen en maximaal 60 cleanupbestanden. Daardoor loopt de achterstand geleidelijk
-terug. De grens is een minimumleeftijd, geen garantie dat na zeven dagen elke
-rij verdwenen is.
-
-Na zeven dagen vanaf de cleanup vervallen nieuwe voltooide raw kopieën
-met de markering rolling-raw-v1. Het actuele checkpoint per winkel blijft
-bewaard voor herstel. Bestanden zonder die markering, inclusief de bestaande
-archieven, worden niet automatisch verwijderd. De rotatie controleert de
-checksum en bestandsidentiteit en verwerkt maximaal 60 bestanden per geplande run.
-
-Bol vergelijkt met de laatste inhoud per winkel en bronproduct. Alleen de
-waarnemingstijd en de importhash tellen niet mee bij die vergelijking.
-Een nieuwe controle werkt de actuele prijs en controletermijn bij. Als de
-vorige raw kopie al verlopen is, wordt een nieuwe basiswaarneming geschreven.
-Vergelijk raw_inserted met updated_offers in de Bol-importsamenvatting.
+Voer scripts/maintenance/sql/bol_state.sql eenmalig uit vóór ingebruikname op
+een nieuwe database. De importer bewaart per winkel en bronproduct één EAN en
+een inhoudshash in retention_private.bol_state. De eerste verwerking vergelijkt
+met de laatste bestaande raw waarneming. De prijs, historie en compacte staat
+worden in dezelfde transactie verwerkt. Een nieuwe meting zonder inhoudelijke
+wijziging werkt de actualiteit bij en slaat geen volledig raw record op. De
+getypeerde velden vervangen duplicaten in de nieuwe JSON. De importhash blijft
+bij de waarneming. Bij terugdraaien van de importer de staat vóór heractivering
+opnieuw valideren tegen de actuele feed.
