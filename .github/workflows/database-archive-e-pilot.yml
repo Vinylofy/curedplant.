@@ -1,14 +1,12 @@
 name: "DATABASE | E drive historical archive"
 on:
-  schedule:
-    - cron: "35 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       operation:
         description: "Read-only inventory or verified archive copy"
         type: choice
         options: [archive-full, archive-bol, restore-test, cleanup-plan, cleanup-write, status, inventory]
-        default: archive-full
+        default: status
       dataset:
         description: "Historical dataset for archive-full"
         type: choice
@@ -64,8 +62,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.operation == 'archive-bol'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          ROW_LIMIT: ${{ github.event_name == 'schedule' && '500' || inputs.limit }}
-          BATCH_LIMIT: ${{ github.event_name == 'schedule' && '200' || inputs.batches }}
+          ROW_LIMIT: ${{ inputs.limit }}
+          BATCH_LIMIT: ${{ inputs.batches }}
         run: |
           $ErrorActionPreference = 'Stop'
           $python = Join-Path $env:LOCALAPPDATA 'Vinylofy\bol-feed-venv\Scripts\python.exe'
@@ -76,11 +74,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         working-directory: ${{ env.ARCHIVE_SOURCE_DIR }}
       - name: Archive historical raw source rows
-        if: github.event_name == 'schedule' || (inputs.operation == 'archive-full' && (inputs.dataset == 'both' || inputs.dataset == 'raw_shop_scrapes'))
+        if: (inputs.operation == 'archive-full' && (inputs.dataset == 'both' || inputs.dataset == 'raw_shop_scrapes'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          ROW_LIMIT: ${{ github.event_name == 'schedule' && '2000' || inputs.limit }}
-          BATCH_LIMIT: ${{ github.event_name == 'schedule' && '60' || inputs.batches }}
+          ROW_LIMIT: ${{ inputs.limit }}
+          BATCH_LIMIT: ${{ inputs.batches }}
         run: |
           $ErrorActionPreference = 'Stop'
           $python = Join-Path $env:LOCALAPPDATA 'Vinylofy\bol-feed-venv\Scripts\python.exe'
@@ -88,11 +86,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         working-directory: ${{ env.ARCHIVE_SOURCE_DIR }}
       - name: Archive historical price observations
-        if: github.event_name == 'schedule' || (inputs.operation == 'archive-full' && (inputs.dataset == 'both' || inputs.dataset == 'price_history'))
+        if: (inputs.operation == 'archive-full' && (inputs.dataset == 'both' || inputs.dataset == 'price_history'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          ROW_LIMIT: ${{ github.event_name == 'schedule' && '2000' || inputs.limit }}
-          BATCH_LIMIT: ${{ github.event_name == 'schedule' && '500' || inputs.batches }}
+          ROW_LIMIT: ${{ inputs.limit }}
+          BATCH_LIMIT: ${{ inputs.batches }}
         run: |
           $ErrorActionPreference = 'Stop'
           $python = Join-Path $env:LOCALAPPDATA 'Vinylofy\bol-feed-venv\Scripts\python.exe'
@@ -160,11 +158,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         working-directory: ${{ env.ARCHIVE_SOURCE_DIR }}
       - name: Delete bounded verified raw archive rows
-        if: github.event_name == 'schedule' || (inputs.operation == 'cleanup-write' && (inputs.dataset == 'both' || inputs.dataset == 'raw_shop_scrapes'))
+        if: (inputs.operation == 'cleanup-write' && (inputs.dataset == 'both' || inputs.dataset == 'raw_shop_scrapes'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          CONFIRM_CLEANUP: ${{ github.event_name == 'schedule' && 'SINGLE_E_COPY_RISK_ACCEPTED' || inputs.confirm_cleanup }}
-          CLEANUP_FILES: ${{ github.event_name == 'schedule' && '60' || inputs.batches }}
+          CONFIRM_CLEANUP: ${{ inputs.confirm_cleanup }}
+          CLEANUP_FILES: ${{ inputs.batches }}
         run: |
           $ErrorActionPreference = 'Stop'
           $python = Join-Path $env:LOCALAPPDATA 'Vinylofy\bol-feed-venv\Scripts\python.exe'
@@ -172,11 +170,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         working-directory: ${{ env.ARCHIVE_SOURCE_DIR }}
       - name: Delete bounded verified price archive rows
-        if: github.event_name == 'schedule' || (inputs.operation == 'cleanup-write' && (inputs.dataset == 'both' || inputs.dataset == 'price_history'))
+        if: (inputs.operation == 'cleanup-write' && (inputs.dataset == 'both' || inputs.dataset == 'price_history'))
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          CONFIRM_CLEANUP: ${{ github.event_name == 'schedule' && 'SINGLE_E_COPY_RISK_ACCEPTED' || inputs.confirm_cleanup }}
-          CLEANUP_FILES: ${{ github.event_name == 'schedule' && '500' || inputs.batches }}
+          CONFIRM_CLEANUP: ${{ inputs.confirm_cleanup }}
+          CLEANUP_FILES: ${{ inputs.batches }}
         run: |
           $ErrorActionPreference = 'Stop'
           $python = Join-Path $env:LOCALAPPDATA 'Vinylofy\bol-feed-venv\Scripts\python.exe'

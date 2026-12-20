@@ -1,15 +1,16 @@
 # Bewaarbeleid voor ruwe winkeldata
 
-De Windows-workflow database-archive-e-pilot.yml kopieert vanaf 48 uur na
-scraped_at naar E:. Het exportmoment en de verwijdertermijn zijn afzonderlijk.
-De prijsreeks behoudt de bestaande 34 dagen en bescherming van de laatste prijs.
+De GitHub-workflow rolling-retention.yml verwerkt winkels om de beurt op Ubuntu.
+De prijsreeks behoudt 34 dagen en de laatste prijs per product en winkel.
+Bij gelijke tijdstempels bepaalt de hoogste UUID welke prijs blijft.
+Bol vereist ook een overeenkomende EAN in retention_private.bol_state.
 
 | Soort waarneming | Minimumleeftijd voor verwijdering |
 |---|---:|
 | Bol met bronproduct, EAN en importhash | 48 uur |
 | Overige succesvolle waarneming met zelfstandig EAN-bewijs | 72 uur |
 | Herkende fout | 7 dagen |
-| Ontbrekende EAN, open match, metadata-uitstel of onbekende status | 30 dagen |
+| Ontbrekende EAN, open match, metadata-uitstel of onbekende status | Na 30 dagen beoordelen, geen automatische verwijdering |
 
 De classificatie staat in scripts/workers/raw_retention.py. Expliciete fouten
 gaan voor ontbrekende EAN's. Staging en de albumwachtrij houden gekoppelde
@@ -17,13 +18,23 @@ rijen vast. Een niet-Bol EAN blijft beschermd als geen bevestigd, gedateerd
 bewijs bij dezelfde winkel en URL bestaat. Voor dagelijkse EAN-verrijking
 moet ook de oorspronkelijke EAN van de worker gelijk zijn.
 
-De geplande taak verwerkt maximaal 60 batches van 2.000 regels per run en
-maximaal 60 cleanupbestanden. Iedere transactie verwijdert maximaal 500
-raw records na SHA-256-controle van de export en vergelijking van alle velden
-met de actuele rij. Bestanden met meerdere termijnen krijgen een deferred-bestand
-voor de volgende termijn. Alleen een afgerond bestand krijgt een cleanupmarker.
-Later vrijgegeven koppelingen en invoer achter een reeds gepasseerd
-checkpoint vragen een aparte controle. Verplaats de cursor niet handmatig.
+Per dataset verwerkt de taak maximaal 200 batches van 500 rijen per run.
+De cursor per winkel in retention_private.sweep_cursor wordt in dezelfde
+transactie bijgewerkt. Een nieuwe ronde controleert beschermde en vergrendelde
+rijen opnieuw. De bewaartermijnen zijn ondergrenzen. Bij achterstand blijven
+gegevens langer aanwezig. Iedere run meldt de aantallen bekeken, verwijderde
+en nog te verwerken winkels of rijen. Een fout geeft een rode run.
+Bij verouderde of mislukte WAL-archivering stopt de schrijftaak.
+
+Zet de repositoryvariabele RETENTION_PAUSED op true om volgende runs te pauzeren.
+Gebruik preview voor een steekproef zonder wijzigingen. Pilot verwijdert maximaal
+60 keer 50 rijen per dataset. Verwijderde rijen zijn alleen via een bestaande
+kopie of databaseback-up terug te halen.
+
+## Handmatig E-archief
+
+De Windows-workflow database-archive-e-pilot.yml heeft geen planning meer.
+Bestaande archieven blijven staan. Gebruik voor controle de alleen-lezen opties.
 
 Kies cleanup-plan met dataset raw_shop_scrapes voor een alleen-lezen controle
 van maximaal tien wachtende bestanden. Restore-test leest twee checkpoints
