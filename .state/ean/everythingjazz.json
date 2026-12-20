@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "everythingjazz",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-13"
+    "signature": "009f5a87f861816ca0a0a92552a97a06ea81445c289a89d31f65e4b18c137f5b"
   },
   "budget": {
     "date": "2026-12-20",
