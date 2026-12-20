@@ -17,7 +17,7 @@ jobs:
   catchup:
     if: github.ref == 'refs/heads/main' && vars.RETENTION_PAUSED != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 175
+    timeout-minutes: 335
     outputs:
       active: ${{ steps.pass.outputs.active }}
     steps:

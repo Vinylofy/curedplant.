@@ -10,8 +10,21 @@ from scripts.workers.raw_retention import HOURS, SAFE, DUE
 
 PROFILES = {"price_history": ("captured_at", 816), "raw_shop_scrapes": ("scraped_at", 48)}
 STATE = "retention_private.sweep_cursor"
+BOL = "f08437c2-1d85-47a6-94f9-33a55612d5cc"
+
+
+def ensure_bol_eans(db):
+    db.execute("""create table if not exists retention_private.bol_product_eans(
+        source_product_id text not null, ean text not null,
+        primary key(source_product_id,ean))""")
+
+
 RAW = f"""({HOURS}) < 720 and {DUE} < now() and {SAFE}
-    and (r.parse_status is distinct from 'bol_affiliate_evidence' or exists (
+    and (r.parse_status is distinct from 'bol_affiliate_evidence' or
+        (r.shop_id='{BOL}' and r.ean_raw ~ '^[0-9]{{8,14}}$'
+         and nullif(btrim(r.source_product_id),'') is not null
+         and r.payload->>'bol_import_digest' ~ '^[0-9a-f]{{64}}$')
+        or exists (
         select 1 from retention_private.bol_state b
         where b.shop_id=r.shop_id and b.source_product_id=r.source_product_id
           and b.ean=r.ean_raw))
@@ -41,6 +54,16 @@ def batch(db, table, shop, cursor, size, write, *, catchup=False):
     after = f"and (r.{stamp},r.id) > (%s,%s)" if cursor else ""
     action = (f"delete from public.{table} r using page p where r.id=p.id and {policy} returning r.id"
               if write else f"select r.id from public.{table} r join page p on r.id=p.id where {policy}")
+    # Persist only the identity pairs, never overwrite the live importer hash.
+    evidence = ""
+    if write and table == "raw_shop_scrapes" and shop == BOL:
+        action += ",r.source_product_id,r.ean_raw,r.parse_status"
+        evidence = """, saved as (
+            insert into retention_private.bol_product_eans(source_product_id,ean)
+            select distinct source_product_id,ean_raw from matched
+            where parse_status='bol_affiliate_evidence'
+            on conflict do nothing
+        )"""
     locking = 'for update' if catchup else ('for update skip locked' if write else '')
     with db.transaction():
         count, eligible, ts, key, review = db.execute(f"""
@@ -48,7 +71,7 @@ def batch(db, table, shop, cursor, size, write, *, catchup=False):
               select r.id,r.{stamp} from public.{table} r
               where r.shop_id=%s and r.{stamp}<now()-interval '{hours} hours' {after}
               order by r.{stamp},r.id limit %s {locking}
-            ), matched as ({action})
+            ), matched as ({action}){evidence}
             select (select count(*) from page),(select count(*) from matched),
                    last_row.{stamp},last_row.id,
                    (select count(*) from page p left join matched m on p.id=m.id
@@ -82,6 +105,8 @@ def run(db, table, write, size, batches):
                  and (last_failed_time is null or last_failed_time < last_archived_time)
                  from pg_stat_archiver""").fetchone()[0]:
             raise RuntimeError("WAL archiving stale or failed")
+        if table == "raw_shop_scrapes":
+            ensure_bol_eans(db)
         db.execute(f"""create table if not exists {STATE}(
             dataset text, shop text, ts timestamptz not null, key uuid not null,
             primary key(dataset,shop))""")

@@ -3,7 +3,7 @@
 De GitHub-workflow rolling-retention.yml verwerkt winkels om de beurt op Ubuntu.
 De prijsreeks behoudt 34 dagen en de laatste prijs per product en winkel.
 Bij gelijke tijdstempels bepaalt de hoogste UUID welke prijs blijft.
-Bol vereist ook een overeenkomende EAN in retention_private.bol_state.
+Voor Bol bewaart de cleanup de product-ID en EAN in retention_private.bol_product_eans in dezelfde transactie. De actuele importerstatus blijft intact.
 
 | Soort waarneming | Minimumleeftijd voor verwijdering |
 |---|---:|

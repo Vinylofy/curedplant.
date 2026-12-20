@@ -5,7 +5,7 @@ from collections import deque
 
 import psycopg
 
-from scripts.workers.rolling_retention import PROFILES, batch, shops
+from scripts.workers.rolling_retention import BOL, PROFILES, batch, shops, ensure_bol_eans
 
 LEDGER = "retention_private.catchup_20261220"
 
@@ -37,11 +37,17 @@ def sweep(db, kickoff):
         if not kickoff:
             return False
         start(db)
+    with db.transaction():
+        if not db.execute("select to_regclass('retention_private.bol_product_eans')").fetchone()[0]:
+            ensure_bol_eans(db)
+            # One-time replay of previously protected rows. Preserve deletion totals.
+            db.execute(f"""update {LEDGER} set ts=null,key=null,done=false
+                where dataset='raw_shop_scrapes' and shop=%s""", (BOL,))
     queue = deque(db.execute(f"""select dataset,shop,ts,key from {LEDGER} where not done
         order by row_number() over(partition by dataset order by scanned,shop),dataset""").fetchall())
     if not queue:
         return False
-    end = time.monotonic() + 165*60
+    end = time.monotonic() + 320*60
     steps = failures = 0
     while queue and time.monotonic() < end:
         if steps % 10 == 0 and not ready(db):

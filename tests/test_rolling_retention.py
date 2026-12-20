@@ -69,3 +69,16 @@ class SweepTest(unittest.TestCase):
                 batch(db, raw, "a", None, 500, True, catchup=True)
                 self.assertEqual(db.execute(f"select scanned,deleted,done from {LEDGER} where dataset='raw_shop_scrapes'").fetchone(),(9,0,True))
                 self.assertEqual(db.execute("select count(*) from retention_private.sweep_cursor").fetchone()[0],0)
+
+                from scripts.workers.rolling_retention import BOL, ensure_bol_eans
+                db.execute("""insert into raw_shop_scrapes(shop_id,scraped_at,parse_status,ean_raw,payload,source_product_id)
+                    select %s,now()-h*interval '1 hour','bol_affiliate_evidence','1234567890123',
+                        jsonb_build_object('bol_import_digest',repeat('a',64)), 'old'
+                    from (values (49),(50),(47)) v(h)""",(BOL,))
+                with self.assertRaises(psycopg.errors.UndefinedTable):
+                    batch(db,raw,BOL,None,500,True)
+                ensure_bol_eans(db)
+                self.assertEqual(batch(db,raw,BOL,None,500,True)[:2], (2,2))
+                self.assertEqual(db.execute("select * from retention_private.bol_product_eans").fetchall(),
+                                 [('old','1234567890123')])
+                self.assertEqual(db.execute("select count(*) from raw_shop_scrapes where shop_id=%s",(BOL,)).fetchone()[0],1)
