@@ -64,4 +64,8 @@ class SweepTest(unittest.TestCase):
                         if not cursor:
                             break
                 self.assertEqual(deleted,1)
+                from scripts.workers.catchup import start, LEDGER
+                start(db)
+                batch(db, raw, "a", None, 500, True, catchup=True)
+                self.assertEqual(db.execute(f"select scanned,deleted,done from {LEDGER} where dataset='raw_shop_scrapes'").fetchone(),(9,0,True))
                 self.assertEqual(db.execute("select count(*) from retention_private.sweep_cursor").fetchone()[0],0)

@@ -35,18 +35,19 @@ def shops(db, table):
     """)]
 
 
-def batch(db, table, shop, cursor, size, write):
+def batch(db, table, shop, cursor, size, write, *, catchup=False):
     stamp, hours = PROFILES[table]
     policy = RAW if table == "raw_shop_scrapes" else PRICE
     after = f"and (r.{stamp},r.id) > (%s,%s)" if cursor else ""
     action = (f"delete from public.{table} r using page p where r.id=p.id and {policy} returning r.id"
               if write else f"select r.id from public.{table} r join page p on r.id=p.id where {policy}")
+    locking = 'for update' if catchup else ('for update skip locked' if write else '')
     with db.transaction():
         count, eligible, ts, key, review = db.execute(f"""
             with page as materialized (
               select r.id,r.{stamp} from public.{table} r
               where r.shop_id=%s and r.{stamp}<now()-interval '{hours} hours' {after}
-              order by r.{stamp},r.id limit %s {'for update skip locked' if write else ''}
+              order by r.{stamp},r.id limit %s {locking}
             ), matched as ({action})
             select (select count(*) from page),(select count(*) from matched),
                    last_row.{stamp},last_row.id,
@@ -56,6 +57,11 @@ def batch(db, table, shop, cursor, size, write):
               (select * from page order by {stamp} desc,id desc limit 1) last_row on true
         """, (shop, *(cursor or ()), size)).fetchone()
         # A completed pass starts again next run to revisit protected and locked rows.
+        if catchup:
+            db.execute("""update retention_private.catchup_20261220
+                set ts=%s, key=%s, deleted=deleted+%s, scanned=scanned+%s, done=%s
+                where dataset=%s and shop=%s and not done""",
+                (ts,key,eligible,count,count<size,table,str(shop)))
         if write:
             if count == size:
                 db.execute(f"""insert into {STATE} values (%s,%s,%s,%s)
