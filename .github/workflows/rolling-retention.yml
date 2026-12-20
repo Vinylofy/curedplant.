@@ -1,5 +1,7 @@
 name: DATABASE | Rolling retention
 on:
+  schedule:
+    - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -30,8 +32,13 @@ jobs:
       - name: Sweep old records
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
         run: |
           flags=(--pilot)
-          if [[ "$MODE" == pilot ]]; then flags+=(--write); fi
+          if [[ "$EVENT" == schedule ]]; then
+            flags=(--write)
+          elif [[ "$MODE" == pilot ]]; then
+            flags+=(--write)
+          fi
           python -m scripts.workers.rolling_retention "${{ matrix.dataset }}" "${flags[@]}"

@@ -18,12 +18,13 @@ rijen vast. Een niet-Bol EAN blijft beschermd als geen bevestigd, gedateerd
 bewijs bij dezelfde winkel en URL bestaat. Voor dagelijkse EAN-verrijking
 moet ook de oorspronkelijke EAN van de worker gelijk zijn.
 
-Per dataset verwerkt de taak maximaal 200 batches van 500 rijen per run.
+Elke drie uur start een ronde. Per dataset verwerkt de taak maximaal 200 batches van 500 rijen per run.
 De cursor per winkel in retention_private.sweep_cursor wordt in dezelfde
 transactie bijgewerkt. Een nieuwe ronde controleert beschermde en vergrendelde
 rijen opnieuw. De bewaartermijnen zijn ondergrenzen. Bij achterstand blijven
 gegevens langer aanwezig. Iedere run meldt de aantallen bekeken, verwijderde
 en nog te verwerken winkels of rijen. Een fout geeft een rode run.
+Het log vermeldt per batch en winkel hoeveel beschermde raw records ouder dan 30 dagen zijn onder protected_over_30d.
 Bij verouderde of mislukte WAL-archivering stopt de schrijftaak.
 
 Zet de repositoryvariabele RETENTION_PAUSED op true om volgende runs te pauzeren.

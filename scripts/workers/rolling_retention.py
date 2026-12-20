@@ -42,14 +42,16 @@ def batch(db, table, shop, cursor, size, write):
     action = (f"delete from public.{table} r using page p where r.id=p.id and {policy} returning r.id"
               if write else f"select r.id from public.{table} r join page p on r.id=p.id where {policy}")
     with db.transaction():
-        count, eligible, ts, key = db.execute(f"""
+        count, eligible, ts, key, review = db.execute(f"""
             with page as materialized (
               select r.id,r.{stamp} from public.{table} r
               where r.shop_id=%s and r.{stamp}<now()-interval '{hours} hours' {after}
               order by r.{stamp},r.id limit %s {'for update skip locked' if write else ''}
             ), matched as ({action})
             select (select count(*) from page),(select count(*) from matched),
-                   last_row.{stamp},last_row.id
+                   last_row.{stamp},last_row.id,
+                   (select count(*) from page p left join matched m on p.id=m.id
+                    where p.{stamp}<now()-interval '720 hours' and m.id is null)
             from (values(1)) dummy(x) left join lateral
               (select * from page order by {stamp} desc,id desc limit 1) last_row on true
         """, (shop, *(cursor or ()), size)).fetchone()
@@ -61,6 +63,8 @@ def batch(db, table, shop, cursor, size, write):
                            (table, str(shop), ts, key))
             else:
                 db.execute(f"delete from {STATE} where dataset=%s and shop=%s", (table, str(shop)))
+    if review and table == "raw_shop_scrapes":
+        print("protected_over_30d", repr(shop), review, flush=True)
     return count, eligible, (ts, key) if count == size else None
 
 
@@ -92,7 +96,7 @@ def run(db, table, write, size, batches):
         try:
             rows, hits, pos = batch(db, table, shop, positions.get(str(shop)), size, write)
         except psycopg.Error as error:
-            print(table, shop, "SQLSTATE", error.sqlstate, flush=True)
+            print(table, repr(shop), "SQLSTATE", error.sqlstate, flush=True)
             errors += 1
             if errors >= 3:
                 break
@@ -103,8 +107,12 @@ def run(db, table, write, size, batches):
             positions[str(shop)] = pos
             queue.append(shop)
         time.sleep(0.25)
-    print(table, "shops", len(sources), "scanned", scanned, "eligible", matched,
-          "deleted", matched if write else 0, "unfinished", len(queue), "errors", errors)
+    summary = (f"{table} shops {len(sources)} scanned {scanned} eligible {matched} "
+               f"deleted {matched if write else 0} unfinished {len(queue)} errors {errors}")
+    print(summary)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+            print(summary, file=output)
     if errors:
         raise RuntimeError("Shop sweep incomplete")
 

@@ -46,6 +46,15 @@ class SweepTest(unittest.TestCase):
                 self.assertEqual(batch(db, raw, 'a', None, 50, False)[:2], (8,2))
                 self.assertEqual(batch(db, raw, 'a', None, 50, True)[:2], (8,2))
                 self.assertEqual(batch(db, raw, 'a', None, 50, True)[:2], (6,0))
+                db.execute("""
+                    insert into shop_product_links values('a','url',
+                        '{"last_successful_ean":"456","last_successful_ean_at":"2026-01-01"}','found',now());
+                    insert into raw_shop_scrapes(scraped_at,parse_status,ean_raw,payload)
+                        select now()-h*interval '1 hour','parsed',ean,p::jsonb from (values
+                        (73,'456','{}'),(71,'456','{}'),(800,'456','{"match_status":"pending"}'),
+                        (800,'123','{}')) v(h,ean,p)
+                """)
+                self.assertEqual(batch(db, raw, 'a', None, 50, True)[:2], (10,1))
                 deleted = 0
                 for shop in shops(db, 'price_history'):
                     cursor = None
