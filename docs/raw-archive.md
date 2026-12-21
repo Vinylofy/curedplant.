@@ -18,7 +18,7 @@ rijen vast. Een niet-Bol EAN blijft beschermd als geen bevestigd, gedateerd
 bewijs bij dezelfde winkel en URL bestaat. Voor dagelijkse EAN-verrijking
 moet ook de oorspronkelijke EAN van de worker gelijk zijn.
 
-Elke drie uur start een ronde. Per dataset verwerkt de taak maximaal 200 batches van 500 rijen per run.
+GitHub plant elke drie uur een ronde. De handmatige modus maintenance gebruikt dezelfde limieten bij een gemiste ronde. Per dataset verwerkt de taak maximaal 200 batches van 500 rijen per run.
 De cursor per winkel in retention_private.sweep_cursor wordt in dezelfde
 transactie bijgewerkt. Een nieuwe ronde controleert beschermde en vergrendelde
 rijen opnieuw. De bewaartermijnen zijn ondergrenzen. Bij achterstand blijven
