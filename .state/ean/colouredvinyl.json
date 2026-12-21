@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "colouredvinyl",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-14"
+    "signature": "8bf98247ef9fd59fcf8e05813aeca096ff0bdb3d357e40863efacebb7d669c81"
   },
   "budget": {
     "date": "2026-12-21",
