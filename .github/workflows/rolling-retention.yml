@@ -6,7 +6,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [preview, pilot, catchup]
+        options: [preview, pilot, maintenance, catchup]
         default: preview
 permissions:
   contents: read
@@ -55,7 +55,7 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           flags=(--pilot)
-          if [[ "$EVENT" == schedule ]]; then
+          if [[ "$EVENT" == schedule || "$MODE" == maintenance ]]; then
             flags=(--write)
           elif [[ "$MODE" == pilot ]]; then
             flags+=(--write)
