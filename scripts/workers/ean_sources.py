@@ -27,6 +27,7 @@ REVIEWED = {"cdhal", "colouredvinyl", "dgmoutlet", "everythingjazz", "fiftiessto
             "velveteindhoven", "velvetbreda", "velvetdonner"}
 GREEN = tuple(sorted(LEGACY | REVIEWED | {"bobsvinyl", "platenzaak", "sounds", "variaworld", "imusic", "jpc"}))
 PILOT = {"musiconvinyl"}  # Manual only until the live no-write pilot is verified.
+SHOPIFY_PRODUCTS_JSON_MAX_PAGES = 250
 
 
 def module(name):
@@ -115,16 +116,36 @@ class EanSource:
             remaining = delay - (time.monotonic() - self.last_request)
             if remaining > 0:
                 self.sleeper(remaining)
-        self.last_request = time.monotonic()
-        # Retain CDHal's already verified ordinary rendering/429 policy.
-        if self.shop == "musiconvinyl" and urlparse(url).path.startswith("/products/"):
-            # Match the native worker: detail responses must not inherit catalog
-            # cookies/context. A controlled hosted-runner comparison reproduced
-            # false 404s with the generic shared session, but not this profile.
-            with self._session() as detail_session:
-                response = detail_session.get(url, timeout=(10, 30))
-        else:
-            response = get_with_browser(self.session, url, timeout=(10, 30)) if self.shop == "cdhal" else self.session.get(url, timeout=(10, 30))
+        # Velvet Donner has returned RemoteDisconnected during a read-only
+        # listing request. Retry only transient transport/server errors and
+        # only for this shop; do not retry permanent HTTP errors or expand the
+        # request rate of every EAN source.
+        attempts = 3 if self.shop == "velvetdonner" else 1
+        response = None
+        for attempt in range(attempts):
+            self.last_request = time.monotonic()
+            try:
+                # Retain CDHal's already verified ordinary rendering/429 policy.
+                if self.shop == "musiconvinyl" and urlparse(url).path.startswith("/products/"):
+                    # Match the native worker: detail responses must not inherit catalog
+                    # cookies/context. A controlled hosted-runner comparison reproduced
+                    # false 404s with the generic shared session, but not this profile.
+                    with self._session() as detail_session:
+                        response = detail_session.get(url, timeout=(10, 30))
+                else:
+                    response = get_with_browser(self.session, url, timeout=(10, 30)) if self.shop == "cdhal" else self.session.get(url, timeout=(10, 30))
+            except (requests.Timeout, requests.ConnectionError) as exc:
+                self.events.append({"url": url, "attempt": attempt + 1,
+                                    "error": type(exc).__name__})
+                if attempt + 1 >= attempts:
+                    raise
+                self.sleeper(2 ** attempt)
+                continue
+            if response.status_code not in {502, 503, 504} or attempt + 1 >= attempts:
+                break
+            self.events.append({"url": url, "attempt": attempt + 1,
+                                "status": response.status_code, "retry": "transient_server_error"})
+            self.sleeper(2 ** attempt)
         if self.shop == "cdhal" and response.status_code == 429:
             self.events.append({"url": url, "status": 429, "retry": "native bounded Retry-After policy"})
             response = module("usf.jobs.detail_cdhal").request_detail_page(self.session, url, max_attempts=2)
@@ -154,12 +175,29 @@ class EanSource:
                 raise RuntimeError("Fetch robots.txt before a Velvet listing POST")
             if not source.url_allowed(self.shop, self.velvet_robots, url):
                 raise RuntimeError("robots.txt disallows " + url)
-        if self.last_request is not None:
-            remaining = 3.0 - (time.monotonic() - self.last_request)
-            if remaining > 0:
-                self.sleeper(remaining)
-        self.last_request = time.monotonic()
-        response = self.session.post(url, data=data, headers=headers, timeout=(10, 30), allow_redirects=False)
+        attempts = 3 if self.shop == "velvetdonner" else 1
+        response = None
+        for attempt in range(attempts):
+            if self.last_request is not None:
+                remaining = 3.0 - (time.monotonic() - self.last_request)
+                if remaining > 0:
+                    self.sleeper(remaining)
+            self.last_request = time.monotonic()
+            try:
+                response = self.session.post(url, data=data, headers=headers,
+                    timeout=(10, 30), allow_redirects=False)
+            except (requests.Timeout, requests.ConnectionError) as exc:
+                self.events.append({"url": url, "method": "POST", "attempt": attempt + 1,
+                                    "error": type(exc).__name__})
+                if attempt + 1 >= attempts:
+                    raise
+                self.sleeper(2 ** attempt)
+                continue
+            if response.status_code not in {502, 503, 504} or attempt + 1 >= attempts:
+                break
+            self.events.append({"url": url, "method": "POST", "attempt": attempt + 1,
+                                "status": response.status_code, "retry": "transient_server_error"})
+            self.sleeper(2 ** attempt)
         self.events.append({"url": url, "status": response.status_code,
                             "sha256": hashlib.sha256(response.content).hexdigest(), "method": "POST"})
         if self.shop in {"velvetbreda", "velvetdonner"} and response.status_code != 200:
@@ -231,6 +269,11 @@ class EanSource:
                 return [], next_cursor
         elif shop == "discords":
             source = module("discords")
+            # Shopify's legacy products.json pagination exposes at most 25,000
+            # records (250 pages at 100/page). Page 251 returns HTTP 400; mark
+            # the known source boundary instead of failing every later run.
+            if page > SHOPIFY_PRODUCTS_JSON_MAX_PAGES:
+                return [], {"page": 1, "seed": 0, "exhausted": True}
             products = self.get(source.collection_url(page, source.PAGE_SIZE)).json().get("products", [])
             for product in products:
                 parsed = source.listing_record(product, page=page, seen_at=now)
@@ -239,6 +282,8 @@ class EanSource:
                                  "source_product_id": parsed["product_id"], "payload": parsed})
             if products and not rows:
                 return [], next_cursor
+            if page >= SHOPIFY_PRODUCTS_JSON_MAX_PAGES:
+                next_cursor = {"page": 1, "seed": 0, "exhausted": True}
         elif shop == "shop3345":
             products = self.get(f"https://3345.nl/products.json?limit=100&page={page}&currency=EUR").json()["products"]
             for p in products:
@@ -436,7 +481,19 @@ class EanSource:
             result["ean_parser_version"] = 2
         if shop == "shop3345":
             native = module("usf.jobs.detail_shop3345")
-            response = self.get(native.product_json_url(url))
+            try:
+                response = self.get(native.product_json_url(url))
+            except requests.HTTPError as exc:
+                response = exc.response
+                # Shopify returns 404/410 for deleted handles. Keep these out
+                # of the recurring retry queue; do not suppress server or
+                # transport errors that may be temporary.
+                if response is None or response.status_code not in {404, 410}:
+                    raise
+                return {**result, "ean": None, "unavailable": True,
+                        "http_status": response.status_code, "issue": "removed_product",
+                        "detail_url": response.url,
+                        "detail_sha256": hashlib.sha256(response.content).hexdigest()}
             ean = native.extract_ean(response, url, payload)
             if ean and not title:
                 result["title"] = response.json().get("title")

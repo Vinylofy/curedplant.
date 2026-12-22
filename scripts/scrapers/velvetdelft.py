@@ -294,7 +294,14 @@ def collect(mode='discovery',state_path='output/velvetdelft/state.json',max_page
                     current=url+('?page='+str(page) if page>1 else '')
                     html=client.post_listing({**cfg['payload'],'page':page},cfg['csrf']) if cfg else bootstrap
                     parsed=parse_listing(html,current);ids=[r['source_product_id'] for r in parsed['records']+parsed['excluded']]
-                    if set(ids)&set(progress['seen_ids']):raise ValueError('Duplicate/repeated releases within category pagination')
+                    previously_seen=set(progress['seen_ids'])
+                    # A moving shop catalogue can shift one or two releases
+                    # across adjacent pages while a cycle is running. Those
+                    # rows are safe to upsert by release ID. Stop only when
+                    # the entire page is a replay; that signals a broken or
+                    # ignored page parameter and must remain fail-closed.
+                    if ids and set(ids).issubset(previously_seen):
+                        raise ValueError('Repeated page: every release was already seen in this category cycle')
                     for row in parsed['records']:
                         rid=row['source_product_id'];prior=state['records'].get(rid,{})
                         oldids={strict_normalize_gtin(c) for c in prior.get('url_barcodes',[]) if strict_normalize_gtin(c)}

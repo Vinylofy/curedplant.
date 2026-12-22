@@ -145,7 +145,10 @@ def extract_last_page(html: str) -> int | None:
 
 def build_session() -> requests.Session:
     session = requests.Session()
-    retry = Retry(total=3, connect=3, read=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",), raise_on_status=False)
+    # Listing reads are idempotent. Allow a few more bounded connection retries
+    # for transient stalls on deep catalogue pages, while retaining backoff and
+    # the existing status retry policy.
+    retry = Retry(total=5, connect=5, read=5, backoff_factor=1.25, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",), raise_on_status=False)
     session.mount("https://", HTTPAdapter(max_retries=retry))
     session.headers.update({"User-Agent": "VinylofyBestKeptRecords/1.0 (+https://vinylofy.com)", "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"})
     return session
