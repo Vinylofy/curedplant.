@@ -10,11 +10,11 @@
     "reserved": 1000
   },
   "last_result": {
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "attempted": 1000,
     "details_started": 1000,
-    "valid_eans": 976,
-    "missing_ean": 24,
+    "valid_eans": 983,
+    "missing_ean": 17,
     "unavailable": 0,
     "excluded_non_vinyl": 0,
     "technical_errors": 0,
