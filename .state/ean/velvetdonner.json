@@ -3,8 +3,10 @@
   "shop": "velvetdonner",
   "cursor": {
     "page": 1,
-    "seed": 11,
-    "signature": "25f50d415635469970ee20fadcaa830de1dc3001b10aafe4f66894f17a67f81b"
+    "seed": 0,
+    "exhausted": true,
+    "signature": "d037de9f85aeec925b599c8a47106a525b33f152f00a35b6fac2522fa5031277",
+    "exhausted_on": "2026-12-25"
   },
   "budget": {
     "date": "2026-12-25",
