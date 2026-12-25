@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "cdhal",
   "cursor": {
-    "page": 1,
-    "seed": 0
+    "page": 2,
+    "seed": 0,
+    "signature": "37ac7ed326058e48b1d04765ed8968c3c3450088ec854f35253043abb16bb0dd"
   },
   "budget": {
     "date": "2026-12-25",
