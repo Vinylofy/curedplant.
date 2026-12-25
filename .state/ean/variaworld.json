@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "variaworld",
   "cursor": {
-    "page": 1,
-    "seed": 0
+    "page": 2,
+    "seed": 0,
+    "signature": "614c4b6b53a6d70035b2314e44224a3c9b212dbf5715f626ff20de96bbc5726d"
   },
   "budget": {
     "date": "2026-12-25",
