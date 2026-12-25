@@ -28,6 +28,7 @@ REVIEWED = {"cdhal", "colouredvinyl", "dgmoutlet", "everythingjazz", "fiftiessto
 GREEN = tuple(sorted(LEGACY | REVIEWED | {"bobsvinyl", "platenzaak", "sounds", "variaworld", "imusic", "jpc"}))
 PILOT = {"musiconvinyl"}  # Manual only until the live no-write pilot is verified.
 SHOPIFY_PRODUCTS_JSON_MAX_PAGES = 250
+TRANSIENT_RETRY_SHOPS = {"cdhal", "dgmoutlet", "jpc", "viprecords", "velvetdonner"}
 
 
 def module(name):
@@ -116,11 +117,11 @@ class EanSource:
             remaining = delay - (time.monotonic() - self.last_request)
             if remaining > 0:
                 self.sleeper(remaining)
-        # Velvet Donner has returned RemoteDisconnected during a read-only
-        # listing request. Retry only transient transport/server errors and
-        # only for this shop; do not retry permanent HTTP errors or expand the
-        # request rate of every EAN source.
-        attempts = 3 if self.shop == "velvetdonner" else 1
+        # A few observed sources intermittently time out, close the connection,
+        # or return a 5xx for the catalogue/detail request. Retry only these
+        # known cases, with a small bounded backoff; never retry 404/410 or
+        # rate limits, and do not increase traffic for every EAN source.
+        attempts = 3 if self.shop in TRANSIENT_RETRY_SHOPS else 1
         response = None
         for attempt in range(attempts):
             self.last_request = time.monotonic()
@@ -139,13 +140,13 @@ class EanSource:
                                     "error": type(exc).__name__})
                 if attempt + 1 >= attempts:
                     raise
-                self.sleeper(2 ** attempt)
+                self.sleeper(5 * (2 ** attempt))
                 continue
-            if response.status_code not in {502, 503, 504} or attempt + 1 >= attempts:
+            if response.status_code not in {500, 502, 503, 504} or attempt + 1 >= attempts:
                 break
             self.events.append({"url": url, "attempt": attempt + 1,
                                 "status": response.status_code, "retry": "transient_server_error"})
-            self.sleeper(2 ** attempt)
+            self.sleeper(5 * (2 ** attempt))
         if self.shop == "cdhal" and response.status_code == 429:
             self.events.append({"url": url, "status": 429, "retry": "native bounded Retry-After policy"})
             response = module("usf.jobs.detail_cdhal").request_detail_page(self.session, url, max_attempts=2)
@@ -510,9 +511,27 @@ class EanSource:
                 response = self.get(detail_url)
             except requests.HTTPError as exc:
                 response = exc.response
-                # This shop's failed batch contains removed Shopify handles;
-                # their product.js and public product page both return 404.
-                if shop != "recordsonvinyl" or response is None or response.status_code not in {404, 410}:
+                if response is None or response.status_code not in {404, 410}:
+                    raise
+                if shop == "discords":
+                    # The Shopify JSON endpoint can disappear with an old
+                    # handle. Verify the public page before retiring its queue
+                    # row; a live HTML page plus missing JSON remains a source
+                    # error so we never mistake an API/layout change for a
+                    # deleted album.
+                    try:
+                        self.get(url)
+                    except requests.HTTPError as page_exc:
+                        page_response = page_exc.response
+                        if page_response is None or page_response.status_code not in {404, 410}:
+                            raise
+                        return {**result, "ean": None, "unavailable": True,
+                                "http_status": page_response.status_code, "issue": "removed_product",
+                                "detail_url": page_response.url,
+                                "detail_sha256": hashlib.sha256(page_response.content).hexdigest()}
+                    raise RuntimeError("Discords product page is available but its product JSON endpoint returned "
+                                       f"HTTP {response.status_code}")
+                if shop != "recordsonvinyl":
                     raise
                 return {**result, "ean": None, "unavailable": True,
                         "http_status": response.status_code, "issue": "removed_product",

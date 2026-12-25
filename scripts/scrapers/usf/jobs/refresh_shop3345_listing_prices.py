@@ -52,7 +52,10 @@ BOOST_SHOP = "3345-test.myshopify.com"
 BOOST_COLLECTION_ID = "640093454680"
 BOOST_LIMIT = 70
 
-MIN_EXPECTED_PRODUCTS = 14_000
+# The public LP listing reported 12,381 products on 2026-12-24. Keep a
+# conservative lower guard for malformed/partial API responses while
+# accepting normal catalogue changes below the old 14k assumption.
+MIN_EXPECTED_PRODUCTS = 10_000
 MAX_EXPECTED_PRODUCTS = 18_000
 
 DEFAULT_CTA_WORKERS = 24

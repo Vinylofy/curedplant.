@@ -98,7 +98,11 @@ def run(source, store, directory, *, write=False, page_limit=50, batch_size=10,
         if write:
             store.save(state)
     failure = state.get('failure')
-    if scheduled and failure and now() < datetime.fromisoformat(failure['retry_after']):
+    # A manually dispatched write must respect the same persisted source
+    # cooldown as the hourly scheduler. Otherwise repeatedly pressing Run
+    # retries the exact page that just timed out and defeats the checkpoint.
+    # Read-only diagnostics remain available during the cooldown.
+    if write and failure and now() < datetime.fromisoformat(failure['retry_after']):
         return dict(summary, status='waiting_retry', retry_after=failure['retry_after'])
     state = deepcopy(state)
     rows, pending = [], 0
