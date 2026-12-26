@@ -93,6 +93,9 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.50,<2'
           python -m playwright install --with-deps chromium
+      - name: Mark scraper start for health evidence
+        id: health_start
+        run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Run catalog price worker
         run: |
           set -euo pipefail
@@ -108,6 +111,17 @@ jobs:
           if [ "${{ inputs.write }}" = "true" ]; then args+=(--write); fi
           if [ -n "${{ inputs.approved_dry_run_id }}" ]; then args+=(--approved-source-run "${{ inputs.approved_dry_run_id }}" --approved-source-dir output/approved-price-source); fi
           python -u -m scripts.workers.run_catalog_price "${args[@]}"
+
+      - name: Emit compact price health summary
+        if: always()
+        run: |
+          python -u -m scripts.monitoring.emit_run_summary \
+            --source "output/price-verification/${{ inputs.worker }}/summary.json" \
+            --output "output/scraper-health/runs/${{ inputs.worker }}-price.json" \
+            --function price --shop-id "${{ inputs.worker }}" --scraper-id "${{ inputs.worker }}" \
+            --run-type "${{ inputs.source_version == 'windows-baseline' && 'windows-baseline-price' || 'catalog-price' }}" \
+            --scope-id full --scope-kind full --run-id "${{ github.run_id }}" \
+            --started-at "${{ steps.health_start.outputs.started_at }}"
 
       - name: Publish JPC diagnostic counts without credentials
         if: always() && inputs.worker == 'jpc' && inputs.source_version == 'current'
@@ -128,5 +142,14 @@ jobs:
         with:
           name: windows-baseline-${{ inputs.worker }}-price-${{ github.run_id }}
           path: output/windows-baseline/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload compact scraper health evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health-${{ inputs.worker }}-price-${{ github.run_id }}
+          path: output/scraper-health/runs/${{ inputs.worker }}-price.json
           if-no-files-found: error
           retention-days: 14

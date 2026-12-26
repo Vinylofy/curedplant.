@@ -1,0 +1,91 @@
+{
+  "thresholds": {
+    "minimum_history": 5,
+    "severe_ratio": 0.25,
+    "warning_ratio": 0.7
+  },
+  "runs": [
+    {
+      "run_id": "fixture-price-1",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-price",
+      "function": "price",
+      "run_type": "full",
+      "scope_id": "full",
+      "ended_at": "2026-12-20T04:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"unique_pages": 40, "unique_products": 3000, "valid_price_observations": 3000, "page_visits": 40, "price_changes_detected": 0}
+    },
+    {
+      "run_id": "fixture-price-2",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-price",
+      "function": "price",
+      "run_type": "full",
+      "scope_id": "full",
+      "ended_at": "2026-12-21T04:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"unique_pages": 40, "unique_products": 3000, "valid_price_observations": 3000, "page_visits": 40, "price_changes_detected": 0}
+    },
+    {
+      "run_id": "fixture-price-3",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-price",
+      "function": "price",
+      "run_type": "full",
+      "scope_id": "full",
+      "ended_at": "2026-12-22T04:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"unique_pages": 40, "unique_products": 3000, "valid_price_observations": 3000, "page_visits": 40, "price_changes_detected": 0}
+    },
+    {
+      "run_id": "fixture-price-4",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-price",
+      "function": "price",
+      "run_type": "full",
+      "scope_id": "full",
+      "ended_at": "2026-12-23T04:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"unique_pages": 40, "unique_products": 3000, "valid_price_observations": 3000, "page_visits": 40, "price_changes_detected": 0}
+    },
+    {
+      "run_id": "fixture-price-5",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-price",
+      "function": "price",
+      "run_type": "full",
+      "scope_id": "full",
+      "ended_at": "2026-12-24T04:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"unique_pages": 40, "unique_products": 3000, "valid_price_observations": 3000, "page_visits": 40, "price_changes_detected": 0}
+    },
+    {
+      "run_id": "fixture-ean-partial",
+      "shop_id": "fixture-shop",
+      "scraper_id": "fixture-ean",
+      "function": "ean",
+      "run_type": "batch",
+      "scope_id": "batch-1",
+      "scope_kind": "partial",
+      "ended_at": "2026-12-24T01:00:00Z",
+      "technical_status": "success",
+      "exit_code": 0,
+      "health_status": "gezond",
+      "metrics": {"intended_products": 100, "investigated_products": 100, "unique_pages": 100, "valid_gtins": 100, "unique_valid_gtins": 100, "products_with_valid_gtin": 100}
+    }
+  ],
+  "schedules": [],
+  "last_heartbeat": "2026-12-26T00:00:00Z",
+  "heartbeat_max_age_seconds": 900
+}
