@@ -1,0 +1,40 @@
+name: "Curedplant | Scraper health | local fixture dry-run"
+
+on:
+  workflow_dispatch:
+    inputs:
+      fail_on_storing:
+        description: "Fail the check when a fixture contains a detected outage"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    name: "Read-only synthetic health check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run the local synthetic fixture
+        run: |
+          set -euo pipefail
+          args=(--input tests/fixtures/scraper_health/runs.json --output output/scraper-health/report.json --now "2026-12-26T00:00:00Z")
+          if [ "${{ inputs.fail_on_storing }}" = "true" ]; then args+=(--fail-on-storing); fi
+          python -m scripts.monitoring.scraper_health "${args[@]}"
+      - name: Upload compact report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health-dry-run-${{ github.run_id }}
+          path: output/scraper-health/report.json
+          if-no-files-found: error
+          retention-days: 1
