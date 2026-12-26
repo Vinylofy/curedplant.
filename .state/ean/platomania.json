@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "platomania",
   "cursor": {
-    "page": 9,
-    "seed": 14,
-    "signature": "cccbf772a3fa81f5229c5af53b0a5c2cd537d0faa7b62a24ebe11258cd346933"
+    "page": 1,
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-26"
   },
   "budget": {
     "date": "2026-12-26",
