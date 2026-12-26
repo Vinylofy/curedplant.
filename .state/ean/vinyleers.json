@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "vinyleers",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-19"
+    "signature": "37c4adff73dd860de827fa703826ed62cef447caef7cbb911f0421c2754bbd63"
   },
   "budget": {
     "date": "2026-12-26",
