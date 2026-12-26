@@ -60,6 +60,9 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.50,<2'
           python -m playwright install --with-deps chromium
+      - name: Mark scraper start for health evidence
+        id: health_start
+        run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Collect next EAN batch
         env:
           WORKER: ${{ inputs.worker }}
@@ -72,11 +75,28 @@ jobs:
           if [ "$WRITE_ENABLED" = "true" ]; then args+=(--write); fi
           if [ "$SOURCE_PILOT" = "true" ]; then args+=(--source-pilot); fi
           python -u -m scripts.workers.run_daily_ean "${args[@]}"
+      - name: Emit compact EAN health summary
+        if: always()
+        run: |
+          python -u -m scripts.monitoring.emit_run_summary \
+            --source "output/daily-ean/${{ inputs.worker }}.json" \
+            --output "output/scraper-health/runs/${{ inputs.worker }}-ean.json" \
+            --function ean --shop-id "${{ inputs.worker }}" --scraper-id "${{ inputs.worker }}" \
+            --run-type "daily-ean-detail" --scope-id "daily-${{ inputs.worker }}" --scope-kind partial \
+            --run-id "${{ github.run_id }}" --started-at "${{ steps.health_start.outputs.started_at }}"
       - name: Save EAN batch evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: daily-ean-${{ inputs.worker }}-${{ github.run_id }}
           path: output/daily-ean/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload compact scraper health evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health-${{ inputs.worker }}-ean-${{ github.run_id }}
+          path: output/scraper-health/runs/${{ inputs.worker }}-ean.json
           if-no-files-found: error
           retention-days: 14

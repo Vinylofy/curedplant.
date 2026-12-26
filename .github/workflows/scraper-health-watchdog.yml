@@ -1,0 +1,88 @@
+name: "Curedplant | Scraper health | artifact watchdog"
+
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+    inputs:
+      max_age_minutes:
+        description: "Maximum age of the newest health artifact"
+        required: true
+        default: "180"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  watchdog:
+    name: "Read-only artifact watchdog"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Collect recent compact health artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/scraper-health/incoming
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false and (.name | startswith("scraper-health-"))) | [.workflow_run.id, .name] | @tsv' \
+            | sort -u -k2,2 | head -100 > output/scraper-health/artifacts.tsv
+          while IFS=$'\t' read -r run_id artifact_name; do
+            [ -n "$run_id" ] || continue
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" \
+              --dir "output/scraper-health/incoming/$run_id" || true
+          done < output/scraper-health/artifacts.tsv
+      - name: Evaluate artifact heartbeat and compact histories
+        id: evaluate
+        run: |
+          set +e
+          max_age_minutes="${{ inputs.max_age_minutes || '180' }}"
+          python -u -m scripts.monitoring.aggregate_health_artifacts \
+            --input-dir output/scraper-health/incoming \
+            --output output/scraper-health/watchdog-report.json \
+            --max-age-seconds "$(( max_age_minutes * 60 ))"
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Detect and investigate recovery triggers
+        id: recovery
+        run: |
+          set +e
+          python -u -m scripts.monitoring.recovery_control \
+            --input-dir output/scraper-health/incoming \
+            --output output/scraper-health/recovery-report.json
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Publish watchdog result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          watchdog = json.loads(Path('output/scraper-health/watchdog-report.json').read_text())
+          recovery = json.loads(Path('output/scraper-health/recovery-report.json').read_text())
+          print(json.dumps({'watchdog': watchdog['summary'], 'recovery': recovery['summary']}, ensure_ascii=False))
+          if watchdog['summary']['bewaker_status'] == 'storing':
+              raise SystemExit('Scraper health artifact heartbeat is stale or missing')
+          if recovery['summary']['open']:
+              raise SystemExit(f"{recovery['summary']['open']} scraper recovery incident(s) require investigation")
+          PY
+      - name: Upload watchdog report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health-watchdog-${{ github.run_id }}
+          path: |
+            output/scraper-health/watchdog-report.json
+            output/scraper-health/recovery-report.json
+          if-no-files-found: error
+          retention-days: 1
