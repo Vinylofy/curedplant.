@@ -3,7 +3,9 @@
   "shop": "variaworld",
   "cursor": {
     "page": 1,
-    "seed": 1
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-27"
   },
   "budget": {
     "date": "2026-12-27",
