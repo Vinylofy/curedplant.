@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "atthemovies",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-20"
+    "signature": "afb9f49fa249b516d2df62aa6e3eadfadb0da41d6d22326e183c0aa595fd4352"
   },
   "budget": {
     "date": "2026-12-27",
