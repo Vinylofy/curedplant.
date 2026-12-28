@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "bobsvinyl",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-21"
+    "signature": "f5cf1afdf4fa612d6fd0c12addb357c21d219c4b2effe60976e971f9e74299c7"
   },
   "budget": {
     "date": "2026-12-28",
