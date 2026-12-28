@@ -204,7 +204,7 @@ def _healthy_history(history: Iterable[dict[str, Any]], key: str) -> list[dict[s
         status = run.get("health_status")
         technical = run.get("technical_status")
         if status in {HEALTHY, "healthy", "green", "success"} or (not status and technical in {"success", "completed", "ok", "green"} and run.get("exit_code") in {None, 0}):
-            required = _required_metrics(run.get("function", ""))
+            required = _required_metrics(run)
             if all(run.get("metrics", {}).get(name) is not None for name in required):
                 values.append(run)
     return values
@@ -220,7 +220,11 @@ def _median_reference(history: list[dict[str, Any]], metric_names: Iterable[str]
     return reference
 
 
-def _required_metrics(function: str) -> tuple[str, ...]:
+def _required_metrics(run: dict[str, Any]) -> tuple[str, ...]:
+    function = run["function"]
+    # Catalogue verification counts products, not source pages.
+    if function == "price" and run["run_type"] == "catalog-price":
+        return ("unique_products", "valid_price_observations")
     return PRICE_METRICS if function == "price" else EAN_METRICS if function == "ean" else ()
 
 
@@ -255,7 +259,7 @@ def assess_run(raw: dict[str, Any], history: Iterable[dict[str, Any]] = (), thre
     missing_technical_status = not run["technical_status"] and run["exit_code"] is None
     if missing_technical_status:
         reasons.append("technische_status_ontbreekt")
-    required = _required_metrics(run["function"])
+    required = _required_metrics(run)
     missing = [name for name in required if run["metrics"].get(name) is None]
     if missing:
         reasons.append("verplichte_meetwaarde_ontbreekt:" + ",".join(missing))
@@ -373,7 +377,7 @@ def assess_runs(raw_runs: Iterable[dict[str, Any]], thresholds: Thresholds | Non
         # Feed the calculated status back into the compact history. This keeps
         # a sequence of poor runs out of the baseline even when the source
         # summary did not already contain a health_status field.
-        required = _required_metrics(run.get("function", ""))
+        required = _required_metrics(run)
         can_seed_baseline = (
             result["health_status"] == HEALTHY
             or (result["health_status"] == INSUFFICIENT_HISTORY

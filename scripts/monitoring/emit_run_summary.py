@@ -68,8 +68,8 @@ def compact_summary(
             summary = loaded
     technical_status, exit_code = _technical(summary) if summary else ("missing", 1)
     if function == "price":
-        products = _number(summary.get("priced_products") or summary.get("observations"))
-        valid_prices = _number(summary.get("valid_price_observations") or summary.get("priced_products"))
+        products = _number(summary.get("priced_products", summary.get("observations")))
+        valid_prices = _number(summary.get("valid_price_observations", summary.get("priced_products")))
         pages = _number(summary.get("unique_pages") or summary.get("pages"))
         metrics = {
             "unique_pages": pages,

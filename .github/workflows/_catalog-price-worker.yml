@@ -96,6 +96,11 @@ jobs:
       - name: Mark scraper start for health evidence
         id: health_start
         run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - name: Load prior verified full catalogue count
+        if: github.event_name == 'schedule' && inputs.write && inputs.limit == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.monitoring.health_history "${{ inputs.worker }}" >> "$GITHUB_ENV"
       - name: Run catalog price worker
         run: |
           set -euo pipefail
@@ -120,7 +125,7 @@ jobs:
             --output "output/scraper-health/runs/${{ inputs.worker }}-price.json" \
             --function price --shop-id "${{ inputs.worker }}" --scraper-id "${{ inputs.worker }}" \
             --run-type "${{ inputs.source_version == 'windows-baseline' && 'windows-baseline-price' || 'catalog-price' }}" \
-            --scope-id full --scope-kind full --run-id "${{ github.run_id }}" \
+            --scope-id "${{ inputs.limit == '0' && 'full' || 'limited' }}" --scope-kind "${{ inputs.limit == '0' && 'full' || 'partial' }}" --run-id "${{ github.run_id }}" \
             --started-at "${{ steps.health_start.outputs.started_at }}"
 
       - name: Publish JPC diagnostic counts without credentials

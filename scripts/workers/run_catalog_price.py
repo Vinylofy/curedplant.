@@ -140,6 +140,11 @@ def main() -> int:
     if source_returncode:
         summary["status"] = "red"
         summary["errors"].append({"reason": "native_source_failed", "returncode": source_returncode})
+    previous = os.getenv("PRIOR_FULL_PRODUCTS")
+    if args.write and args.limit == 0 and previous and int(previous) - len(rows) > 500:
+        summary["status"] = "red"
+        summary["errors"].append({"reason": "catalogue_loss_over_500", "previous": int(previous), "current": len(rows)})
+        summary["error_count"] = len(summary["errors"])
     if args.write and summary["status"] == "green":
         try:
             summary["database_writes"] = None  # A failed post-commit check must not falsely claim zero writes.

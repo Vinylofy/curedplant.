@@ -74,6 +74,11 @@ jobs:
           path: output/approved-price-source
       - name: Install scraper dependencies
         run: python -m pip install -r requirements.txt
+      - name: Load prior verified full catalogue count
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.monitoring.health_history variaworld >> "$GITHUB_ENV"
       - name: Collect listing prices and use stored EAN evidence
         env:
           LIMIT: ${{ github.event_name == 'schedule' && '0' || inputs.limit }}
@@ -103,3 +108,19 @@ jobs:
           path: output/price-verification/
           retention-days: 3
           if-no-files-found: ignore
+
+      - name: Emit scheduled health evidence
+        if: always() && github.event_name == 'schedule'
+        run: |
+          python -m scripts.monitoring.emit_run_summary \
+            --source output/price-verification/variaworld/summary.json \
+            --output output/scraper-health/variaworld-price.json \
+            --function price --shop-id variaworld --scraper-id variaworld \
+            --run-type catalog-price --scope-id full --scope-kind full
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'schedule'
+        with:
+          name: scraper-health-variaworld-price-${{ github.run_id }}
+          path: output/scraper-health/variaworld-price.json
+          retention-days: 14
+          if-no-files-found: error

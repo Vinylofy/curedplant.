@@ -8,7 +8,7 @@ on:
       max_age_minutes:
         description: "Maximum age of the newest health artifact"
         required: true
-        default: "180"
+        default: "1560"
         type: string
 
 permissions:
@@ -17,9 +17,9 @@ permissions:
 
 jobs:
   watchdog:
-    name: "Read-only artifact watchdog"
+    name: "Scheduled artifact watchdog"
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
@@ -30,29 +30,22 @@ jobs:
       - name: Collect recent compact health artifacts
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p output/scraper-health/incoming
-          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
-            --jq '.artifacts[] | select(.expired == false and (.name | startswith("scraper-health-"))) | [.workflow_run.id, .name] | @tsv' \
-            | sort -u -k2,2 | head -100 > output/scraper-health/artifacts.tsv
-          while IFS=$'\t' read -r run_id artifact_name; do
-            [ -n "$run_id" ] || continue
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" \
-              --dir "output/scraper-health/incoming/$run_id" || true
-          done < output/scraper-health/artifacts.tsv
+        run: python -m scripts.monitoring.health_history
       - name: Evaluate artifact heartbeat and compact histories
         id: evaluate
+        env:
+          MAX_AGE: ${{ inputs.max_age_minutes || '1560' }}
         run: |
           set +e
-          max_age_minutes="${{ inputs.max_age_minutes || '180' }}"
+          max_age_minutes="$MAX_AGE"
+          [[ "$max_age_minutes" =~ ^[1-9][0-9]{0,5}$ ]] || exit 2
           python -u -m scripts.monitoring.aggregate_health_artifacts \
             --input-dir output/scraper-health/incoming \
             --output output/scraper-health/watchdog-report.json \
             --max-age-seconds "$(( max_age_minutes * 60 ))"
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
+          exit "$((code > 1))"
       - name: Detect and investigate recovery triggers
         id: recovery
         run: |
@@ -62,7 +55,7 @@ jobs:
             --output output/scraper-health/recovery-report.json
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
+          exit "$((code > 1))"
       - name: Publish watchdog result
         run: |
           python - <<'PY'
@@ -85,4 +78,4 @@ jobs:
             output/scraper-health/watchdog-report.json
             output/scraper-health/recovery-report.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 14

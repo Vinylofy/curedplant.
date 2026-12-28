@@ -1,0 +1,32 @@
+name: Curedplant | Scraper auto recovery
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Retry eligible failed scheduled jobs
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: scheduled-scraper-recovery
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check schedules and retry failed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.monitoring.auto_recovery ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
