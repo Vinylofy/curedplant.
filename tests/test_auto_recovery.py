@@ -73,3 +73,17 @@ def test_record_loss_blocks_before_write(tmp_path, monkeypatch):
         assert run_catalog_price.main() == 1
         writer.assert_not_called()
         assert "catalogue_loss_over_500" in Path("output/price-verification/viprecords/summary.json").read_text()
+
+
+def test_failure_without_evidence_then_same_run_recovers():
+    from scripts.monitoring.recovery_control import detect_incidents
+    ledger = {run()["path"]: run()}
+    first = detect_incidents([], workflow_status=ledger)
+    assert first["summary"]["open"] == 1
+    assert first["active_incidents"][0]["trigger"] == "workflow_failed"
+    repeated = detect_incidents([], workflow_status=ledger, prior_incidents=first["incidents"])
+    assert repeated["summary"]["merged"] == 1
+    recovered = {run()["path"]: run(run_attempt=2, conclusion="success")}
+    final = detect_incidents([], workflow_status=recovered, prior_incidents=repeated["incidents"])
+    assert final["summary"]["closed"] == 1
+    assert final["summary"]["open"] == 0

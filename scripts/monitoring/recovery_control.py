@@ -124,7 +124,7 @@ def _latest_full_runs(runs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return result
 
 
-def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str | None = None, prior_incidents: Iterable[dict[str, Any]] = (), diagnostics: dict[str, Any] | None = None) -> dict[str, Any]:
+def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str | None = None, prior_incidents: Iterable[dict[str, Any]] = (), workflow_status=None, diagnostics: dict[str, Any] | None = None) -> dict[str, Any]:
     now_dt = _dt(now) if now else datetime.now(timezone.utc)
     if now_dt is None:
         raise ValueError("now must be an ISO timestamp")
@@ -166,6 +166,13 @@ def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str 
                 "record_loss": None,
                 "healthy_age_hours": round((now_dt - last_time).total_seconds() / 3600, 2),
             })
+    # A scraper may fail before it emits any metrics. Track its GitHub result
+    # independently of the functional baseline, including partial EAN jobs.
+    workflow_status = workflow_status or {}
+    for path, run in workflow_status.items():
+        if run["conclusion"] in {"failure", "timed_out"}:
+            events.append({"comparison_key": path, "trigger": "workflow_failed",
+                           "current_run_id": str(run["id"]), "attempt": run["run_attempt"]})
     prior_by_key = {item.get("incident_key"): dict(item) for item in prior_incidents if item.get("incident_key")}
     current_events: dict[str, dict[str, Any]] = {}
     for event in events:
@@ -179,12 +186,24 @@ def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str 
         else:
             incident = {**event, "status": "open", "first_detected_at": _iso(now_dt), "last_detected_at": _iso(now_dt), "occurrences": 1}
         incident["investigation"] = investigate_incident(incident, runs_by_id, diagnostics)
+        if event["trigger"] == "workflow_failed":
+            incident["investigation"].update(cause_category="technical_execution",
+                evidence="GitHub Actions reported a failed scheduled workflow.",
+                recovery_action="Check the bounded retry in Scraper auto recovery.")
         merged[incident_key] = incident
     for incident_key, old in prior_by_key.items():
         if incident_key in merged:
             continue
         if old.get("status") == "open":
             key = old.get("comparison_key")
+            if old.get("trigger") == "workflow_failed":
+                result = workflow_status.get(key, {})
+                if result.get("conclusion") == "success" and int(result["id"]) >= int(old["current_run_id"]):
+                    merged[incident_key] = {**old, "status": "closed", "closed_at": _iso(now_dt),
+                                            "closed_by_run_id": str(result["id"])}
+                else:
+                    merged[incident_key] = old
+                continue
             recovered = [run for run in healthy.get(key, []) if (_dt(run.get("ended_at")) or datetime.min.replace(tzinfo=timezone.utc)) > (_dt(old.get("last_detected_at")) or datetime.min.replace(tzinfo=timezone.utc))]
             if recovered:
                 closed = {**old, "status": "closed", "closed_at": _iso(now_dt), "closed_by_run_id": recovered[-1].get("run_id"), "last_detected_at": old.get("last_detected_at")}
@@ -232,7 +251,11 @@ def main(argv: list[str] | None = None) -> int:
             diagnostics = loaded if isinstance(loaded, dict) else None
         except (OSError, json.JSONDecodeError):
             diagnostics = None
-    report = detect_incidents(_compact_run_files(args.input_dir), now=args.now, prior_incidents=_prior_from_directory(args.input_dir), diagnostics=diagnostics)
+    ledger = args.input_dir / "workflow-status.json"
+    report = detect_incidents(_compact_run_files(args.input_dir), now=args.now,
+                              prior_incidents=_prior_from_directory(args.input_dir),
+                              workflow_status=json.loads(ledger.read_text()) if ledger.exists() else {},
+                              diagnostics=diagnostics)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False, separators=(",", ":")))

@@ -9,7 +9,7 @@ import re
 import subprocess
 from zipfile import ZipFile
 
-from scripts.monitoring.auto_recovery import api, TARGET, WATCH
+from scripts.monitoring.auto_recovery import api, TARGET, FAILED
 
 ART = re.compile(r"scraper-health-(watchdog|[a-z0-9-]+-(?:price|ean))-(\d+)")
 
@@ -30,7 +30,7 @@ def scheduled(now):
         query = f"runs?branch=main&event=schedule&created={start}..{day}"
         for r in pages(query, "workflow_runs"):
             if r["status"] == "completed" and TARGET.fullmatch(Path(r["path"]).name):
-                yield r["id"], r["conclusion"]
+                yield r["id"], {k: r[k] for k in ("path", "conclusion", "created_at", "run_attempt", "id")}
 
 
 def read_artifact(artifact):
@@ -53,6 +53,11 @@ def read_artifact(artifact):
 def collect(directory):
     directory.mkdir(exist_ok=True, parents=True)
     scheduled_runs = dict(scheduled(datetime.now(timezone.utc)))
+    latest = {}
+    for run in sorted(scheduled_runs.values(), key=lambda r: (r["created_at"], r["id"])):
+        if run["conclusion"] in FAILED | {"success"}:
+            latest[run["path"]] = run
+    (directory / "workflow-status.json").write_text(json.dumps(latest))
     selected = {}
     for a in pages("artifacts?exclude_expired=true", "artifacts"):
         match = ART.fullmatch(a["name"])
@@ -76,7 +81,7 @@ def collect(directory):
         key, artifact = item
         name = "recovery-report.json" if key == "watchdog" else f"{key}.json"
         data = read_artifact(artifact)
-        if key != "watchdog" and scheduled_runs[key] != "success":
+        if key != "watchdog" and scheduled_runs[key]["conclusion"] != "success":
             data.update(technical_status="failed", exit_code=1)
         (directory / name).write_text(json.dumps(data))
 

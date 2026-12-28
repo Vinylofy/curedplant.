@@ -66,7 +66,9 @@ jobs:
           print(json.dumps({'watchdog': watchdog['summary'], 'recovery': recovery['summary']}, ensure_ascii=False))
           if watchdog['summary']['bewaker_status'] == 'storing':
               raise SystemExit('Scraper health artifact heartbeat is stale or missing')
-          if recovery['summary']['open']:
+          for incident in recovery['active_incidents']:
+              print(f"::warning::{incident['incident_key']} run {incident['current_run_id']}")
+          if any(i['trigger'] != 'workflow_failed' for i in recovery['active_incidents']):
               raise SystemExit(f"{recovery['summary']['open']} scraper recovery incident(s) require investigation")
           PY
       - name: Upload watchdog report

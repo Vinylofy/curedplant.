@@ -79,6 +79,12 @@ def reconcile(now, apply=False):
         latest = max(runs, key=lambda r: (r["created_at"], r["id"]), default={})
         rid = latest.get("id")
         if path == WATCH:
+            # A repair can be verified manually before the next scheduled check.
+            checks = api("workflows/scraper-health-watchdog.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]
+            if checks and checks[0]["created_at"] > latest.get("created_at", ""):
+                latest = checks[0]
+                rid = latest["id"]
+                state, streak = decision(checks, now)
             # Alert independently, including when artifact ingestion itself fails.
             if not runs or now - datetime.fromisoformat(latest["created_at"]) > timedelta(hours=26):
                 state = "stale"
