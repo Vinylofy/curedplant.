@@ -5238,6 +5238,283 @@
         "phase": "price",
         "reason": "Source currency unconfirmed or inconsistent"
       }
+    },
+    {
+      "key": "thedeadwaxrecords_com",
+      "domain": "thedeadwaxrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/thedeadwaxrecords_com.json",
+      "profile_sha256": "73040cb9308e8c655aeb9de5e6e27cde633654a860724e9681a3c597ac2531c9",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40164542697",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://thedeadwaxrecords.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://thedeadwaxrecords.com/robots.txt"
+      }
+    },
+    {
+      "key": "vinylfiends_com",
+      "domain": "vinylfiends.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/vinylfiends_com.json",
+      "profile_sha256": "24def207b223489800f81a6bcdd7dc14af483e4b8680de1cf11ac8f1db0011c4",
+      "qa_status": "APPROVED",
+      "qa_run_id": "41175596255",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinylfiends.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinylfiends.com/robots.txt"
+      }
+    },
+    {
+      "key": "vinyljunkies_net",
+      "domain": "vinyljunkies.net",
+      "platform": "shopify",
+      "profile_path": "collector/generated/vinyljunkies_net.json",
+      "profile_sha256": "7564ad8c65bad13664a9d6ea08789254ac9d1619f565912227a8d8c6752053ea",
+      "qa_status": "APPROVED",
+      "qa_run_id": "44482526349",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinyljunkies.net/robots.txt"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinyljunkies.net/robots.txt"
+      }
+    },
+    {
+      "key": "waxtraxrecords_com",
+      "domain": "waxtraxrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/waxtraxrecords_com.json",
+      "profile_sha256": "4bc916bf99c6d6da01f22cb11287d9ee6726cd0a006d5ed6cfb661a8990eace3",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40455623960",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://waxtraxrecords.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://waxtraxrecords.com/robots.txt"
+      }
+    },
+    {
+      "key": "101collectorsrecords_com",
+      "domain": "101collectorsrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/101collectorsrecords_com.json",
+      "profile_sha256": "c74400f78a70e64bbdd386ef200e6a4724c9e7cfe47ce44c602517007af1ee9e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "12_bar_com",
+      "domain": "12-bar.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/12_bar_com.json",
+      "profile_sha256": "1c92e6460df1024259c287127e0922420c27c0889fc13761ec274be84073d982",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "abicus_com_au",
+      "domain": "abicus.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/abicus_com_au.json",
+      "profile_sha256": "e83616e51aa0cabda9728cca55f182c15f4f93666b507d6aa469bb5f6bf17d9d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "accord_dk",
+      "domain": "accord.dk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/accord_dk.json",
+      "profile_sha256": "334d790a3a93978d50c89146159941e2c92dc3cbeea8b62d5a8ae201c818de79",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "DKK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "aftermath_music_com",
+      "domain": "aftermath-music.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/aftermath_music_com.json",
+      "profile_sha256": "f3dbca2f7c0e95147666a54eac321352fb0139c5c7492c85c17b59663fc85327",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "NOK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "alt_cvlt_com_au",
+      "domain": "alt-cvlt.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/alt_cvlt_com_au.json",
+      "profile_sha256": "e4632c44f43d8c5c22b92dccd0a68b7ced4853ef856d6e28c2000cc051798ed5",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "angryyoungandpoor_com",
+      "domain": "angryyoungandpoor.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/angryyoungandpoor_com.json",
+      "profile_sha256": "6db719febdf5bdd6adae998d06957c2bbe8a1babc035b8ec6c24b027d1791231",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47498475462",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     }
   ],
   "completed": [
@@ -5330,268 +5607,7 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [
-    {
-      "key": "stellarrecordsfl_com",
-      "domain": "stellarrecordsfl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/stellarrecordsfl_com.json",
-      "profile_sha256": "83c2cd0250f1fa2782e653170ef5e7f55bec5d8b10b158286d3a9bb269d67b7e",
-      "qa_status": "APPROVED",
-      "qa_run_id": "41013449724",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "thedeadwaxrecords_com",
-      "domain": "thedeadwaxrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/thedeadwaxrecords_com.json",
-      "profile_sha256": "73040cb9308e8c655aeb9de5e6e27cde633654a860724e9681a3c597ac2531c9",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40164542697",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "thevinylgrooverecords_com",
-      "domain": "thevinylgrooverecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/thevinylgrooverecords_com.json",
-      "profile_sha256": "dd0551af6b54ce96cf38568424c22a003e3992cd7d69d4664facf45b139f5eea",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40164542697",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "thevinyluniverse_com",
-      "domain": "thevinyluniverse.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/thevinyluniverse_com.json",
-      "profile_sha256": "fed6dc759689a89fee72d18ce95424f3281c5addc388a4aac913105f9a63ef25",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40164542697",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "thirdmanrecords_com",
-      "domain": "thirdmanrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/thirdmanrecords_com.json",
-      "profile_sha256": "03f35c5279c9c5bd9875df0deb372eb2d366616b19bb4c5a8d0ad07a7d6b389d",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40272946607",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "toadhallonline_com",
-      "domain": "toadhallonline.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/toadhallonline_com.json",
-      "profile_sha256": "d4fcbba1d99e16a8e8f85c2edb975c30d48103caed0214206435a887b19c70e4",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40272946607",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "vinylfiends_com",
-      "domain": "vinylfiends.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/vinylfiends_com.json",
-      "profile_sha256": "24def207b223489800f81a6bcdd7dc14af483e4b8680de1cf11ac8f1db0011c4",
-      "qa_status": "APPROVED",
-      "qa_run_id": "41175596255",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "vinylfrontierrecords_com",
-      "domain": "vinylfrontierrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/vinylfrontierrecords_com.json",
-      "profile_sha256": "7d78f9b5da4225f7a5a4c12f493a11f0b0139991c9745dc8e128b47344acb74d",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40455623960",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "vinyljunkies_net",
-      "domain": "vinyljunkies.net",
-      "platform": "shopify",
-      "profile_path": "collector/generated/vinyljunkies_net.json",
-      "profile_sha256": "7564ad8c65bad13664a9d6ea08789254ac9d1619f565912227a8d8c6752053ea",
-      "qa_status": "APPROVED",
-      "qa_run_id": "44482526349",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "vinylrevivalrecordstore_com",
-      "domain": "vinylrevivalrecordstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/vinylrevivalrecordstore_com.json",
-      "profile_sha256": "ebc60fa79b2beba7968a393466c43301781e5d6ea200c607935187c29d172b05",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40455623960",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "vinyltapguitarsrecords_com",
-      "domain": "vinyltapguitarsrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/vinyltapguitarsrecords_com.json",
-      "profile_sha256": "a3ff15c9acc814c20c64b7a8317632e50adea39404fd1e57e573fa51b8512f2e",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40455623960",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "waxtraxrecords_com",
-      "domain": "waxtraxrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/waxtraxrecords_com.json",
-      "profile_sha256": "4bc916bf99c6d6da01f22cb11287d9ee6726cd0a006d5ed6cfb661a8990eace3",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40455623960",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "yourvinylshop_com",
-      "domain": "yourvinylshop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/yourvinylshop_com.json",
-      "profile_sha256": "30b41f0ec41c6a797b8814bb6f1e97c743251df1820ff6a73128910f0a808d99",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40642431631",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "101collectorsrecords_com",
-      "domain": "101collectorsrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/101collectorsrecords_com.json",
-      "profile_sha256": "c74400f78a70e64bbdd386ef200e6a4724c9e7cfe47ce44c602517007af1ee9e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "12_bar_com",
-      "domain": "12-bar.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/12_bar_com.json",
-      "profile_sha256": "1c92e6460df1024259c287127e0922420c27c0889fc13761ec274be84073d982",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "abicus_com_au",
-      "domain": "abicus.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/abicus_com_au.json",
-      "profile_sha256": "e83616e51aa0cabda9728cca55f182c15f4f93666b507d6aa469bb5f6bf17d9d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "accord_dk",
-      "domain": "accord.dk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/accord_dk.json",
-      "profile_sha256": "334d790a3a93978d50c89146159941e2c92dc3cbeea8b62d5a8ae201c818de79",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "DKK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "aftermath_music_com",
-      "domain": "aftermath-music.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/aftermath_music_com.json",
-      "profile_sha256": "f3dbca2f7c0e95147666a54eac321352fb0139c5c7492c85c17b59663fc85327",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "NOK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "alt_cvlt_com_au",
-      "domain": "alt-cvlt.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/alt_cvlt_com_au.json",
-      "profile_sha256": "e4632c44f43d8c5c22b92dccd0a68b7ced4853ef856d6e28c2000cc051798ed5",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    },
-    {
-      "key": "angryyoungandpoor_com",
-      "domain": "angryyoungandpoor.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/angryyoungandpoor_com.json",
-      "profile_sha256": "6db719febdf5bdd6adae998d06957c2bbe8a1babc035b8ec6c24b027d1791231",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47498475462",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549"
-    }
-  ],
+  "in_progress": [],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -6125,141 +6141,307 @@
       "domain": "stellarrecordsfl.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://stellarrecordsfl.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "41013449724",
+        "fingerprint": "7adf0167e75605ff377267f5872afcf6d0778f7ea4529c76a453ec9c44835efb",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "thedeadwaxrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://thedeadwaxrecords.com/robots.txt"
+      }
     },
     {
       "domain": "thevinylgrooverecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thevinylgrooverecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40164542697",
+        "fingerprint": "32a003a9ea4feceb789778c6dabdf4fe5b632aedad179cb6df219896e7414e92",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "thevinyluniverse.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thevinyluniverse.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40164542697",
+        "fingerprint": "d7a24bb0f32ee35c9af464fbf0a3f33cd5513110c06862c3e3433b81aea083e9",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "thirdmanrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thirdmanrecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40272946607",
+        "fingerprint": "ef7fa62969fe1ea45abbf78d26cff82e1c33e2939aa30a43174b0f4b8c2283b7",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "toadhallonline.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://toadhallonline.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40272946607",
+        "fingerprint": "81d8334d20b33612675215d195cd504aa796af6593d64e1b0d614ecbc564d183",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "vinylfiends.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinylfiends.com/robots.txt"
+      }
     },
     {
       "domain": "vinylfrontierrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinylfrontierrecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "693012cf8e3988e0071a2ed56288b7bd9a1ffb3e6bcf48b209ae6b33955befd3",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "vinyljunkies.net",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://vinyljunkies.net/robots.txt"
+      }
     },
     {
       "domain": "vinylrevivalrecordstore.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinylrevivalrecordstore.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "22b6f64d7d3eebcd6d25fd8f97ec48dfd77bae3c5585018d44d730d5775628e0",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "vinyltapguitarsrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinyltapguitarsrecords.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "d78c6c149f60988623d8dee3047e9cae1ab22193858aa38baf79489e4fd4bf3a",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "waxtraxrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://waxtraxrecords.com/robots.txt"
+      }
     },
     {
       "domain": "yourvinylshop.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "awaiting_integration",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://yourvinylshop.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40642431631",
+        "fingerprint": "b9e1290f686256af70f7d9f89722a07c7d977f0736f890eca2f51399dd7dd6e6",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "101collectorsrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "12-bar.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "abicus.com.au",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "accord.dk",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "aftermath-music.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "alt-cvlt.com.au",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "angryyoungandpoor.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "outcome": "reserved",
-      "run": "52602145549"
+      "outcome": "deferred",
+      "run": "52602145549",
+      "completed_at": "2026-12-29T20:00:19.356088+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
@@ -6353,6 +6535,213 @@
         "currency": "GBP",
         "qa_run": "40239367598",
         "fingerprint": "3e9bf2b2a7f5d2d3d2a5ef2933a537dab7f07df3ab64dda140850dfb666d3c0e",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "stellarrecordsfl_com",
+      "domain": "stellarrecordsfl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/stellarrecordsfl_com.json",
+      "profile_sha256": "83c2cd0250f1fa2782e653170ef5e7f55bec5d8b10b158286d3a9bb269d67b7e",
+      "qa_status": "APPROVED",
+      "qa_run_id": "41013449724",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://stellarrecordsfl.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "41013449724",
+        "fingerprint": "7adf0167e75605ff377267f5872afcf6d0778f7ea4529c76a453ec9c44835efb",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "thevinylgrooverecords_com",
+      "domain": "thevinylgrooverecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/thevinylgrooverecords_com.json",
+      "profile_sha256": "dd0551af6b54ce96cf38568424c22a003e3992cd7d69d4664facf45b139f5eea",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40164542697",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thevinylgrooverecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40164542697",
+        "fingerprint": "32a003a9ea4feceb789778c6dabdf4fe5b632aedad179cb6df219896e7414e92",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "thevinyluniverse_com",
+      "domain": "thevinyluniverse.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/thevinyluniverse_com.json",
+      "profile_sha256": "fed6dc759689a89fee72d18ce95424f3281c5addc388a4aac913105f9a63ef25",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40164542697",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thevinyluniverse.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40164542697",
+        "fingerprint": "d7a24bb0f32ee35c9af464fbf0a3f33cd5513110c06862c3e3433b81aea083e9",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "thirdmanrecords_com",
+      "domain": "thirdmanrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/thirdmanrecords_com.json",
+      "profile_sha256": "03f35c5279c9c5bd9875df0deb372eb2d366616b19bb4c5a8d0ad07a7d6b389d",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40272946607",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://thirdmanrecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40272946607",
+        "fingerprint": "ef7fa62969fe1ea45abbf78d26cff82e1c33e2939aa30a43174b0f4b8c2283b7",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "toadhallonline_com",
+      "domain": "toadhallonline.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/toadhallonline_com.json",
+      "profile_sha256": "d4fcbba1d99e16a8e8f85c2edb975c30d48103caed0214206435a887b19c70e4",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40272946607",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://toadhallonline.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40272946607",
+        "fingerprint": "81d8334d20b33612675215d195cd504aa796af6593d64e1b0d614ecbc564d183",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "vinylfrontierrecords_com",
+      "domain": "vinylfrontierrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/vinylfrontierrecords_com.json",
+      "profile_sha256": "7d78f9b5da4225f7a5a4c12f493a11f0b0139991c9745dc8e128b47344acb74d",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40455623960",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinylfrontierrecords.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "693012cf8e3988e0071a2ed56288b7bd9a1ffb3e6bcf48b209ae6b33955befd3",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "vinylrevivalrecordstore_com",
+      "domain": "vinylrevivalrecordstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/vinylrevivalrecordstore_com.json",
+      "profile_sha256": "ebc60fa79b2beba7968a393466c43301781e5d6ea200c607935187c29d172b05",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40455623960",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinylrevivalrecordstore.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "22b6f64d7d3eebcd6d25fd8f97ec48dfd77bae3c5585018d44d730d5775628e0",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "vinyltapguitarsrecords_com",
+      "domain": "vinyltapguitarsrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/vinyltapguitarsrecords_com.json",
+      "profile_sha256": "a3ff15c9acc814c20c64b7a8317632e50adea39404fd1e57e573fa51b8512f2e",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40455623960",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://vinyltapguitarsrecords.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40455623960",
+        "fingerprint": "d78c6c149f60988623d8dee3047e9cae1ab22193858aa38baf79489e4fd4bf3a",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "yourvinylshop_com",
+      "domain": "yourvinylshop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/yourvinylshop_com.json",
+      "profile_sha256": "30b41f0ec41c6a797b8814bb6f1e97c743251df1820ff6a73128910f0a808d99",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40642431631",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://yourvinylshop.com/collections/all/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "40642431631",
+        "fingerprint": "b9e1290f686256af70f7d9f89722a07c7d977f0736f890eca2f51399dd7dd6e6",
         "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
       }
     }
