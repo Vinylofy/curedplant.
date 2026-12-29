@@ -14,12 +14,12 @@ def state(count):
 
 class ShopOnboardingTests(unittest.TestCase):
     def test_limit_survives_restart_and_midnight_amsterdam(self):
-        ledger = state(23)
+        ledger = state(103)
         flow.reserve(ledger, {}, NOW, "first")
-        self.assertEqual(len(ledger["in_progress"]), 20)
+        self.assertEqual(len(ledger["in_progress"]), 100)
         flow.reserve(ledger, {}, NOW, "restart")
-        self.assertEqual(len(ledger["deferred_tail"]), 20)
-        self.assertEqual(len(ledger["attempts"]), 20)
+        self.assertEqual(len(ledger["deferred_tail"]), 100)
+        self.assertEqual(len(ledger["attempts"]), 100)
         flow.reserve(ledger, {}, NOW.replace(hour=23), "tomorrow")
         self.assertEqual(len(ledger["in_progress"]), 3)
 

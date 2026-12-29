@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import time
 
 AGENT = "Vinylofy/1.0 (+https://www.vinylofy.com)"
-LIMIT = 20
+LIMIT = 100
 CAP = 2_000_000
 
 
