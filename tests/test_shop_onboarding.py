@@ -75,3 +75,16 @@ class ShopOnboardingTests(unittest.TestCase):
         self.assertTrue(flow.can_requalify_market_freeze(qa))
         qa["evidence"]["reason"] = "detail_price_currency_not_proven_or_mismatch"
         self.assertFalse(flow.can_requalify_market_freeze(qa))
+
+    def test_market_freeze_is_requeued_once_for_cured_requalification(self):
+        ledger = state(0)
+        item = dict(domain="shop.com", key="shop_com", profile_sha256="hash",
+                    deferred_at=NOW.isoformat(), reason="market_eligibility_unknown_review")
+        ledger["deferred_tail"] = [item]
+        qa = {"status": "FROZEN", "domain": "shop.com", "evidence": {
+            "reason": "market_eligibility_unknown_review",
+            "market_eligibility": {"reason": "origin_country_missing_or_invalid"},
+        }}
+        flow.reserve(ledger, {"shop_com": qa}, NOW, "requalify", max_candidates=1)
+        self.assertEqual(len(ledger["in_progress"]), 1)
+        self.assertTrue(ledger["in_progress"][0]["requalification_attempted"])

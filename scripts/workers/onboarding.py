@@ -50,10 +50,21 @@ def reserve(state, quality, moment, run, max_candidates=LIMIT):
         key = item.get("key") or re.sub("[^a-z0-9]+", "_", item["domain"])
         qa = quality.get(key, {})
         observed = qa.get("evidence", {}).get("observed_at")
-        if (qa.get("domain") == item["domain"] and qa.get("status") == "APPROVED"
-                and observed and timestamp(observed) > timestamp(item["deferred_at"])
-                and item.get("profile_sha256")):
+        approved_refresh = (
+            qa.get("domain") == item["domain"] and qa.get("status") == "APPROVED"
+            and observed and timestamp(observed) > timestamp(item["deferred_at"])
+            and item.get("profile_sha256")
+        )
+        market_requalification = (
+            qa.get("domain") == item["domain"]
+            and can_requalify_market_freeze(qa)
+            and not item.get("requalification_attempted")
+            and item.get("profile_sha256")
+        )
+        if approved_refresh or market_requalification:
             state["deferred_tail"].remove(item)
+            if market_requalification:
+                item["requalification_attempted"] = True
             state["pending"].append(item)
     tried = {a["domain"] for a in state["attempts"] if a["day"] == day}
     available = [item for item in state["pending"] if item["domain"] not in tried]
