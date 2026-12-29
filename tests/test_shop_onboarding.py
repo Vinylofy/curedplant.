@@ -13,6 +13,11 @@ def state(count):
 
 
 class ShopOnboardingTests(unittest.TestCase):
+    def test_extracts_live_shopify_currency(self):
+        body = b'<script>Shopify.currency = {"active":"USD","rate":"1.0"}</script>'
+        self.assertEqual(flow.extract_shopify_currency(body), "USD")
+        self.assertIsNone(flow.extract_shopify_currency(b'<script>Shopify.currency = {}</script>'))
+
     def test_limit_survives_restart_and_midnight_amsterdam(self):
         ledger = state(103)
         flow.reserve(ledger, {}, NOW, "first")

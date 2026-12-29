@@ -24,6 +24,18 @@ def timestamp(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def extract_shopify_currency(body):
+    for match in re.finditer(rb"Shopify\.currency\s*=\s*(\{[^}]{0,300}\})", body):
+        try:
+            value = json.loads(match.group(1))
+        except (TypeError, ValueError):
+            continue
+        active = value.get("active") if isinstance(value, dict) else None
+        if isinstance(active, str) and re.fullmatch(r"[A-Z]{3}", active):
+            return active
+    return None
+
+
 def reserve(state, quality, moment, run, max_candidates=LIMIT):
     if type(max_candidates) is not int or not 1 <= max_candidates <= LIMIT:
         raise ValueError(f"max_candidates must be between 1 and {LIMIT}")
@@ -93,17 +105,24 @@ def read_url(url):
     return data
 
 
-def catalog_probe(domain, route):
+def catalog_probe(domain, route, expected_currency=None):
     origin = f"https://{domain}"
     rules = robotparser.RobotFileParser()
     rules.parse(read_url(origin + "/robots.txt").decode("utf-8-sig", "replace").splitlines())
     if not rules.can_fetch(AGENT, route):
         raise Stop("source", "robots.txt disallows catalog")
+    home = origin + "/"
+    if expected_currency and not rules.can_fetch(AGENT, home):
+        raise Stop("price", "robots.txt disallows storefront currency check")
     rate = rules.request_rate(AGENT)
     delay = max(rules.crawl_delay(AGENT) or 0, rate.seconds if rate else 0)
     if delay > 30:
         raise Stop("source", "Robots crawl interval exceeds bounded pilot window")
     time.sleep(max(delay, 1))
+    if expected_currency:
+        observed_currency = extract_shopify_currency(read_url(home))
+        if observed_currency != expected_currency:
+            raise Stop("price", f"Live storefront currency is {observed_currency or 'unknown'}, expected {expected_currency}")
     try:
         data = json.loads(read_url(route))
     except (ValueError, UnicodeError) as ex:
@@ -146,15 +165,19 @@ def inspect(item, state, qa, repo, adapter_rev):
         raise Stop("verification", "Tested domain or route differs")
     if not ev.get("valid_eans") or ev.get("price_quality", {}).get("status") != "pass":
         raise Stop("verification", "Missing valid EAN or passing price evidence")
-    currency = profile.get("currency")
-    if not currency or ev["price_quality"].get("currencies") != [currency]:
+    evidence_currencies = ev.get("price_quality", {}).get("currencies") or []
+    profile_currency = profile.get("currency")
+    if profile_currency and evidence_currencies and evidence_currencies != [profile_currency]:
+        raise Stop("price", "Source currency unconfirmed or inconsistent")
+    currency = profile_currency or (evidence_currencies[0] if len(evidence_currencies) == 1 else None)
+    if not currency or not re.fullmatch(r"[A-Z]{3}", currency):
         raise Stop("price", "Source currency unconfirmed or inconsistent")
     if platform != "shopify":
         raise Stop("listing", "Bounded pilot for this adapter requires integration")
     if route not in {f"https://{domain}{path}?limit=20&page=1"
                      for path in ("/products.json", "/collections/all/products.json")}:
         raise Stop("source", "Catalog route outside reviewed Shopify routes")
-    return dict(catalog_products=catalog_probe(domain, route), route=route, currency=currency,
+    return dict(catalog_products=catalog_probe(domain, route, expected_currency=currency), route=route, currency=currency,
                 qa_run=qa["run_id"], fingerprint=digest, adapter_commit=adapter_rev)
 
 
