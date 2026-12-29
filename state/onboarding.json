@@ -5,206 +5,6 @@
   "attempts_per_day": 100,
   "pending": [
     {
-      "key": "recordsandmovies_se",
-      "domain": "recordsandmovies.se",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordsandmovies_se.json",
-      "profile_sha256": "f72192f78cc426e8456065a2e2c60b56ed1e6f66cd240fe05342d96b05bd4db3",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48047276756",
-      "currency": "SEK"
-    },
-    {
-      "key": "recordshopemissions_com",
-      "domain": "recordshopemissions.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordshopemissions_com.json",
-      "profile_sha256": "31cc7ece5cebb844d9179ad4eabeb5bb3647af9fc3d6dccc0b82675807eba1fb",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "CAD"
-    },
-    {
-      "key": "recordstore_co_uk",
-      "domain": "recordstore.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordstore_co_uk.json",
-      "profile_sha256": "f7c57811762c38463a8586a546055cc3f8392507478e3cf23daa8e12d181f220",
-      "qa_status": "FROZEN",
-      "qa_run_id": "49313531878",
-      "currency": "GBP"
-    },
-    {
-      "key": "recordvault_co_uk",
-      "domain": "recordvault.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordvault_co_uk.json",
-      "profile_sha256": "985a849e83209f10f0bfe08031cc00b4a10b996899f4fdcef343b6153c78bf55",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "recycle_vinyl_co_uk",
-      "domain": "recycle-vinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recycle_vinyl_co_uk.json",
-      "profile_sha256": "37d06383faff6b92293225fba0dc6a2471cecf7eeff0323db79df379fda522e6",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "redcat_ca",
-      "domain": "redcat.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/redcat_ca.json",
-      "profile_sha256": "96fdff2010a1c6bc9073bf4760bfd507cc47c1e2303b6f088dec462f3b376cf8",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "CAD"
-    },
-    {
-      "key": "redeye_com_au",
-      "domain": "redeye.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/redeye_com_au.json",
-      "profile_sha256": "07874ed063ec1273a7b29b2a7b9e3b5670e2a0df553bac8444966b9f3d471fe0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "AUD"
-    },
-    {
-      "key": "redhouserecords_co_uk",
-      "domain": "redhouserecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/redhouserecords_co_uk.json",
-      "profile_sha256": "aa6bc871b74d6d75ce313a6c09f3f00d48dfafa4312b2b6a08aa75059f239c2a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "redyetirecords_com",
-      "domain": "redyetirecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/redyetirecords_com.json",
-      "profile_sha256": "8d5612eb89e371e0c8a1d4f95aada9366fce8530aab2fc0e236c1de60478edd2",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "USD"
-    },
-    {
-      "key": "released_co_uk",
-      "domain": "released.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/released_co_uk.json",
-      "profile_sha256": "9c3bc8b6571fcf6736b1644ab21326d724f6f33165eb732ac384fd64e7c30a24",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "relevantrecordcafe_co_uk",
-      "domain": "relevantrecordcafe.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/relevantrecordcafe_co_uk.json",
-      "profile_sha256": "dff88247b14af828bf78957b610baeb11011e82679d81d74bd07b839a04cdb6a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "repressedrecords_com",
-      "domain": "repressedrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/repressedrecords_com.json",
-      "profile_sha256": "39caafa75e3f64ba18ac689e975f05c2152f689361f2a83d66149983c6531ede",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "AUD"
-    },
-    {
-      "key": "revolutionrecords_uk",
-      "domain": "revolutionrecords.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/revolutionrecords_uk.json",
-      "profile_sha256": "3f72f5c79d601581557a3698c76067acf39b81c2323a29d94982340018fa4228",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "revorecords_com",
-      "domain": "revorecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/revorecords_com.json",
-      "profile_sha256": "c98f73fffd815ea80f1ed119ed3beabc794054262c329ce35157274d2b6271c0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "rhubarbrecords_com",
-      "domain": "rhubarbrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rhubarbrecords_com.json",
-      "profile_sha256": "3cee54677d11714da48942758ce36f009fd892ee6bbfc115ad796115c84d7a36",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "AUD"
-    },
-    {
-      "key": "roastinrecords_com",
-      "domain": "roastinrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/roastinrecords_com.json",
-      "profile_sha256": "1b460ccabcf77da249bc9457d6c948f9021bee34a0b625882b02e335b6d7e89f",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "ZAR"
-    },
-    {
-      "key": "rockabuyrecords_co_uk",
-      "domain": "rockabuyrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rockabuyrecords_co_uk.json",
-      "profile_sha256": "f9d8bdb18eb7e9d610bed829212211a94d709d465fa18e5c8bc497183ad6ed51",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "GBP"
-    },
-    {
-      "key": "rockaway_com_au",
-      "domain": "rockaway.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rockaway_com_au.json",
-      "profile_sha256": "2096f4b808f67af6d766d7300f33651d219d667a687092ec0db700a69b8acc1e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "49631596638",
-      "currency": "AUD"
-    },
-    {
-      "key": "rockinghorse_net",
-      "domain": "rockinghorse.net",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rockinghorse_net.json",
-      "profile_sha256": "fa8f61d729f8f6cbf5aa74729649c85b6bf9c0f0925d071d1297f35feedeaf31",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "AUD"
-    },
-    {
-      "key": "rockshoprecordstores_com",
-      "domain": "rockshoprecordstores.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rockshoprecordstores_com.json",
-      "profile_sha256": "16e8521f09ee9666fff3554c6044fdbfc161029e56910c0576c43323eb96e89a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48296118333",
-      "currency": "USD"
-    },
-    {
       "key": "rockthistownrecords_com",
       "domain": "rockthistownrecords.com",
       "platform": "shopify",
@@ -6273,6 +6073,448 @@
         "reason": "Missing valid EAN or passing price evidence"
       },
       "requalification_attempted": true
+    },
+    {
+      "key": "peninsularecordsandbooks_com",
+      "domain": "peninsularecordsandbooks.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/peninsularecordsandbooks_com.json",
+      "profile_sha256": "4aa00489469a02cada94f1d67402d747c4d9cd7141282d357ee4a403240f568e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://peninsularecordsandbooks.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://peninsularecordsandbooks.com/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "plugseven_com",
+      "domain": "plugseven.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/plugseven_com.json",
+      "profile_sha256": "c2746dddaf83c6a536ca7f4cbc39811945f7e5b0c9296188961ec63e89f2b04e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://plugseven.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://plugseven.com/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "powerhousemusic_co_uk",
+      "domain": "powerhousemusic.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/powerhousemusic_co_uk.json",
+      "profile_sha256": "7c7679be24cbe41c8b50163ea8f57bb3f49b5521b218b969d70fa43588a82c87",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://powerhousemusic.co.uk/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://powerhousemusic.co.uk/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "raregroove_jp",
+      "domain": "raregroove.jp",
+      "platform": "shopify",
+      "profile_path": "collector/generated/raregroove_jp.json",
+      "profile_sha256": "3649f4ea7f334bdc9006b4e8c3a986a7169935ddaf490887f654c14fde7027ff",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "shipping",
+        "reason": "No explicit public shipping destination found",
+        "shipping": {
+          "status": "unknown",
+          "destinations": {},
+          "sources": [
+            {
+              "url": "https://raregroove.jp/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://raregroove.jp/delivery",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://raregroove.jp/pages/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            }
+          ]
+        }
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "No explicit public shipping destination found",
+      "failure": {
+        "phase": "shipping",
+        "reason": "No explicit public shipping destination found",
+        "shipping": {
+          "status": "unknown",
+          "destinations": {},
+          "sources": [
+            {
+              "url": "https://raregroove.jp/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://raregroove.jp/delivery",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://raregroove.jp/pages/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            }
+          ]
+        }
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "rarerecords_com_au",
+      "domain": "rarerecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rarerecords_com_au.json",
+      "profile_sha256": "f1f6420ca68f35d80dc853b04a5e4348c70b3cc67608d3c4f3b6ea09c3014cc5",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://rarerecords.com.au/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://rarerecords.com.au/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "recordplant_co_uk",
+      "domain": "recordplant.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordplant_co_uk.json",
+      "profile_sha256": "ed6abfdbb2b00eaa261223264dba0242f3a7c19985bf4fa04431c3dd05103d3b",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48047276756",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://recordplant.co.uk/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://recordplant.co.uk/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "recordpusher_com",
+      "domain": "recordpusher.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordpusher_com.json",
+      "profile_sha256": "ec411bc08275eb3b1c41fa021ba2ee53c96a0a9036b274617dfd3b74572b4d46",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48047276756",
+      "currency": "DKK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://recordpusher.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://recordpusher.com/robots.txt"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "recordroom_ch",
+      "domain": "recordroom.ch",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordroom_ch.json",
+      "profile_sha256": "9bac890fb10a5f70c414747b4a1977f61eed3391f297edd0b498f27ceb00d5e0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48047276756",
+      "currency": "CHF",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
+      "onboarding_run": "52621786978",
+      "last_result": {
+        "phase": "shipping",
+        "reason": "No explicit public shipping destination found",
+        "shipping": {
+          "status": "unknown",
+          "destinations": {},
+          "sources": [
+            {
+              "url": "https://recordroom.ch/",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/about-us",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/contact-1",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/terms",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/privacy-policy",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://recordroom.ch/delivery",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://recordroom.ch/pages/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            }
+          ]
+        }
+      },
+      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
+      "reason": "No explicit public shipping destination found",
+      "failure": {
+        "phase": "shipping",
+        "reason": "No explicit public shipping destination found",
+        "shipping": {
+          "status": "unknown",
+          "destinations": {},
+          "sources": [
+            {
+              "url": "https://recordroom.ch/",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/about-us",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/contact-1",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/terms",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/pages/privacy-policy",
+              "status": "parsed",
+              "destinations": [],
+              "costs": [
+                {
+                  "kind": "explicit",
+                  "currency": "$",
+                  "amount": "49.00",
+                  "raw": "$49.00"
+                }
+              ]
+            },
+            {
+              "url": "https://recordroom.ch/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://recordroom.ch/delivery",
+              "status": "unavailable",
+              "reason": "Stop"
+            },
+            {
+              "url": "https://recordroom.ch/pages/shipping",
+              "status": "unavailable",
+              "reason": "Stop"
+            }
+          ]
+        }
+      },
+      "requalification_attempted": true
     }
   ],
   "deferred_tail": [
@@ -6990,440 +7232,6 @@
         "phase": "verification",
         "reason": "Patient Seed QA: FROZEN"
       }
-    },
-    {
-      "key": "peninsularecordsandbooks_com",
-      "domain": "peninsularecordsandbooks.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/peninsularecordsandbooks_com.json",
-      "profile_sha256": "4aa00489469a02cada94f1d67402d747c4d9cd7141282d357ee4a403240f568e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://peninsularecordsandbooks.com/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://peninsularecordsandbooks.com/robots.txt"
-      }
-    },
-    {
-      "key": "plugseven_com",
-      "domain": "plugseven.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/plugseven_com.json",
-      "profile_sha256": "c2746dddaf83c6a536ca7f4cbc39811945f7e5b0c9296188961ec63e89f2b04e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://plugseven.com/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://plugseven.com/robots.txt"
-      }
-    },
-    {
-      "key": "powerhousemusic_co_uk",
-      "domain": "powerhousemusic.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/powerhousemusic_co_uk.json",
-      "profile_sha256": "7c7679be24cbe41c8b50163ea8f57bb3f49b5521b218b969d70fa43588a82c87",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://powerhousemusic.co.uk/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://powerhousemusic.co.uk/robots.txt"
-      }
-    },
-    {
-      "key": "raregroove_jp",
-      "domain": "raregroove.jp",
-      "platform": "shopify",
-      "profile_path": "collector/generated/raregroove_jp.json",
-      "profile_sha256": "3649f4ea7f334bdc9006b4e8c3a986a7169935ddaf490887f654c14fde7027ff",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "JPY",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "shipping",
-        "reason": "No explicit public shipping destination found",
-        "shipping": {
-          "status": "unknown",
-          "destinations": {},
-          "sources": [
-            {
-              "url": "https://raregroove.jp/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://raregroove.jp/delivery",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://raregroove.jp/pages/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            }
-          ]
-        }
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "No explicit public shipping destination found",
-      "failure": {
-        "phase": "shipping",
-        "reason": "No explicit public shipping destination found",
-        "shipping": {
-          "status": "unknown",
-          "destinations": {},
-          "sources": [
-            {
-              "url": "https://raregroove.jp/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://raregroove.jp/delivery",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://raregroove.jp/pages/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "key": "rarerecords_com_au",
-      "domain": "rarerecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rarerecords_com_au.json",
-      "profile_sha256": "f1f6420ca68f35d80dc853b04a5e4348c70b3cc67608d3c4f3b6ea09c3014cc5",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://rarerecords.com.au/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://rarerecords.com.au/robots.txt"
-      }
-    },
-    {
-      "key": "recordplant_co_uk",
-      "domain": "recordplant.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordplant_co_uk.json",
-      "profile_sha256": "ed6abfdbb2b00eaa261223264dba0242f3a7c19985bf4fa04431c3dd05103d3b",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48047276756",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://recordplant.co.uk/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://recordplant.co.uk/robots.txt"
-      }
-    },
-    {
-      "key": "recordpusher_com",
-      "domain": "recordpusher.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordpusher_com.json",
-      "profile_sha256": "ec411bc08275eb3b1c41fa021ba2ee53c96a0a9036b274617dfd3b74572b4d46",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48047276756",
-      "currency": "DKK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://recordpusher.com/robots.txt"
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "HTTP 301",
-      "failure": {
-        "phase": "source",
-        "reason": "HTTP 301",
-        "http_status": 301,
-        "retry_after": "",
-        "evidence_url": "https://recordpusher.com/robots.txt"
-      }
-    },
-    {
-      "key": "recordroom_ch",
-      "domain": "recordroom.ch",
-      "platform": "shopify",
-      "profile_path": "collector/generated/recordroom_ch.json",
-      "profile_sha256": "9bac890fb10a5f70c414747b4a1977f61eed3391f297edd0b498f27ceb00d5e0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "48047276756",
-      "currency": "CHF",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:53:30.777473+00:00",
-      "onboarding_run": "52621786978",
-      "last_result": {
-        "phase": "shipping",
-        "reason": "No explicit public shipping destination found",
-        "shipping": {
-          "status": "unknown",
-          "destinations": {},
-          "sources": [
-            {
-              "url": "https://recordroom.ch/",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/about-us",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/contact-1",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/terms",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/privacy-policy",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://recordroom.ch/delivery",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://recordroom.ch/pages/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            }
-          ]
-        }
-      },
-      "deferred_at": "2026-12-29T21:53:32.104348+00:00",
-      "reason": "No explicit public shipping destination found",
-      "failure": {
-        "phase": "shipping",
-        "reason": "No explicit public shipping destination found",
-        "shipping": {
-          "status": "unknown",
-          "destinations": {},
-          "sources": [
-            {
-              "url": "https://recordroom.ch/",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/about-us",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/contact-1",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/terms",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/pages/privacy-policy",
-              "status": "parsed",
-              "destinations": [],
-              "costs": [
-                {
-                  "kind": "explicit",
-                  "currency": "$",
-                  "amount": "49.00",
-                  "raw": "$49.00"
-                }
-              ]
-            },
-            {
-              "url": "https://recordroom.ch/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://recordroom.ch/delivery",
-              "status": "unavailable",
-              "reason": "Stop"
-            },
-            {
-              "url": "https://recordroom.ch/pages/shipping",
-              "status": "unavailable",
-              "reason": "Stop"
-            }
-          ]
-        }
-      }
     }
   ],
   "completed": [
@@ -7516,7 +7324,268 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [],
+  "in_progress": [
+    {
+      "key": "recordsandmovies_se",
+      "domain": "recordsandmovies.se",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordsandmovies_se.json",
+      "profile_sha256": "f72192f78cc426e8456065a2e2c60b56ed1e6f66cd240fe05342d96b05bd4db3",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48047276756",
+      "currency": "SEK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "recordshopemissions_com",
+      "domain": "recordshopemissions.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordshopemissions_com.json",
+      "profile_sha256": "31cc7ece5cebb844d9179ad4eabeb5bb3647af9fc3d6dccc0b82675807eba1fb",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "recordstore_co_uk",
+      "domain": "recordstore.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordstore_co_uk.json",
+      "profile_sha256": "f7c57811762c38463a8586a546055cc3f8392507478e3cf23daa8e12d181f220",
+      "qa_status": "FROZEN",
+      "qa_run_id": "49313531878",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "recordvault_co_uk",
+      "domain": "recordvault.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recordvault_co_uk.json",
+      "profile_sha256": "985a849e83209f10f0bfe08031cc00b4a10b996899f4fdcef343b6153c78bf55",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "recycle_vinyl_co_uk",
+      "domain": "recycle-vinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/recycle_vinyl_co_uk.json",
+      "profile_sha256": "37d06383faff6b92293225fba0dc6a2471cecf7eeff0323db79df379fda522e6",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "redcat_ca",
+      "domain": "redcat.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/redcat_ca.json",
+      "profile_sha256": "96fdff2010a1c6bc9073bf4760bfd507cc47c1e2303b6f088dec462f3b376cf8",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "redeye_com_au",
+      "domain": "redeye.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/redeye_com_au.json",
+      "profile_sha256": "07874ed063ec1273a7b29b2a7b9e3b5670e2a0df553bac8444966b9f3d471fe0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "redhouserecords_co_uk",
+      "domain": "redhouserecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/redhouserecords_co_uk.json",
+      "profile_sha256": "aa6bc871b74d6d75ce313a6c09f3f00d48dfafa4312b2b6a08aa75059f239c2a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "redyetirecords_com",
+      "domain": "redyetirecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/redyetirecords_com.json",
+      "profile_sha256": "8d5612eb89e371e0c8a1d4f95aada9366fce8530aab2fc0e236c1de60478edd2",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "released_co_uk",
+      "domain": "released.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/released_co_uk.json",
+      "profile_sha256": "9c3bc8b6571fcf6736b1644ab21326d724f6f33165eb732ac384fd64e7c30a24",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "relevantrecordcafe_co_uk",
+      "domain": "relevantrecordcafe.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/relevantrecordcafe_co_uk.json",
+      "profile_sha256": "dff88247b14af828bf78957b610baeb11011e82679d81d74bd07b839a04cdb6a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "repressedrecords_com",
+      "domain": "repressedrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/repressedrecords_com.json",
+      "profile_sha256": "39caafa75e3f64ba18ac689e975f05c2152f689361f2a83d66149983c6531ede",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "revolutionrecords_uk",
+      "domain": "revolutionrecords.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/revolutionrecords_uk.json",
+      "profile_sha256": "3f72f5c79d601581557a3698c76067acf39b81c2323a29d94982340018fa4228",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "revorecords_com",
+      "domain": "revorecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/revorecords_com.json",
+      "profile_sha256": "c98f73fffd815ea80f1ed119ed3beabc794054262c329ce35157274d2b6271c0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "rhubarbrecords_com",
+      "domain": "rhubarbrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rhubarbrecords_com.json",
+      "profile_sha256": "3cee54677d11714da48942758ce36f009fd892ee6bbfc115ad796115c84d7a36",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "roastinrecords_com",
+      "domain": "roastinrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/roastinrecords_com.json",
+      "profile_sha256": "1b460ccabcf77da249bc9457d6c948f9021bee34a0b625882b02e335b6d7e89f",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "ZAR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "rockabuyrecords_co_uk",
+      "domain": "rockabuyrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rockabuyrecords_co_uk.json",
+      "profile_sha256": "f9d8bdb18eb7e9d610bed829212211a94d709d465fa18e5c8bc497183ad6ed51",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "rockaway_com_au",
+      "domain": "rockaway.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rockaway_com_au.json",
+      "profile_sha256": "2096f4b808f67af6d766d7300f33651d219d667a687092ec0db700a69b8acc1e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "49631596638",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "rockinghorse_net",
+      "domain": "rockinghorse.net",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rockinghorse_net.json",
+      "profile_sha256": "fa8f61d729f8f6cbf5aa74729649c85b6bf9c0f0925d071d1297f35feedeaf31",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    },
+    {
+      "key": "rockshoprecordstores_com",
+      "domain": "rockshoprecordstores.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rockshoprecordstores_com.json",
+      "profile_sha256": "16e8521f09ee9666fff3554c6044fdbfc161029e56910c0576c43323eb96e89a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "48296118333",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "onboarding_run": "52629354369"
+    }
+  ],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -38886,6 +38955,146 @@
           ]
         }
       }
+    },
+    {
+      "domain": "recordsandmovies.se",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "recordshopemissions.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "recordstore.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "recordvault.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "recycle-vinyl.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "redcat.ca",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "redeye.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "redhouserecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "redyetirecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "released.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "relevantrecordcafe.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "repressedrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "revolutionrecords.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "revorecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "rhubarbrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "roastinrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "rockabuyrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "rockaway.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "rockinghorse.net",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
+    },
+    {
+      "domain": "rockshoprecordstores.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T22:39:56.612332+00:00",
+      "outcome": "reserved",
+      "run": "52629354369"
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
