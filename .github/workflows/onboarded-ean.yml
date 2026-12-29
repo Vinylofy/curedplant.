@@ -1,0 +1,60 @@
+name: Curedplant onboarded EAN workers
+
+on:
+  workflow_dispatch:
+    inputs:
+      shop:
+        description: "Shop key from config/onboarded-shops.json; blank runs all"
+        required: false
+        default: ""
+        type: string
+      limit:
+        description: "Maximum records per shop"
+        required: false
+        default: "100"
+        type: string
+      write:
+        description: "Write EAN-validated products (prices are untouched)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      shops: ${{ steps.matrix.outputs.shops }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: matrix
+        env:
+          SELECTED: ${{ inputs.shop }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          shops = json.load(open("config/onboarded-shops.json", encoding="utf-8"))["shops"]
+          selected = os.environ.get("SELECTED", "").strip()
+          keys = [shop["key"] for shop in shops if not selected or shop["key"] == selected]
+          if selected and not keys:
+              raise SystemExit(f"Unknown shop key: {selected}")
+          print("shops=" + json.dumps(keys, separators=(",", ":")))
+          PY
+
+  ean:
+    needs: list
+    if: needs.list.outputs.shops != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shop: ${{ fromJSON(needs.list.outputs.shops) }}
+    uses: ./.github/workflows/_onboarded-shop-worker.yml
+    with:
+      shop: ${{ matrix.shop }}
+      mode: ean
+      limit: ${{ inputs.limit || '100' }}
+      write: ${{ inputs.write || false }}
+    secrets: inherit

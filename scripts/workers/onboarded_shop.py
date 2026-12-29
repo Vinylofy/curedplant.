@@ -256,10 +256,8 @@ def main() -> None:
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if args.write:
-        if args.mode == "ean":
-            print("EAN mode is read-only until an existing-shop enrichment contract is selected")
-            return
         run_import(config, str(csv_path), mapper(config), dry_run=False,
+                   skip_prices=args.mode == "ean",
                    rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
                    summary_path=str(args.output / f"{args.shop}-import-summary.json"))
 
