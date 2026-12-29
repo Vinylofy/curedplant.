@@ -25,6 +25,7 @@ from scripts.importers.common import (
     normalize_text,
     run_import,
 )
+from scripts.workers.shipping_verification import verify_shipping
 
 AGENT = "CuredPlant-Catalog/1.0 (+https://www.vinylofy.com)"
 CAP = 2_000_000
@@ -130,10 +131,15 @@ def variant_barcode(variant: dict) -> str | None:
     return None
 
 
-def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int) -> list[dict]:
-    homepage_currency = extract_currency(source.get(source.origin + "/"))
+def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int) -> tuple[list[dict], dict]:
+    homepage = source.get(source.origin + "/")
+    homepage_currency = extract_currency(homepage)
     if homepage_currency != shop["currency"]:
         raise SourceBlocked(f"live currency {homepage_currency or 'unknown'} != configured {shop['currency']}")
+    shipping = verify_shipping(source.origin + "/", homepage, source.get,
+                               can_fetch=lambda url: source.rules.can_fetch(AGENT, url))
+    if shipping["status"] != "confirmed":
+        raise SourceBlocked("no explicit public shipping destination found")
     payload = source.json(shop["catalog_route"])
     products = payload.get("products")
     if not isinstance(products, list):
@@ -190,7 +196,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int) -> 
                 "image_url": image_url,
                 "scraped_at": observed,
             })
-    return rows
+    return rows, shipping
 
 
 def mapper(config: ImportConfig):
@@ -241,7 +247,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     csv_path = args.output / f"{args.shop}-{args.mode}.csv"
     try:
-        rows = catalogue_rows(shop, Source(shop), args.mode, args.detail_limit)
+        rows, shipping = catalogue_rows(shop, Source(shop), args.mode, args.detail_limit)
     except SourceBlocked as exc:
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc
@@ -252,7 +258,7 @@ def main() -> None:
         writer.writerows(rows)
     summary = {"shop": shop["key"], "domain": shop["domain"], "mode": args.mode,
                "rows": len(rows), "rows_with_ean": sum(bool(row["ean"]) for row in rows),
-               "write": args.write, "csv": str(csv_path)}
+               "write": args.write, "csv": str(csv_path), "shipping": shipping}
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if args.write:

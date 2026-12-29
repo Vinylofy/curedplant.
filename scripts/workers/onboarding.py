@@ -10,6 +10,7 @@ from urllib import error, request, robotparser
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 import time
+from scripts.workers.shipping_verification import verify_shipping
 
 AGENT = "Vinylofy/1.0 (+https://www.vinylofy.com)"
 LIMIT = 100
@@ -133,6 +134,26 @@ def catalog_probe(domain, route, expected_currency=None):
     return len(rows)
 
 
+def shipping_probe(domain):
+    """Require explicit public shipping evidence before integration."""
+    origin = f"https://{domain}"
+    rules = robotparser.RobotFileParser()
+    rules.parse(read_url(origin + "/robots.txt").decode("utf-8-sig", "replace").splitlines())
+    homepage = read_url(origin + "/")
+
+    def fetch(url):
+        if not rules.can_fetch(AGENT, url):
+            raise RuntimeError("robots.txt disallows shipping policy page")
+        return read_url(url)
+
+    evidence = verify_shipping(origin + "/", homepage, fetch,
+                               can_fetch=lambda url: rules.can_fetch(AGENT, url))
+    if evidence["status"] != "confirmed":
+        raise Stop("shipping", "No explicit public shipping destination found",
+                   shipping=evidence)
+    return evidence
+
+
 def inspect(item, state, qa, repo, adapter_rev):
     key, domain = item["key"], item["domain"]
     if not re.fullmatch(r"[a-z0-9_]+", key) or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", domain):
@@ -177,8 +198,9 @@ def inspect(item, state, qa, repo, adapter_rev):
     if route not in {f"https://{domain}{path}?limit=20&page=1"
                      for path in ("/products.json", "/collections/all/products.json")}:
         raise Stop("source", "Catalog route outside reviewed Shopify routes")
+    shipping = shipping_probe(domain)
     return dict(catalog_products=catalog_probe(domain, route, expected_currency=currency), route=route, currency=currency,
-                qa_run=qa["run_id"], fingerprint=digest, adapter_commit=adapter_rev)
+                shipping=shipping, qa_run=qa["run_id"], fingerprint=digest, adapter_commit=adapter_rev)
 
 
 def main():
