@@ -38,6 +38,69 @@
       "source_run": "52545421454"
     },
     {
+      "key": "peckhamsoul_com",
+      "name": "Peckhamsoul",
+      "domain": "peckhamsoul.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://peckhamsoul.com/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "phoenix_sounds_co_uk",
+      "name": "Phoenix Sounds",
+      "domain": "phoenix-sounds.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://phoenix-sounds.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "plugdrecords_com",
+      "name": "Plugdrecords",
+      "domain": "plugdrecords.com",
+      "country": null,
+      "currency": "EUR",
+      "catalog_route": "https://plugdrecords.com/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "portlandmusiccompany_com",
+      "name": "Portlandmusiccompany",
+      "domain": "portlandmusiccompany.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://portlandmusiccompany.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "proprecords_com_au",
+      "name": "Proprecords",
+      "domain": "proprecords.com.au",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://proprecords.com.au/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "puscifer_com",
+      "name": "Puscifer",
+      "domain": "puscifer.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://puscifer.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "ramsmusique_in",
+      "name": "Ramsmusique.In",
+      "domain": "ramsmusique.in",
+      "country": null,
+      "currency": "INR",
+      "catalog_route": "https://ramsmusique.in/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
       "key": "stellarrecordsfl_com",
       "name": "Stellar Records FL",
       "domain": "stellarrecordsfl.com",
