@@ -58,5 +58,5 @@ jobs:
       shop: ${{ matrix.shop }}
       mode: price
       limit: ${{ inputs.limit || '100' }}
-      write: ${{ inputs.write || false }}
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

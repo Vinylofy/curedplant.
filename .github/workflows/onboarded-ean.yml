@@ -9,15 +9,17 @@ on:
         default: ""
         type: string
       limit:
-        description: "Maximum records per shop"
+        description: "Maximum EAN records per shop for this run (maximum 250)"
         required: false
-        default: "100"
+        default: "250"
         type: string
       write:
         description: "Write EAN-validated products (prices are untouched)"
         required: false
         default: false
         type: boolean
+  schedule:
+    - cron: "12 4 * * *"
 
 permissions:
   contents: read
@@ -55,6 +57,6 @@ jobs:
     with:
       shop: ${{ matrix.shop }}
       mode: ean
-      limit: ${{ inputs.limit || '100' }}
-      write: ${{ inputs.write || false }}
+      limit: ${{ inputs.limit || '250' }}
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

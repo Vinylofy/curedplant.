@@ -46,6 +46,10 @@ jobs:
       - name: Run Cured Plant-owned onboarded scraper
         run: |
           set -euo pipefail
+          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -gt 250 ]; then
+            echo "EAN limit is capped at 250 records per shop"
+            exit 1
+          fi
           args=(--shop "${{ inputs.shop }}" --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}")
           if [ "${{ inputs.write }}" = "true" ]; then
             if [ -z "${DATABASE_URL:-}" ]; then
