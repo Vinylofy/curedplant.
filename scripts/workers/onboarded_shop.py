@@ -9,12 +9,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib import error, request, robotparser
 from urllib.parse import urlsplit
+
+import psycopg
 
 from scripts.importers.common import (
     CanonicalRecord,
@@ -230,6 +233,38 @@ def mapper(config: ImportConfig):
     return map_row
 
 
+def write_shipping_destinations(shop: dict, shipping: dict) -> int:
+    """Persist only explicitly confirmed destinations after a successful import."""
+    dsn = os.environ.get("DATABASE_URL")
+    if not dsn:
+        raise RuntimeError("DATABASE_URL is required to persist shipping evidence")
+    with psycopg.connect(dsn, prepare_threshold=None) as connection:
+        shop_row = connection.execute(
+            "select id from public.shops where domain=%s", (shop["domain"],)
+        ).fetchone()
+        if shop_row is None:
+            raise RuntimeError(f"Shop missing after import: {shop['domain']}")
+        verified_at = datetime.now(timezone.utc)
+        count = 0
+        for country, details in shipping.get("destinations", {}).items():
+            note = json.dumps({"evidence": details, "policy_sources": shipping.get("sources", [])},
+                              ensure_ascii=False, separators=(",", ":"))
+            connection.execute(
+                """
+                insert into public.shop_shipping_destinations
+                    (shop_id,country_code,status,source_url,verified_at,note)
+                values (%s,%s,'confirmed',%s,%s,%s)
+                on conflict (shop_id,country_code) do update set
+                    status=excluded.status, source_url=excluded.source_url,
+                    verified_at=excluded.verified_at, note=excluded.note
+                where public.shop_shipping_destinations.status in ('unknown','confirmed')
+                """,
+                (shop_row[0], country, details.get("source_url"), verified_at, note),
+            )
+            count += 1
+    return count
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shop", required=True, help="key from config/onboarded-shops.json")
@@ -266,6 +301,9 @@ def main() -> None:
                    skip_prices=args.mode == "ean",
                    rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
                    summary_path=str(args.output / f"{args.shop}-import-summary.json"))
+        if args.mode == "price":
+            persisted = write_shipping_destinations(shop, shipping)
+            print(f"Persisted {persisted} confirmed shipping destinations")
 
 
 if __name__ == "__main__":
