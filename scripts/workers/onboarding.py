@@ -214,7 +214,7 @@ def inspect(item, state, qa, repo, adapter_rev):
     if (profile["domain"] != domain or route not in tested_routes
             or urlsplit(route).netloc != domain or urlsplit(route).scheme != "https"):
         raise Stop("verification", "Tested domain or route differs")
-    if not ev.get("valid_eans") or ev.get("price_quality", {}).get("status") != "pass":
+    if (not ev.get("valid_eans") or ev.get("price_quality", {}).get("status") != "pass") and not requalifying:
         raise Stop("verification", "Missing valid EAN or passing price evidence")
     evidence_currencies = ev.get("price_quality", {}).get("currencies") or []
     profile_currency = profile.get("currency")
