@@ -1,0 +1,53 @@
+name: Shop onboarding
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: shop-onboarding
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: onboarding-state
+          path: ledger
+          sparse-checkout: state/onboarding.json
+          sparse-checkout-cone-mode: false
+      - name: Fetch Patient Seed evidence as Git objects
+        run: |
+          set -eu
+          git init -q evidence
+          git -C evidence remote add origin https://github.com/Vinylofy/patientseed..git
+          build=$(python -c 'import json; print(json.load(open("ledger/state/onboarding.json"))["patientseed_build_commit"])')
+          adapter=f9632103c5cec7292e85235d3d193888b41c66d0
+          git -C evidence fetch --no-tags --depth=1 --filter=blob:none origin "$build" "$adapter" refs/heads/scraper-quality:refs/remotes/origin/quality
+          echo "QUALITY=$(git -C evidence rev-parse refs/remotes/origin/quality)" >> "$GITHUB_ENV"
+          echo "ADAPTER=$adapter" >> "$GITHUB_ENV"
+          git -C ledger config user.name 'github-actions[bot]'
+          git -C ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Reserve daily candidates and persist before contacting shops
+        run: |
+          set -eu
+          python -m scripts.workers.onboarding reserve ledger/state/onboarding.json evidence "$QUALITY" "$ADAPTER" "$GITHUB_RUN_ID"
+          if ! git -C ledger diff --quiet; then
+            git -C ledger commit -am "Reserve onboarding candidates for run $GITHUB_RUN_ID"
+            git -C ledger push origin HEAD:onboarding-state
+          fi
+      - name: Verify QA fingerprints and probe eligible listings
+        run: |
+          set -eu
+          python -m scripts.workers.onboarding probe ledger/state/onboarding.json evidence "$QUALITY" "$ADAPTER" "$GITHUB_RUN_ID"
+          if ! git -C ledger diff --quiet; then
+            git -C ledger commit -am "Record onboarding results for run $GITHUB_RUN_ID"
+            git -C ledger push origin HEAD:onboarding-state
+          fi
