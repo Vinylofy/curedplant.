@@ -33,6 +33,7 @@ COUNTRIES = {
 }
 SHIPPING_WORDS = re.compile(r"\b(?:ship(?:s|ping)?|deliver(?:s|y)?|postage|dispatch(?:es)?|mail(?:ing)?)\b", re.I)
 WORLDWIDE = re.compile(r"\b(?:worldwide|world[- ]wide|international(?:ly)?|all countries|everywhere)\b", re.I)
+NEGATIVE_SHIPPING = re.compile(r"\b(?:no|not|never|cannot|can't|do not|don't)\s+(?:ship|shipping|deliver|delivery)\b", re.I)
 EXPLICIT_COST = re.compile(
     r"(?:(?:shipping|postage|delivery|deliver)\D{0,40})?(?P<currency>[$€£]|USD|EUR|GBP|CAD|AUD)\s*(?P<amount>\d+(?:[.,]\d{1,2})?)",
     re.I,
@@ -83,6 +84,8 @@ def _country_mentions(text: str, code: str, names: tuple[str, ...]) -> list[str]
         pattern = r"\b" + re.escape(name) + r"\b" if name.isalpha() else re.escape(name)
         for match in re.finditer(pattern, text, re.I):
             window = text[max(0, match.start() - 100): match.end() + 100]
+            if NEGATIVE_SHIPPING.search(window):
+                continue
             if SHIPPING_WORDS.search(window) or WORLDWIDE.search(window):
                 found.append(code)
                 break
