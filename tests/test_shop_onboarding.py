@@ -18,17 +18,18 @@ class ShopOnboardingTests(unittest.TestCase):
         self.assertEqual(flow.extract_shopify_currency(body), "USD")
         self.assertIsNone(flow.extract_shopify_currency(b'<script>Shopify.currency = {}</script>'))
 
-    def test_limit_survives_restart_and_midnight_amsterdam(self):
+    def test_each_run_is_bounded_without_a_cumulative_daily_cap(self):
         ledger = state(103)
         flow.reserve(ledger, {}, NOW, "first")
-        self.assertEqual(len(ledger["in_progress"]), 100)
+        self.assertEqual(len(ledger["in_progress"]), 20)
         flow.reserve(ledger, {}, NOW, "restart")
-        self.assertEqual(len(ledger["deferred_tail"]), 100)
-        self.assertEqual(len(ledger["attempts"]), 100)
+        self.assertEqual(len(ledger["deferred_tail"]), 20)
+        self.assertEqual(len(ledger["in_progress"]), 20)
+        self.assertEqual(len(ledger["attempts"]), 40)
         flow.reserve(ledger, {}, NOW.replace(hour=23), "tomorrow")
-        self.assertEqual(len(ledger["in_progress"]), 3)
+        self.assertEqual(len(ledger["in_progress"]), 20)
 
-    def test_run_limit_can_be_lower_than_daily_limit(self):
+    def test_run_limit_can_be_lower_than_per_run_cap(self):
         ledger = state(103)
         flow.reserve(ledger, {}, NOW, "limited", max_candidates=20)
         self.assertEqual(len(ledger["in_progress"]), 20)

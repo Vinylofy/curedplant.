@@ -13,7 +13,7 @@ import time
 from scripts.workers.shipping_verification import verify_shipping
 
 AGENT = "Vinylofy/1.0 (+https://www.vinylofy.com)"
-LIMIT = 100
+RUN_LIMIT = 20
 CAP = 2_000_000
 
 
@@ -37,15 +37,17 @@ def extract_shopify_currency(body):
     return None
 
 
-def reserve(state, quality, moment, run, max_candidates=LIMIT):
-    if type(max_candidates) is not int or not 1 <= max_candidates <= LIMIT:
-        raise ValueError(f"max_candidates must be between 1 and {LIMIT}")
+def reserve(state, quality, moment, run, max_candidates=RUN_LIMIT):
+    if type(max_candidates) is not int or not 1 <= max_candidates <= RUN_LIMIT:
+        raise ValueError(f"max_candidates must be between 1 and {RUN_LIMIT}")
     day = moment.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
     # The workflow has a single concurrency group. An abandoned run might
     # already have contacted the store, so never replay its network request.
     for item in list(state["in_progress"]):
         finish(state, item, "deferred", "verification", "interrupted_run", moment)
-    capacity = min(max_candidates, LIMIT - sum(a["day"] == day for a in state["attempts"]))
+    # There is deliberately no cumulative daily quota. A run is bounded to 20
+    # candidates, while a second run can continue with the next candidates.
+    capacity = max_candidates
     for item in list(state["deferred_tail"]):
         key = item.get("key") or re.sub("[^a-z0-9]+", "_", item["domain"])
         qa = quality.get(key, {})
@@ -240,7 +242,7 @@ def main():
     parser.add_argument("quality_rev")
     parser.add_argument("adapter_rev")
     parser.add_argument("run")
-    parser.add_argument("--max-candidates", type=int, default=LIMIT)
+    parser.add_argument("--max-candidates", type=int, default=RUN_LIMIT)
     args = parser.parse_args()
     state = json.loads(args.state.read_text(encoding="utf-8"))
     quality = json.loads(blob(args.repo, args.quality_rev, "quality/state.json"))["shops"]
