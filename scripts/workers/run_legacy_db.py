@@ -24,7 +24,6 @@ PROFILES = {
     "bestkeptrecords": ("scripts.scrapers.bestkeptrecords", "scripts.importers.import_bestkeptrecords", "legacy"),
     "blackvinyl": ("scripts.scrapers.blackvinyl", "scripts.importers.import_blackvinyl", "blackvinyl"),
     "getbackmusic": ("scripts.scrapers.getbackmusic", "scripts.importers.import_getbackmusic", "mode"),
-    "goldsoundz": ("scripts.scrapers.goldsoundz", "scripts.importers.import_goldsoundz", "legacy"),
     "grooverecords": ("scripts.scrapers.grooverecords", "scripts.importers.import_grooverecords", "mode"),
     "rockinoutrecords": ("scripts.scrapers.rockinoutrecords", "scripts.importers.import_rockinoutrecords", "legacy"),
     "suburban": ("scripts.scrapers.suburban", "scripts.importers.import_suburban", "mode"),

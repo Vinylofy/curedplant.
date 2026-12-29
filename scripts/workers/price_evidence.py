@@ -45,11 +45,6 @@ def url_key(value):
         if len(release) != 1 or not re.fullmatch(r"[1-9][0-9]*", release[0]):
             return ""
         path += "?releaseId=" + release[0]
-    if host == "goldsoundz.it" and path.startswith("/products/"):
-        variant = parse_qs(parsed.query).get("variant")
-        if not variant or len(variant) != 1 or not re.fullmatch(r"[1-9][0-9]*", variant[0]):
-            return ""
-        path += "?variant=" + variant[0]
     if host == "imusic.nl":
         match = re.match(r"/music/(\d{12,14})(?:/|$)", path)
         if match:

@@ -32,7 +32,6 @@ def command_for(worker: str, limit: int, write: bool = False, source_version: st
         "bestkeptrecords": common + ["scripts.workers.run_legacy_db", "--worker", "bestkeptrecords", "--lane", "detail", "--limit", str(limit)],
         "blackvinyl": common + ["scripts.workers.run_legacy_db", "--worker", "blackvinyl", "--lane", "detail", "--limit", str(limit)],
         "getbackmusic": common + ["scripts.workers.run_legacy_db", "--worker", "getbackmusic", "--lane", "detail", "--limit", str(limit)],
-        "goldsoundz": common + ["scripts.workers.run_legacy_db", "--worker", "goldsoundz", "--lane", "detail", "--limit", str(limit)],
         "rockinoutrecords": common + ["scripts.workers.run_legacy_db", "--worker", "rockinoutrecords", "--lane", "detail", "--limit", str(limit)],
         "topnotch": common + ["scripts.workers.run_legacy_db", "--worker", "topnotch", "--lane", "detail", "--limit", str(limit)],
         "vinyleers": common + ["scripts.workers.run_legacy_db", "--worker", "vinyleers", "--lane", "detail", "--limit", str(limit)],
@@ -92,7 +91,7 @@ def main() -> int:
     command = command_for(args.worker, args.limit, args.write)
     if args.worker == "sounds" and not args.write:
         command.append("--dry-run")
-    if args.write and args.worker in {"atthemovies", "bestkeptrecords", "blackvinyl", "fiftiesstore", "getbackmusic", "goldsoundz", "rockinoutrecords", "topnotch", "vinyleers", "vinylfreaks", "viprecords", "bobsvinyl", "everythingjazz", "imusic", "jpc", "myrecordstore", "northendhaarlem", "platenzaak", "soundshaarlem", "soundsvenlo", "cdhal", "colouredvinyl", "dgmoutlet", "shop3345"}:
+    if args.write and args.worker in {"atthemovies", "bestkeptrecords", "blackvinyl", "fiftiesstore", "getbackmusic", "rockinoutrecords", "topnotch", "vinyleers", "vinylfreaks", "viprecords", "bobsvinyl", "everythingjazz", "imusic", "jpc", "myrecordstore", "northendhaarlem", "platenzaak", "soundshaarlem", "soundsvenlo", "cdhal", "colouredvinyl", "dgmoutlet", "shop3345"}:
         command.append("--write")
     print("[CUREDPLANT] ean-detail:", " ".join(command), flush=True)
     result = subprocess.run(command, check=False)

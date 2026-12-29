@@ -22,7 +22,6 @@ from scripts.importers.import_rockinoutrecords import SHOP_DEFINITION as ROCKINO
 from scripts.importers.import_topnotch import SHOP_DEFINITION as TOPNOTCH_IMPORTER
 from scripts.importers.import_bestkeptrecords import SHOP_DEFINITION as BESTKEPTRECORDS_IMPORTER
 from scripts.importers.import_vinyleers import SHOP_DEFINITION as VINYLEERS_IMPORTER
-from scripts.importers.import_goldsoundz import SHOP_DEFINITION as GOLDSOUNDZ_IMPORTER
 
 from scripts.importers.import_atubehighfidelity import SHOP_DEFINITION as ATUBE_IMPORTER
 
@@ -54,7 +53,6 @@ SHOP_IMPORTERS: dict[str, ShopImporterDefinition] = {
         TOPNOTCH_IMPORTER,
         BESTKEPTRECORDS_IMPORTER,
         VINYLEERS_IMPORTER,
-        GOLDSOUNDZ_IMPORTER,
     )
 }
 
