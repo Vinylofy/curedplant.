@@ -100,9 +100,18 @@ def reconcile(now, apply=False):
                     state = "superseded"
             except (subprocess.CalledProcessError, IndexError):
                 state = "retry rejected"
-        if state in ("investigate", "missing", "stale", "retry rejected"):
+        # A failed scheduled scraper already raises its own failed-run alert.
+        # Once the one automatic retry has been consumed, `investigate` stays
+        # true until a later scheduled run succeeds. The recovery workflow runs
+        # every 15 minutes; treating this persistent state as an error created
+        # a new red run and notification on every poll for the same incident.
+        # Keep it visible in the summary and logs as a warning, but reserve a
+        # failing recovery run for actionable missing/stale/rejected states.
+        if state in ("missing", "stale", "retry rejected"):
             problems.append(file.name)
             print(f"::error::{file.name} {state}, run {rid}, streak {streak}")
+        elif state == "investigate":
+            print(f"::warning::{file.name} still needs investigation; automatic retry already exhausted, run {rid}, streak {streak}")
         if state == "incomplete":
             print(f"::warning::{file.name} incomplete, run {rid}")
         link = f"[{rid}](https://github.com/{repo}/actions/runs/{rid})" if rid else "-"
