@@ -5165,6 +5165,219 @@
         "evidence_url": "https://drownedworldrecords.com/collections/all/products.json",
         "run_id": null
       }
+    },
+    {
+      "key": "rarewaves_com",
+      "domain": "rarewaves.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/rarewaves_com.json",
+      "profile_sha256": "7711d36ed2550d1aa41aed781f3a3135dd84c2cae5265dbe4cf17bb0873380e5",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40239367598",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://rarewaves.com/robots.txt"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "HTTP 301",
+      "failure": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://rarewaves.com/robots.txt"
+      }
+    },
+    {
+      "key": "22soundrecords_com",
+      "domain": "22soundrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/22soundrecords_com.json",
+      "profile_sha256": "bc209f47fcdb482fd1c88d1bfc6c1162e040e413ed8ee6814ea0627937ac608b",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40642431631",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "booboorecords_com",
+      "domain": "booboorecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/booboorecords_com.json",
+      "profile_sha256": "42120deaf0555141536028f4ccb818e4268c422036ebc46b3ca5769b1dff7aeb",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39155794450",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "bororecords_com",
+      "domain": "bororecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bororecords_com.json",
+      "profile_sha256": "4ef5112cdc9e858123361480c3a7054d3d6334762aa1329009ec4e9b6741959c",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39155794450",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "bruiserrecordsjax_com",
+      "domain": "bruiserrecordsjax.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bruiserrecordsjax_com.json",
+      "profile_sha256": "8ff5f8e94710bbad4cd9cec2a1f4782c81f7613edcb16223291a4201491d7548",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39155794450",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "cameronrecords_com",
+      "domain": "cameronrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cameronrecords_com.json",
+      "profile_sha256": "88ac35fd4ecdbf9ba2be99eee6a03a540fde4f6495527b755c5f8dea00ce635b",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40828686930",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "cnamusicsupply_com",
+      "domain": "cnamusicsupply.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cnamusicsupply_com.json",
+      "profile_sha256": "4c8382580e72a84c9c0a2771352e54e27b0ed1020c3b506de71dad46982ee2a6",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39203245483",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "coregamingnh_com",
+      "domain": "coregamingnh.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/coregamingnh_com.json",
+      "profile_sha256": "b6f35803ff657a8feeb432c3f6240a0f5715c6ef60f245eb72c8017257122a44",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39203245483",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "curiouscollectionstx_com",
+      "domain": "curiouscollectionstx.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/curiouscollectionstx_com.json",
+      "profile_sha256": "8f260387015654c42c4c0850e5f78d0cb9fd8849b0266460cf703303b2f56abd",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39203245483",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T14:50:29.015073+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     }
   ],
   "completed": [
@@ -5257,177 +5470,7 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [
-    {
-      "key": "eclecticorecords_com_au",
-      "domain": "eclecticorecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/eclecticorecords_com_au.json",
-      "profile_sha256": "001a03d6bcca95021968f2dec0d4ac0854c08c471dfe9c6c8e90ba76628dcee6",
-      "qa_status": "APPROVED",
-      "qa_run_id": "44881153515",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "fivebuckbin_com",
-      "domain": "fivebuckbin.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/fivebuckbin_com.json",
-      "profile_sha256": "a8152c58a040af7c90abcb088d91dd1868618b71c0900ac7764882eacffb9de4",
-      "qa_status": "APPROVED",
-      "qa_run_id": "44881153515",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "freesonrock_com",
-      "domain": "freesonrock.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/freesonrock_com.json",
-      "profile_sha256": "d928854be1690691212cd2091f2495fde76e2c1783f338155a33072ebb6684e0",
-      "qa_status": "APPROVED",
-      "qa_run_id": "44997810130",
-      "currency": "CAD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "kingsroadmerch_co_uk",
-      "domain": "kingsroadmerch.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/kingsroadmerch_co_uk.json",
-      "profile_sha256": "af428ef329b8cefc1e6fffee1e379283213e5f960416f5a21b381fb8b9fd6cbc",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40239367598",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "rarewaves_com",
-      "domain": "rarewaves.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/rarewaves_com.json",
-      "profile_sha256": "7711d36ed2550d1aa41aed781f3a3135dd84c2cae5265dbe4cf17bb0873380e5",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40239367598",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "22soundrecords_com",
-      "domain": "22soundrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/22soundrecords_com.json",
-      "profile_sha256": "bc209f47fcdb482fd1c88d1bfc6c1162e040e413ed8ee6814ea0627937ac608b",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40642431631",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "booboorecords_com",
-      "domain": "booboorecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/booboorecords_com.json",
-      "profile_sha256": "42120deaf0555141536028f4ccb818e4268c422036ebc46b3ca5769b1dff7aeb",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39155794450",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "bororecords_com",
-      "domain": "bororecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bororecords_com.json",
-      "profile_sha256": "4ef5112cdc9e858123361480c3a7054d3d6334762aa1329009ec4e9b6741959c",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39155794450",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "bruiserrecordsjax_com",
-      "domain": "bruiserrecordsjax.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bruiserrecordsjax_com.json",
-      "profile_sha256": "8ff5f8e94710bbad4cd9cec2a1f4782c81f7613edcb16223291a4201491d7548",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39155794450",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "cameronrecords_com",
-      "domain": "cameronrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cameronrecords_com.json",
-      "profile_sha256": "88ac35fd4ecdbf9ba2be99eee6a03a540fde4f6495527b755c5f8dea00ce635b",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40828686930",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "cnamusicsupply_com",
-      "domain": "cnamusicsupply.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cnamusicsupply_com.json",
-      "profile_sha256": "4c8382580e72a84c9c0a2771352e54e27b0ed1020c3b506de71dad46982ee2a6",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39203245483",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "coregamingnh_com",
-      "domain": "coregamingnh.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/coregamingnh_com.json",
-      "profile_sha256": "b6f35803ff657a8feeb432c3f6240a0f5715c6ef60f245eb72c8017257122a44",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39203245483",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    },
-    {
-      "key": "curiouscollectionstx_com",
-      "domain": "curiouscollectionstx.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/curiouscollectionstx_com.json",
-      "profile_sha256": "8f260387015654c42c4c0850e5f78d0cb9fd8849b0266460cf703303b2f56abd",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39203245483",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "onboarding_run": "52545421454"
-    }
-  ],
+  "in_progress": [],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -5538,93 +5581,279 @@
       "domain": "eclecticorecords.com.au",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "awaiting_integration",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://eclecticorecords.com.au/collections/all/products.json?limit=20&page=1",
+        "currency": "AUD",
+        "qa_run": "44881153515",
+        "fingerprint": "8aba3fc7c7070543678b45e9bab6880db1d80246c00e951ea0097c80141d10a4",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "fivebuckbin.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "awaiting_integration",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://fivebuckbin.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "44881153515",
+        "fingerprint": "ec645ad2e16b472d26e09e8af6432f106a4512eb019b58aeb3eabb9596a6b9c5",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "freesonrock.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "awaiting_integration",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://freesonrock.com/collections/all/products.json?limit=20&page=1",
+        "currency": "CAD",
+        "qa_run": "44997810130",
+        "fingerprint": "ad78de660573d763fe17c1e870d72c2448655b49ed594ca5dd5b898e4c3f44b5",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "kingsroadmerch.co.uk",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "awaiting_integration",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://kingsroadmerch.co.uk/collections/all/products.json?limit=20&page=1",
+        "currency": "GBP",
+        "qa_run": "40239367598",
+        "fingerprint": "3e9bf2b2a7f5d2d3d2a5ef2933a537dab7f07df3ab64dda140850dfb666d3c0e",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
     },
     {
       "domain": "rarewaves.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "source",
+        "reason": "HTTP 301",
+        "http_status": 301,
+        "retry_after": "",
+        "evidence_url": "https://rarewaves.com/robots.txt"
+      }
     },
     {
       "domain": "22soundrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "booboorecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "bororecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "bruiserrecordsjax.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "cameronrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "cnamusicsupply.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "coregamingnh.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "curiouscollectionstx.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T14:50:27.449354+00:00",
-      "outcome": "reserved",
-      "run": "52545421454"
+      "outcome": "deferred",
+      "run": "52545421454",
+      "completed_at": "2026-12-29T14:50:29.015073+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     }
   ],
-  "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes"
+  "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
+  "awaiting_integration": [
+    {
+      "key": "eclecticorecords_com_au",
+      "domain": "eclecticorecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/eclecticorecords_com_au.json",
+      "profile_sha256": "001a03d6bcca95021968f2dec0d4ac0854c08c471dfe9c6c8e90ba76628dcee6",
+      "qa_status": "APPROVED",
+      "qa_run_id": "44881153515",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://eclecticorecords.com.au/collections/all/products.json?limit=20&page=1",
+        "currency": "AUD",
+        "qa_run": "44881153515",
+        "fingerprint": "8aba3fc7c7070543678b45e9bab6880db1d80246c00e951ea0097c80141d10a4",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "fivebuckbin_com",
+      "domain": "fivebuckbin.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/fivebuckbin_com.json",
+      "profile_sha256": "a8152c58a040af7c90abcb088d91dd1868618b71c0900ac7764882eacffb9de4",
+      "qa_status": "APPROVED",
+      "qa_run_id": "44881153515",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://fivebuckbin.com/products.json?limit=20&page=1",
+        "currency": "USD",
+        "qa_run": "44881153515",
+        "fingerprint": "ec645ad2e16b472d26e09e8af6432f106a4512eb019b58aeb3eabb9596a6b9c5",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "freesonrock_com",
+      "domain": "freesonrock.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/freesonrock_com.json",
+      "profile_sha256": "d928854be1690691212cd2091f2495fde76e2c1783f338155a33072ebb6684e0",
+      "qa_status": "APPROVED",
+      "qa_run_id": "44997810130",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://freesonrock.com/collections/all/products.json?limit=20&page=1",
+        "currency": "CAD",
+        "qa_run": "44997810130",
+        "fingerprint": "ad78de660573d763fe17c1e870d72c2448655b49ed594ca5dd5b898e4c3f44b5",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    },
+    {
+      "key": "kingsroadmerch_co_uk",
+      "domain": "kingsroadmerch.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/kingsroadmerch_co_uk.json",
+      "profile_sha256": "af428ef329b8cefc1e6fffee1e379283213e5f960416f5a21b381fb8b9fd6cbc",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40239367598",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T14:50:27.449354+00:00",
+      "onboarding_run": "52545421454",
+      "last_result": {
+        "phase": "listing",
+        "reason": "Bounded catalog pilot passed",
+        "catalog_products": 20,
+        "route": "https://kingsroadmerch.co.uk/collections/all/products.json?limit=20&page=1",
+        "currency": "GBP",
+        "qa_run": "40239367598",
+        "fingerprint": "3e9bf2b2a7f5d2d3d2a5ef2933a537dab7f07df3ab64dda140850dfb666d3c0e",
+        "adapter_commit": "f9632103c5cec7292e85235d3d193888b41c66d0"
+      }
+    }
+  ]
 }
