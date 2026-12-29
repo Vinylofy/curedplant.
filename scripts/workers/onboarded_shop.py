@@ -277,6 +277,8 @@ def main() -> None:
     if args.limit < 1 or args.detail_limit < 0:
         parser.error("limit must be positive and detail-limit cannot be negative")
     shop = load_shop(args.shop)
+    if args.write and not shop.get("country"):
+        raise SystemExit("origin country is unconfirmed; production write is blocked")
     config = ImportConfig(shop_name=shop["name"], shop_domain=shop["domain"],
                           shop_country=shop["country"], currency=shop["currency"])
     args.output.mkdir(parents=True, exist_ok=True)

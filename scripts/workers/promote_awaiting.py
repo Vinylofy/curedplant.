@@ -1,0 +1,72 @@
+"""Synchronise approved onboarding entries into the Cured Plant shop registry.
+
+This is the bridge between the onboarding ledger and the separate price/EAN
+Actions. It is idempotent and never marks a shop integrated; that transition
+belongs after both production workers report healthy runs.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+
+def display_name(domain: str) -> str:
+    value = re.sub(r"\.(?:com|net|org|co\.uk|com\.au|ca|de|dk|jp|shop)$", "", domain, flags=re.I)
+    return re.sub(r"[-_]+", " ", value).strip().title()
+
+
+def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict]:
+    shops = {item["key"]: dict(item) for item in config.get("shops", [])}
+    added = updated = pending_shipping = 0
+    for entry in ledger.get("awaiting_integration", [])[:limit]:
+        result = entry.get("last_result") or {}
+        route = result.get("route")
+        currency = result.get("currency") or entry.get("currency")
+        if not route or not currency:
+            pending_shipping += 1
+            continue
+        current = shops.get(entry["key"])
+        if current is None:
+            current = {
+                "key": entry["key"],
+                "name": display_name(entry["domain"]),
+                "domain": entry["domain"],
+                "country": None,
+                "currency": currency,
+                "catalog_route": route,
+                "source_run": entry.get("onboarding_run"),
+            }
+            added += 1
+        else:
+            updated += 1
+            current["currency"] = currency
+            current["catalog_route"] = route
+            current["source_run"] = entry.get("onboarding_run")
+        shops[entry["key"]] = current
+    output = dict(config)
+    output["shops"] = sorted(shops.values(), key=lambda item: item["key"])
+    return output, {"added": added, "updated": updated, "shipping_pending": pending_shipping,
+                    "total": len(output["shops"])}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--config", type=Path, default=Path("config/onboarded-shops.json"))
+    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--write", action="store_true", help="replace the config file")
+    args = parser.parse_args()
+    if not 1 <= args.limit <= 20:
+        parser.error("limit must be between 1 and 20")
+    ledger = json.loads(args.ledger.read_text(encoding="utf-8"))
+    config = json.loads(args.config.read_text(encoding="utf-8"))
+    output, summary = sync_config(ledger, config, args.limit)
+    if args.write:
+        args.config.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

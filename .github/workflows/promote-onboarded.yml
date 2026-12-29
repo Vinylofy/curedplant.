@@ -1,0 +1,52 @@
+name: Promote approved onboarded shops
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum awaiting shops to synchronise"
+        required: false
+        default: "20"
+        type: string
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote-onboarded
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: onboarding-state
+          path: ledger
+          sparse-checkout: state/onboarding.json
+          sparse-checkout-cone-mode: false
+      - name: Synchronise awaiting shops into Cured Plant registry
+        run: |
+          set -euo pipefail
+          python -u -m scripts.workers.promote_awaiting \
+            --ledger ledger/state/onboarding.json \
+            --config config/onboarded-shops.json \
+            --limit "${{ inputs.limit || '20' }}" \
+            --write
+      - name: Commit idempotent registry update
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- config/onboarded-shops.json; then
+            echo "No new awaiting shops to register"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add config/onboarded-shops.json
+          git commit -m "Promote awaiting shops into Cured Plant registry"
+          git push origin HEAD:main
