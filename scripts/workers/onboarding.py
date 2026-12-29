@@ -154,13 +154,30 @@ def shipping_probe(domain):
     return evidence
 
 
+def can_requalify_market_freeze(qa):
+    """Allow only the freeze caused by missing market/shipping evidence.
+
+    Patient Seed freezes several different failure classes.  Cured Plant may
+    independently re-check market eligibility, but it must not bypass a frozen
+    EAN, currency, selector or catalogue-quality decision.
+    """
+    evidence = qa.get("evidence") or {}
+    market = evidence.get("market_eligibility") or {}
+    return (
+        qa.get("status") == "FROZEN"
+        and evidence.get("reason") == "market_eligibility_unknown_review"
+        and market.get("reason") in {"origin_country_missing_or_invalid", "shipping_destination_missing"}
+    )
+
+
 def inspect(item, state, qa, repo, adapter_rev):
     key, domain = item["key"], item["domain"]
     if not re.fullmatch(r"[a-z0-9_]+", key) or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", domain):
         raise Stop("verification", "Invalid pinned domain or profile key")
-    if qa.get("status") != "APPROVED" or qa.get("domain") != domain:
+    requalifying = can_requalify_market_freeze(qa)
+    if (qa.get("status") != "APPROVED" and not requalifying) or qa.get("domain") != domain:
         raise Stop("verification", "Patient Seed QA: " + str(qa.get("status", "missing")))
-    if qa.get("admitted") is False:
+    if qa.get("admitted") is False and not requalifying:
         raise Stop("verification", "Patient Seed explicitly withheld admission")
     commit = state["patientseed_build_commit"]
     prefix = f"collector/generated/{key}"
@@ -200,7 +217,8 @@ def inspect(item, state, qa, repo, adapter_rev):
         raise Stop("source", "Catalog route outside reviewed Shopify routes")
     shipping = shipping_probe(domain)
     return dict(catalog_products=catalog_probe(domain, route, expected_currency=currency), route=route, currency=currency,
-                shipping=shipping, qa_run=qa["run_id"], fingerprint=digest, adapter_commit=adapter_rev)
+                shipping=shipping, requalified_from_frozen=requalifying, qa_run=qa["run_id"],
+                fingerprint=digest, adapter_commit=adapter_rev)
 
 
 def main():
@@ -232,7 +250,10 @@ def main():
                        f"Invalid evidence format ({type(ex).__name__})", now)
                 print(item["domain"], "invalid evidence format")
             else:
-                finish(state, item, "awaiting_integration", "listing", "Bounded catalog pilot passed",
+                reason = ("Bounded catalog pilot passed after market eligibility requalification"
+                          if result.get("requalified_from_frozen")
+                          else "Bounded catalog pilot passed")
+                finish(state, item, "awaiting_integration", "listing", reason,
                        now, **result)
                 print(item["domain"], "awaiting_integration")
     if args.state.exists() and state == json.loads(args.state.read_text(encoding="utf-8")):

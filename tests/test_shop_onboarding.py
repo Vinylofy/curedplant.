@@ -62,3 +62,16 @@ class ShopOnboardingTests(unittest.TestCase):
             with self.assertRaisesRegex(flow.Stop, "robots"):
                 flow.catalog_probe("shop.com", "https://shop.com/catalog")
         get.assert_called_once_with("https://shop.com/robots.txt")
+
+    def test_only_market_eligibility_freeze_can_be_requalified(self):
+        qa = {
+            "status": "FROZEN",
+            "admitted": False,
+            "evidence": {
+                "reason": "market_eligibility_unknown_review",
+                "market_eligibility": {"reason": "origin_country_missing_or_invalid"},
+            },
+        }
+        self.assertTrue(flow.can_requalify_market_freeze(qa))
+        qa["evidence"]["reason"] = "detail_price_currency_not_proven_or_mismatch"
+        self.assertFalse(flow.can_requalify_market_freeze(qa))
