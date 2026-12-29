@@ -5,206 +5,6 @@
   "attempts_per_day": 100,
   "pending": [
     {
-      "key": "endlessmediacorporation_com",
-      "domain": "endlessmediacorporation.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/endlessmediacorporation_com.json",
-      "profile_sha256": "322da005302e8a05d02d235d8f738f8dc711b3cbb96e4443eb04d3f5bc55b865",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "USD"
-    },
-    {
-      "key": "famousrockshop_com_au",
-      "domain": "famousrockshop.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/famousrockshop_com_au.json",
-      "profile_sha256": "9ca375aa9f938a62e441a6bdf10a1f39e6df0c4a9506879169dccaec84b492b8",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "flashback_co_uk",
-      "domain": "flashback.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/flashback_co_uk.json",
-      "profile_sha256": "96993e7da390ff2dba6a52ba514f1725224b1d86d8a35893d716a9fce4cb9bc0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "flowrecordstore_com",
-      "domain": "flowrecordstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/flowrecordstore_com.json",
-      "profile_sha256": "e59b9ae67aa9771a5e7909076323852d7d44513d51179310492b5be6aa40c2be",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46331637717",
-      "currency": "CAD"
-    },
-    {
-      "key": "flur_pt",
-      "domain": "flur.pt",
-      "platform": "shopify",
-      "profile_path": "collector/generated/flur_pt.json",
-      "profile_sha256": "6f9ba583d9fd75a0f891ecf9eaff74443ac200468887f70b086b4800bd5e76bb",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46550931022",
-      "currency": "EUR"
-    },
-    {
-      "key": "fountainrecords_co_uk",
-      "domain": "fountainrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/fountainrecords_co_uk.json",
-      "profile_sha256": "0ae92d7971bf9e2f2a8fb42bf280c87f8fbe5c8750d854eee8f3c83056c5ce8e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46550931022",
-      "currency": "GBP"
-    },
-    {
-      "key": "freebirdrecords_com",
-      "domain": "freebirdrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/freebirdrecords_com.json",
-      "profile_sha256": "6fe35b1ca0bbe1d1ff3dafb31cdbb328ae750cf8ef3aac1599436d390713e7b1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "EUR"
-    },
-    {
-      "key": "friendlyrecords_co_uk",
-      "domain": "friendlyrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/friendlyrecords_co_uk.json",
-      "profile_sha256": "a222a1b9651c0cd0e67fe0d005520d7431cc3108ff508923fa791377591ac50d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "GBP"
-    },
-    {
-      "key": "frozen_records_com",
-      "domain": "frozen-records.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/frozen_records_com.json",
-      "profile_sha256": "02c3e952ed015845c68b7330d27f4e01d6b169ff244b458b575d962cf5278b30",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "gatefieldsounds_com",
-      "domain": "gatefieldsounds.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/gatefieldsounds_com.json",
-      "profile_sha256": "304f7b2a6b306452c461fb6711a3ead75d179601ae92dca98af02c0489a2838c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "GBP"
-    },
-    {
-      "key": "glitterrecords_com_au",
-      "domain": "glitterrecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/glitterrecords_com_au.json",
-      "profile_sha256": "5dec046fab7f21cc751b10149b3437ff3abfab807ab1050dc75d6a20a0cab584",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "AUD"
-    },
-    {
-      "key": "goldendiscs_ie",
-      "domain": "goldendiscs.ie",
-      "platform": "shopify",
-      "profile_path": "collector/generated/goldendiscs_ie.json",
-      "profile_sha256": "021f07c9af053072659293c23d53486697d1d155a03e424e0bdf3b93168480b4",
-      "qa_status": "FROZEN",
-      "qa_run_id": "51265839567",
-      "currency": "EUR"
-    },
-    {
-      "key": "goldminerecords_com_au",
-      "domain": "goldminerecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/goldminerecords_com_au.json",
-      "profile_sha256": "23a6e2e6759ccce1067e26b1ba12fecab4d64ab5e0aa038d03b9a26f1b4100e0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "AUD"
-    },
-    {
-      "key": "goodrecordstogo_com",
-      "domain": "goodrecordstogo.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/goodrecordstogo_com.json",
-      "profile_sha256": "78786ce67a1a1f4b520d666210b29aa13085ada23514feceb9f4443a80ed7902",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "USD"
-    },
-    {
-      "key": "goofinrecords_fi",
-      "domain": "goofinrecords.fi",
-      "platform": "shopify",
-      "profile_path": "collector/generated/goofinrecords_fi.json",
-      "profile_sha256": "9b9c7131a0a4ac382b20714aa0883cd34369b7fcd4a940f291c18ec318f6ec85",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46331637717",
-      "currency": "EUR"
-    },
-    {
-      "key": "goosebumbsrecords_com",
-      "domain": "goosebumbsrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/goosebumbsrecords_com.json",
-      "profile_sha256": "64bebef22f7c171f83358c7118ccd76ca37803308294c8f9bf4fa3d51388f176",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "EUR"
-    },
-    {
-      "key": "graveface_com",
-      "domain": "graveface.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/graveface_com.json",
-      "profile_sha256": "248bd6b1e66e086c773022d3536dd98a7184921cdf5c3b9c176e60c5148697f0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "USD"
-    },
-    {
-      "key": "groovierecords_com",
-      "domain": "groovierecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/groovierecords_com.json",
-      "profile_sha256": "b452e624defd8276a3104bd5931030fcb514d457d4302caf6f91b6c8c4f6f339",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "EUR"
-    },
-    {
-      "key": "happyvalleyshop_com",
-      "domain": "happyvalleyshop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/happyvalleyshop_com.json",
-      "profile_sha256": "56aea5a39bfb0cb842f292e3c1b5dbe064c86994dbf4a1021065f33691e2d084",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "AUD"
-    },
-    {
-      "key": "harboursiderecords_com_au",
-      "domain": "harboursiderecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/harboursiderecords_com_au.json",
-      "profile_sha256": "b8cf056dd4eb5885b663109191f04ecc0df8d520d2af661b213b8869e7fc694f",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46979874334",
-      "currency": "AUD"
-    },
-    {
       "key": "hathillrecords_com_au",
       "domain": "hathillrecords.com.au",
       "platform": "shopify",
@@ -4513,6 +4313,918 @@
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
       "onboarding_run": "52553079654"
+    },
+    {
+      "key": "101collectorsrecords_com",
+      "domain": "101collectorsrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/101collectorsrecords_com.json",
+      "profile_sha256": "c74400f78a70e64bbdd386ef200e6a4724c9e7cfe47ce44c602517007af1ee9e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "12_bar_com",
+      "domain": "12-bar.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/12_bar_com.json",
+      "profile_sha256": "1c92e6460df1024259c287127e0922420c27c0889fc13761ec274be84073d982",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "abicus_com_au",
+      "domain": "abicus.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/abicus_com_au.json",
+      "profile_sha256": "e83616e51aa0cabda9728cca55f182c15f4f93666b507d6aa469bb5f6bf17d9d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "accord_dk",
+      "domain": "accord.dk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/accord_dk.json",
+      "profile_sha256": "334d790a3a93978d50c89146159941e2c92dc3cbeea8b62d5a8ae201c818de79",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "DKK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "aftermath_music_com",
+      "domain": "aftermath-music.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/aftermath_music_com.json",
+      "profile_sha256": "f3dbca2f7c0e95147666a54eac321352fb0139c5c7492c85c17b59663fc85327",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "NOK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "alt_cvlt_com_au",
+      "domain": "alt-cvlt.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/alt_cvlt_com_au.json",
+      "profile_sha256": "e4632c44f43d8c5c22b92dccd0a68b7ced4853ef856d6e28c2000cc051798ed5",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "angryyoungandpoor_com",
+      "domain": "angryyoungandpoor.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/angryyoungandpoor_com.json",
+      "profile_sha256": "6db719febdf5bdd6adae998d06957c2bbe8a1babc035b8ec6c24b027d1791231",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47498475462",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
+      "onboarding_run": "52602145549",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "asliceofvinyl_co_uk",
+      "domain": "asliceofvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/asliceofvinyl_co_uk.json",
+      "profile_sha256": "6f5ecc10b957e113952d2a63d23611b3dbc0903dcfbe768d0f0359a8ad40e07a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "45919046863",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "badlands_co_uk",
+      "domain": "badlands.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/badlands_co_uk.json",
+      "profile_sha256": "35fb111795eeb6cd5b9d3ac90e14dd408b6125984737021030fe071d3695c6da",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "badlandsvinyl_com",
+      "domain": "badlandsvinyl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/badlandsvinyl_com.json",
+      "profile_sha256": "53ee6b916e98e5a34c1b1552f49ff4d066b0e20679a44f33f223257a057c55a2",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "beatgoeson_com",
+      "domain": "beatgoeson.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatgoeson_com.json",
+      "profile_sha256": "452ea89ca76e7d9446835af8425e9fc001d3b237f1793dde37e4169d5e26c816",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "beatniksrecords_com_au",
+      "domain": "beatniksrecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatniksrecords_com_au.json",
+      "profile_sha256": "1676a5dc17868f3a4af0021de559fb84d4f33e407bd2d4df687b33cf4af9fed7",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46089824251",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "beatstreet_ca",
+      "domain": "beatstreet.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatstreet_ca.json",
+      "profile_sha256": "09fb8f3661a9d871d54325350711d200c4e540d96749e1cec9eea197e5ec733c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "bendingsound_co_uk",
+      "domain": "bendingsound.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bendingsound_co_uk.json",
+      "profile_sha256": "c7938f3d5d32b5bbbebe1f49c3a1804af735e88c7e2dd18b2a4a1c0c095e7912",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "beyondvinyl_co_uk",
+      "domain": "beyondvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beyondvinyl_co_uk.json",
+      "profile_sha256": "a982549927320e0bab67cb59a6c666ca46a4c6080ecccf6a616ebffd569bf6d7",
+      "qa_status": "FROZEN",
+      "qa_run_id": "45731525847",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "bigloverecords_jp",
+      "domain": "bigloverecords.jp",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bigloverecords_jp.json",
+      "profile_sha256": "aaa9e13f8c39bd60bb4c462bae57830bab0848029816205e7f9bf8ba31285784",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "bisaufsmesser_com",
+      "domain": "bisaufsmesser.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bisaufsmesser_com.json",
+      "profile_sha256": "733f17375e541cea87476c0d5d9c873759547e2c87b15b1a3c736e491bcf9e0a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "blitzkriegshop_co_uk",
+      "domain": "blitzkriegshop.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/blitzkriegshop_co_uk.json",
+      "profile_sha256": "9538cd85141f1f8e8ffda12a28c8a75dee85a50f1e58f06effabaac3ff98944b",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "boilerroomrecords_co_uk",
+      "domain": "boilerroomrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/boilerroomrecords_co_uk.json",
+      "profile_sha256": "bdf268d048bfc3413a7bb962488a10a2b41dd91710e6fbe1497b0afac678f5ff",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "butterbeatsrecordstore_com",
+      "domain": "butterbeatsrecordstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/butterbeatsrecordstore_com.json",
+      "profile_sha256": "473c61fd28e79199323dd4fb54e4d432ec08dc4ebd4ab793167fc4cfe19cceaa",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "capsulerecords_co_uk",
+      "domain": "capsulerecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/capsulerecords_co_uk.json",
+      "profile_sha256": "0498a906d0f8d5520cf07d0a736411bea42c0d85ffa3bdd12d37c1e79ca8e1c3",
+      "qa_status": "FROZEN",
+      "qa_run_id": "50586476540",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "cellar_records_com",
+      "domain": "cellar-records.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cellar_records_com.json",
+      "profile_sha256": "dbfacb5fef2c28e922859f0b9f366b7b68c19f838c45b7716b60334ee8611352",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "citynoiserecords_com",
+      "domain": "citynoiserecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/citynoiserecords_com.json",
+      "profile_sha256": "027d471d26733894110305d4770d955843e8b65c3d9525d54f402c45df35d6bd",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "compactmusic_ca",
+      "domain": "compactmusic.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/compactmusic_ca.json",
+      "profile_sha256": "5c9683e01ce379c792f7081dc2b5cbb5065c69a9572f010c8d47f0bd957d5664",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "cruiserecords_de",
+      "domain": "cruiserecords.de",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cruiserecords_de.json",
+      "profile_sha256": "5a9ca2d3640f163765d442024966767089640005a91d798a9f095e367e822e3d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "daddyrichrecords_com",
+      "domain": "daddyrichrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/daddyrichrecords_com.json",
+      "profile_sha256": "b0c21a91860a6c8afbbc0f3e87e1bf9296c960f7e3ce1b1f8579dd8cab2cfbbd",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "dalesmusicstore_com",
+      "domain": "dalesmusicstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dalesmusicstore_com.json",
+      "profile_sha256": "5a7e4e93fb8e07cb4754d780985527dbd9764e68b56a8dbff6560cc56aa8b4bc",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46089824251",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "davids_music_co_uk",
+      "domain": "davids-music.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/davids_music_co_uk.json",
+      "profile_sha256": "340c9b968bec5a11b5a2ae3ecea9e3cef0c4548c724a4d98427fe10f4295825f",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "deadairvinyl_co_uk",
+      "domain": "deadairvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/deadairvinyl_co_uk.json",
+      "profile_sha256": "47848856daa378106f5c5696accd3349fcd6748ac85cb642dd1ab24e3c09a4df",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "deserthighways_com",
+      "domain": "deserthighways.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/deserthighways_com.json",
+      "profile_sha256": "8b866d84571c65afe45fe8391654aa51dd33656d73332c1c7b409c44119bb4e1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "discossupersonicsantander_com",
+      "domain": "discossupersonicsantander.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/discossupersonicsantander_com.json",
+      "profile_sha256": "283cd147f136f438ac6b14ff1258d7631056e8354d2c327c2d325ce8d1a720ba",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "djungelochjazz_se",
+      "domain": "djungelochjazz.se",
+      "platform": "shopify",
+      "profile_path": "collector/generated/djungelochjazz_se.json",
+      "profile_sha256": "d72f5330b51ea61a5fabd0e6a4ff4be27d3b5f9ee30f10c92376ae49f8d2c3a2",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "SEK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "dreamstreetrecords_co_uk",
+      "domain": "dreamstreetrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dreamstreetrecords_co_uk.json",
+      "profile_sha256": "e55d033adc2e51b1c081ad86ede793112eb448f1155aa4f0f051bb596614fc18",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "dutchvinyl_com_au",
+      "domain": "dutchvinyl.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dutchvinyl_com_au.json",
+      "profile_sha256": "065b6fa2a074d22492f885a7ad3672c32068483f8fba78cd84380da5bae7e816",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "earcave_com",
+      "domain": "earcave.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/earcave_com.json",
+      "profile_sha256": "4907d94622f2b6794117a44bd83850ae72448c49e260a0bfba44bf5be2b93ca1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "elmuelle1931_com",
+      "domain": "elmuelle1931.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/elmuelle1931_com.json",
+      "profile_sha256": "6466294c1590351623a340cc384918bf38a863ef294fd488755ea067242bcac1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "empirestore_gr",
+      "domain": "empirestore.gr",
+      "platform": "shopify",
+      "profile_path": "collector/generated/empirestore_gr.json",
+      "profile_sha256": "32d0e61617155881c570098fb4f249aa32f288633489993b0063ff78c3794b8c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
+    },
+    {
+      "key": "encorerecords_ca",
+      "domain": "encorerecords.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/encorerecords_ca.json",
+      "profile_sha256": "d072e7e5fb0e2ff0f9772c9dbf7cfc7e6d1a291e87a129c68310e4d64ad03230",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "requalification_attempted": true
     }
   ],
   "deferred_tail": [
@@ -4956,190 +5668,6 @@
       }
     },
     {
-      "key": "101collectorsrecords_com",
-      "domain": "101collectorsrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/101collectorsrecords_com.json",
-      "profile_sha256": "c74400f78a70e64bbdd386ef200e6a4724c9e7cfe47ce44c602517007af1ee9e",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "12_bar_com",
-      "domain": "12-bar.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/12_bar_com.json",
-      "profile_sha256": "1c92e6460df1024259c287127e0922420c27c0889fc13761ec274be84073d982",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "abicus_com_au",
-      "domain": "abicus.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/abicus_com_au.json",
-      "profile_sha256": "e83616e51aa0cabda9728cca55f182c15f4f93666b507d6aa469bb5f6bf17d9d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "accord_dk",
-      "domain": "accord.dk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/accord_dk.json",
-      "profile_sha256": "334d790a3a93978d50c89146159941e2c92dc3cbeea8b62d5a8ae201c818de79",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "DKK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "aftermath_music_com",
-      "domain": "aftermath-music.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/aftermath_music_com.json",
-      "profile_sha256": "f3dbca2f7c0e95147666a54eac321352fb0139c5c7492c85c17b59663fc85327",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "NOK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "alt_cvlt_com_au",
-      "domain": "alt-cvlt.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/alt_cvlt_com_au.json",
-      "profile_sha256": "e4632c44f43d8c5c22b92dccd0a68b7ced4853ef856d6e28c2000cc051798ed5",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "angryyoungandpoor_com",
-      "domain": "angryyoungandpoor.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/angryyoungandpoor_com.json",
-      "profile_sha256": "6db719febdf5bdd6adae998d06957c2bbe8a1babc035b8ec6c24b027d1791231",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47498475462",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:00:17.607379+00:00",
-      "onboarding_run": "52602145549",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:00:19.356088+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "asliceofvinyl_co_uk",
-      "domain": "asliceofvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/asliceofvinyl_co_uk.json",
-      "profile_sha256": "6f5ecc10b957e113952d2a63d23611b3dbc0903dcfbe768d0f0359a8ad40e07a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "45919046863",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
       "key": "assai_co_uk",
       "domain": "assai.co.uk",
       "platform": "shopify",
@@ -5171,52 +5699,6 @@
       "qa_status": "FROZEN",
       "qa_run_id": "40240002837",
       "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "badlands_co_uk",
-      "domain": "badlands.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/badlands_co_uk.json",
-      "profile_sha256": "35fb111795eeb6cd5b9d3ac90e14dd408b6125984737021030fe071d3695c6da",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "badlandsvinyl_com",
-      "domain": "badlandsvinyl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/badlandsvinyl_com.json",
-      "profile_sha256": "53ee6b916e98e5a34c1b1552f49ff4d066b0e20679a44f33f223257a057c55a2",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:38:36.197548+00:00",
       "onboarding_run": "52608975565",
@@ -5278,75 +5760,6 @@
       }
     },
     {
-      "key": "beatgoeson_com",
-      "domain": "beatgoeson.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatgoeson_com.json",
-      "profile_sha256": "452ea89ca76e7d9446835af8425e9fc001d3b237f1793dde37e4169d5e26c816",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "beatniksrecords_com_au",
-      "domain": "beatniksrecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatniksrecords_com_au.json",
-      "profile_sha256": "1676a5dc17868f3a4af0021de559fb84d4f33e407bd2d4df687b33cf4af9fed7",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46089824251",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "beatstreet_ca",
-      "domain": "beatstreet.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatstreet_ca.json",
-      "profile_sha256": "09fb8f3661a9d871d54325350711d200c4e540d96749e1cec9eea197e5ec733c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
       "key": "bellaunionvinylshop_com",
       "domain": "bellaunionvinylshop.com",
       "platform": "shopify",
@@ -5355,98 +5768,6 @@
       "qa_status": "FROZEN",
       "qa_run_id": "40240002837",
       "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "bendingsound_co_uk",
-      "domain": "bendingsound.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bendingsound_co_uk.json",
-      "profile_sha256": "c7938f3d5d32b5bbbebe1f49c3a1804af735e88c7e2dd18b2a4a1c0c095e7912",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "beyondvinyl_co_uk",
-      "domain": "beyondvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beyondvinyl_co_uk.json",
-      "profile_sha256": "a982549927320e0bab67cb59a6c666ca46a4c6080ecccf6a616ebffd569bf6d7",
-      "qa_status": "FROZEN",
-      "qa_run_id": "45731525847",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "bigloverecords_jp",
-      "domain": "bigloverecords.jp",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bigloverecords_jp.json",
-      "profile_sha256": "aaa9e13f8c39bd60bb4c462bae57830bab0848029816205e7f9bf8ba31285784",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "JPY",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "bisaufsmesser_com",
-      "domain": "bisaufsmesser.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bisaufsmesser_com.json",
-      "profile_sha256": "733f17375e541cea87476c0d5d9c873759547e2c87b15b1a3c736e491bcf9e0a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:38:36.197548+00:00",
       "onboarding_run": "52608975565",
@@ -5485,167 +5806,6 @@
       }
     },
     {
-      "key": "blitzkriegshop_co_uk",
-      "domain": "blitzkriegshop.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/blitzkriegshop_co_uk.json",
-      "profile_sha256": "9538cd85141f1f8e8ffda12a28c8a75dee85a50f1e58f06effabaac3ff98944b",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "boilerroomrecords_co_uk",
-      "domain": "boilerroomrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/boilerroomrecords_co_uk.json",
-      "profile_sha256": "bdf268d048bfc3413a7bb962488a10a2b41dd91710e6fbe1497b0afac678f5ff",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "butterbeatsrecordstore_com",
-      "domain": "butterbeatsrecordstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/butterbeatsrecordstore_com.json",
-      "profile_sha256": "473c61fd28e79199323dd4fb54e4d432ec08dc4ebd4ab793167fc4cfe19cceaa",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "capsulerecords_co_uk",
-      "domain": "capsulerecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/capsulerecords_co_uk.json",
-      "profile_sha256": "0498a906d0f8d5520cf07d0a736411bea42c0d85ffa3bdd12d37c1e79ca8e1c3",
-      "qa_status": "FROZEN",
-      "qa_run_id": "50586476540",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
-      "onboarding_run": "52608975565",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:38:37.712430+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "cellar_records_com",
-      "domain": "cellar-records.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cellar_records_com.json",
-      "profile_sha256": "dbfacb5fef2c28e922859f0b9f366b7b68c19f838c45b7716b60334ee8611352",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "JPY",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "citynoiserecords_com",
-      "domain": "citynoiserecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/citynoiserecords_com.json",
-      "profile_sha256": "027d471d26733894110305d4770d955843e8b65c3d9525d54f402c45df35d6bd",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "compactmusic_ca",
-      "domain": "compactmusic.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/compactmusic_ca.json",
-      "profile_sha256": "5c9683e01ce379c792f7081dc2b5cbb5065c69a9572f010c8d47f0bd957d5664",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
       "key": "crashrecords_co_uk",
       "domain": "crashrecords.co.uk",
       "platform": "shopify",
@@ -5654,144 +5814,6 @@
       "qa_status": "FROZEN",
       "qa_run_id": "40240002837",
       "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "cruiserecords_de",
-      "domain": "cruiserecords.de",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cruiserecords_de.json",
-      "profile_sha256": "5a9ca2d3640f163765d442024966767089640005a91d798a9f095e367e822e3d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "daddyrichrecords_com",
-      "domain": "daddyrichrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/daddyrichrecords_com.json",
-      "profile_sha256": "b0c21a91860a6c8afbbc0f3e87e1bf9296c960f7e3ce1b1f8579dd8cab2cfbbd",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "dalesmusicstore_com",
-      "domain": "dalesmusicstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dalesmusicstore_com.json",
-      "profile_sha256": "5a7e4e93fb8e07cb4754d780985527dbd9764e68b56a8dbff6560cc56aa8b4bc",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46089824251",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "davids_music_co_uk",
-      "domain": "davids-music.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/davids_music_co_uk.json",
-      "profile_sha256": "340c9b968bec5a11b5a2ae3ecea9e3cef0c4548c724a4d98427fe10f4295825f",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "deadairvinyl_co_uk",
-      "domain": "deadairvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/deadairvinyl_co_uk.json",
-      "profile_sha256": "47848856daa378106f5c5696accd3349fcd6748ac85cb642dd1ab24e3c09a4df",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "deserthighways_com",
-      "domain": "deserthighways.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/deserthighways_com.json",
-      "profile_sha256": "8b866d84571c65afe45fe8391654aa51dd33656d73332c1c7b409c44119bb4e1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:47:58.299049+00:00",
       "onboarding_run": "52610593464",
@@ -5838,190 +5860,6 @@
       "qa_status": "FROZEN",
       "qa_run_id": "40240002837",
       "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "discossupersonicsantander_com",
-      "domain": "discossupersonicsantander.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/discossupersonicsantander_com.json",
-      "profile_sha256": "283cd147f136f438ac6b14ff1258d7631056e8354d2c327c2d325ce8d1a720ba",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "djungelochjazz_se",
-      "domain": "djungelochjazz.se",
-      "platform": "shopify",
-      "profile_path": "collector/generated/djungelochjazz_se.json",
-      "profile_sha256": "d72f5330b51ea61a5fabd0e6a4ff4be27d3b5f9ee30f10c92376ae49f8d2c3a2",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "SEK",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "dreamstreetrecords_co_uk",
-      "domain": "dreamstreetrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dreamstreetrecords_co_uk.json",
-      "profile_sha256": "e55d033adc2e51b1c081ad86ede793112eb448f1155aa4f0f051bb596614fc18",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "dutchvinyl_com_au",
-      "domain": "dutchvinyl.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dutchvinyl_com_au.json",
-      "profile_sha256": "065b6fa2a074d22492f885a7ad3672c32068483f8fba78cd84380da5bae7e816",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "earcave_com",
-      "domain": "earcave.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/earcave_com.json",
-      "profile_sha256": "4907d94622f2b6794117a44bd83850ae72448c49e260a0bfba44bf5be2b93ca1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "elmuelle1931_com",
-      "domain": "elmuelle1931.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/elmuelle1931_com.json",
-      "profile_sha256": "6466294c1590351623a340cc384918bf38a863ef294fd488755ea067242bcac1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "empirestore_gr",
-      "domain": "empirestore.gr",
-      "platform": "shopify",
-      "profile_path": "collector/generated/empirestore_gr.json",
-      "profile_sha256": "32d0e61617155881c570098fb4f249aa32f288633489993b0063ff78c3794b8c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
-      "onboarding_run": "52610593464",
-      "last_result": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      },
-      "deferred_at": "2026-12-29T20:47:59.650523+00:00",
-      "reason": "Patient Seed QA: FROZEN",
-      "failure": {
-        "phase": "verification",
-        "reason": "Patient Seed QA: FROZEN"
-      }
-    },
-    {
-      "key": "encorerecords_ca",
-      "domain": "encorerecords.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/encorerecords_ca.json",
-      "profile_sha256": "d072e7e5fb0e2ff0f9772c9dbf7cfc7e6d1a291e87a129c68310e4d64ad03230",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T20:47:58.299049+00:00",
       "onboarding_run": "52610593464",
@@ -6127,7 +5965,268 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [],
+  "in_progress": [
+    {
+      "key": "endlessmediacorporation_com",
+      "domain": "endlessmediacorporation.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/endlessmediacorporation_com.json",
+      "profile_sha256": "322da005302e8a05d02d235d8f738f8dc711b3cbb96e4443eb04d3f5bc55b865",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "famousrockshop_com_au",
+      "domain": "famousrockshop.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/famousrockshop_com_au.json",
+      "profile_sha256": "9ca375aa9f938a62e441a6bdf10a1f39e6df0c4a9506879169dccaec84b492b8",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "flashback_co_uk",
+      "domain": "flashback.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/flashback_co_uk.json",
+      "profile_sha256": "96993e7da390ff2dba6a52ba514f1725224b1d86d8a35893d716a9fce4cb9bc0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "flowrecordstore_com",
+      "domain": "flowrecordstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/flowrecordstore_com.json",
+      "profile_sha256": "e59b9ae67aa9771a5e7909076323852d7d44513d51179310492b5be6aa40c2be",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46331637717",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "flur_pt",
+      "domain": "flur.pt",
+      "platform": "shopify",
+      "profile_path": "collector/generated/flur_pt.json",
+      "profile_sha256": "6f9ba583d9fd75a0f891ecf9eaff74443ac200468887f70b086b4800bd5e76bb",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46550931022",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "fountainrecords_co_uk",
+      "domain": "fountainrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/fountainrecords_co_uk.json",
+      "profile_sha256": "0ae92d7971bf9e2f2a8fb42bf280c87f8fbe5c8750d854eee8f3c83056c5ce8e",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46550931022",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "freebirdrecords_com",
+      "domain": "freebirdrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/freebirdrecords_com.json",
+      "profile_sha256": "6fe35b1ca0bbe1d1ff3dafb31cdbb328ae750cf8ef3aac1599436d390713e7b1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "friendlyrecords_co_uk",
+      "domain": "friendlyrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/friendlyrecords_co_uk.json",
+      "profile_sha256": "a222a1b9651c0cd0e67fe0d005520d7431cc3108ff508923fa791377591ac50d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "frozen_records_com",
+      "domain": "frozen-records.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/frozen_records_com.json",
+      "profile_sha256": "02c3e952ed015845c68b7330d27f4e01d6b169ff244b458b575d962cf5278b30",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "gatefieldsounds_com",
+      "domain": "gatefieldsounds.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/gatefieldsounds_com.json",
+      "profile_sha256": "304f7b2a6b306452c461fb6711a3ead75d179601ae92dca98af02c0489a2838c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "glitterrecords_com_au",
+      "domain": "glitterrecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/glitterrecords_com_au.json",
+      "profile_sha256": "5dec046fab7f21cc751b10149b3437ff3abfab807ab1050dc75d6a20a0cab584",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "goldendiscs_ie",
+      "domain": "goldendiscs.ie",
+      "platform": "shopify",
+      "profile_path": "collector/generated/goldendiscs_ie.json",
+      "profile_sha256": "021f07c9af053072659293c23d53486697d1d155a03e424e0bdf3b93168480b4",
+      "qa_status": "FROZEN",
+      "qa_run_id": "51265839567",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "goldminerecords_com_au",
+      "domain": "goldminerecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/goldminerecords_com_au.json",
+      "profile_sha256": "23a6e2e6759ccce1067e26b1ba12fecab4d64ab5e0aa038d03b9a26f1b4100e0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "goodrecordstogo_com",
+      "domain": "goodrecordstogo.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/goodrecordstogo_com.json",
+      "profile_sha256": "78786ce67a1a1f4b520d666210b29aa13085ada23514feceb9f4443a80ed7902",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "goofinrecords_fi",
+      "domain": "goofinrecords.fi",
+      "platform": "shopify",
+      "profile_path": "collector/generated/goofinrecords_fi.json",
+      "profile_sha256": "9b9c7131a0a4ac382b20714aa0883cd34369b7fcd4a940f291c18ec318f6ec85",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46331637717",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "goosebumbsrecords_com",
+      "domain": "goosebumbsrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/goosebumbsrecords_com.json",
+      "profile_sha256": "64bebef22f7c171f83358c7118ccd76ca37803308294c8f9bf4fa3d51388f176",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "graveface_com",
+      "domain": "graveface.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/graveface_com.json",
+      "profile_sha256": "248bd6b1e66e086c773022d3536dd98a7184921cdf5c3b9c176e60c5148697f0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "groovierecords_com",
+      "domain": "groovierecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/groovierecords_com.json",
+      "profile_sha256": "b452e624defd8276a3104bd5931030fcb514d457d4302caf6f91b6c8c4f6f339",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "happyvalleyshop_com",
+      "domain": "happyvalleyshop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/happyvalleyshop_com.json",
+      "profile_sha256": "56aea5a39bfb0cb842f292e3c1b5dbe064c86994dbf4a1021065f33691e2d084",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    },
+    {
+      "key": "harboursiderecords_com_au",
+      "domain": "harboursiderecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/harboursiderecords_com_au.json",
+      "profile_sha256": "b8cf056dd4eb5885b663109191f04ecc0df8d520d2af661b213b8869e7fc694f",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46979874334",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "onboarding_run": "52614245612"
+    }
+  ],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -7442,6 +7541,146 @@
         "phase": "verification",
         "reason": "Patient Seed QA: FROZEN"
       }
+    },
+    {
+      "domain": "endlessmediacorporation.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "famousrockshop.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "flashback.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "flowrecordstore.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "flur.pt",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "fountainrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "freebirdrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "friendlyrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "frozen-records.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "gatefieldsounds.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "glitterrecords.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "goldendiscs.ie",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "goldminerecords.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "goodrecordstogo.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "goofinrecords.fi",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "goosebumbsrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "graveface.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "groovierecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "happyvalleyshop.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
+    },
+    {
+      "domain": "harboursiderecords.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:09:05.911187+00:00",
+      "outcome": "reserved",
+      "run": "52614245612"
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
