@@ -23,6 +23,12 @@ class ShopOnboardingTests(unittest.TestCase):
         flow.reserve(ledger, {}, NOW.replace(hour=23), "tomorrow")
         self.assertEqual(len(ledger["in_progress"]), 3)
 
+    def test_run_limit_can_be_lower_than_daily_limit(self):
+        ledger = state(103)
+        flow.reserve(ledger, {}, NOW, "limited", max_candidates=20)
+        self.assertEqual(len(ledger["in_progress"]), 20)
+        self.assertEqual(len(ledger["attempts"]), 20)
+
     def test_blocked_store_needs_later_evidence_and_goes_last(self):
         ledger = state(1)
         flow.reserve(ledger, {}, NOW, "1")

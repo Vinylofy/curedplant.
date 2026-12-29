@@ -24,13 +24,15 @@ def timestamp(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def reserve(state, quality, moment, run):
+def reserve(state, quality, moment, run, max_candidates=LIMIT):
+    if type(max_candidates) is not int or not 1 <= max_candidates <= LIMIT:
+        raise ValueError(f"max_candidates must be between 1 and {LIMIT}")
     day = moment.astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
     # The workflow has a single concurrency group. An abandoned run might
     # already have contacted the store, so never replay its network request.
     for item in list(state["in_progress"]):
         finish(state, item, "deferred", "verification", "interrupted_run", moment)
-    capacity = LIMIT - sum(a["day"] == day for a in state["attempts"])
+    capacity = min(max_candidates, LIMIT - sum(a["day"] == day for a in state["attempts"]))
     for item in list(state["deferred_tail"]):
         key = item.get("key") or re.sub("[^a-z0-9]+", "_", item["domain"])
         qa = quality.get(key, {})
@@ -164,12 +166,13 @@ def main():
     parser.add_argument("quality_rev")
     parser.add_argument("adapter_rev")
     parser.add_argument("run")
+    parser.add_argument("--max-candidates", type=int, default=LIMIT)
     args = parser.parse_args()
     state = json.loads(args.state.read_text(encoding="utf-8"))
     quality = json.loads(blob(args.repo, args.quality_rev, "quality/state.json"))["shops"]
     now = datetime.now(timezone.utc)
     if args.step == "reserve":
-        reserve(state, quality, now, args.run)
+        reserve(state, quality, now, args.run, args.max_candidates)
     else:
         for item in list(state["in_progress"]):
             if item["onboarding_run"] != args.run:

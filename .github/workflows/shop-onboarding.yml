@@ -1,6 +1,12 @@
 name: Shop onboarding
 on:
   workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: "Maximum candidates for this run, up to the daily limit of 100"
+        required: false
+        default: "100"
+        type: string
   schedule:
     - cron: '12 6 * * *'
 permissions:
@@ -38,7 +44,7 @@ jobs:
       - name: Reserve daily candidates and persist before contacting shops
         run: |
           set -eu
-          python -m scripts.workers.onboarding reserve ledger/state/onboarding.json evidence "$QUALITY" "$ADAPTER" "$GITHUB_RUN_ID"
+          python -m scripts.workers.onboarding reserve ledger/state/onboarding.json evidence "$QUALITY" "$ADAPTER" "$GITHUB_RUN_ID" --max-candidates "${{ inputs.max_candidates || '100' }}"
           if ! git -C ledger diff --quiet; then
             git -C ledger commit -am "Reserve onboarding candidates for run $GITHUB_RUN_ID"
             git -C ledger push origin HEAD:onboarding-state
