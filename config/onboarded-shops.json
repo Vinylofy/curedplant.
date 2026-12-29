@@ -2,42 +2,6 @@
   "schema_version": 1,
   "shops": [
     {
-      "key": "eclecticorecords_com_au",
-      "name": "Eclecticorecords",
-      "domain": "eclecticorecords.com.au",
-      "country": null,
-      "currency": "AUD",
-      "catalog_route": "https://eclecticorecords.com.au/collections/all/products.json?limit=20&page=1",
-      "source_run": "52545421454"
-    },
-    {
-      "key": "fivebuckbin_com",
-      "name": "Fivebuckbin",
-      "domain": "fivebuckbin.com",
-      "country": null,
-      "currency": "USD",
-      "catalog_route": "https://fivebuckbin.com/products.json?limit=20&page=1",
-      "source_run": "52545421454"
-    },
-    {
-      "key": "freesonrock_com",
-      "name": "Freesonrock",
-      "domain": "freesonrock.com",
-      "country": null,
-      "currency": "CAD",
-      "catalog_route": "https://freesonrock.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52545421454"
-    },
-    {
-      "key": "kingsroadmerch_co_uk",
-      "name": "Kingsroadmerch",
-      "domain": "kingsroadmerch.co.uk",
-      "country": null,
-      "currency": "GBP",
-      "catalog_route": "https://kingsroadmerch.co.uk/collections/all/products.json?limit=20&page=1",
-      "source_run": "52545421454"
-    },
-    {
       "key": "peckhamsoul_com",
       "name": "Peckhamsoul",
       "domain": "peckhamsoul.com",
@@ -99,87 +63,6 @@
       "currency": "INR",
       "catalog_route": "https://ramsmusique.in/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
-    },
-    {
-      "key": "stellarrecordsfl_com",
-      "name": "Stellar Records FL",
-      "domain": "stellarrecordsfl.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://stellarrecordsfl.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "thevinylgrooverecords_com",
-      "name": "The Vinyl Groove Records",
-      "domain": "thevinylgrooverecords.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://thevinylgrooverecords.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "thevinyluniverse_com",
-      "name": "The Vinyl Universe",
-      "domain": "thevinyluniverse.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://thevinyluniverse.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "thirdmanrecords_com",
-      "name": "Third Man Records",
-      "domain": "thirdmanrecords.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://thirdmanrecords.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "toadhallonline_com",
-      "name": "Toad Hall Online",
-      "domain": "toadhallonline.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://toadhallonline.com/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "vinylfrontierrecords_com",
-      "name": "Vinyl Frontier Records",
-      "domain": "vinylfrontierrecords.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://vinylfrontierrecords.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "vinylrevivalrecordstore_com",
-      "name": "Vinyl Revival Record Store",
-      "domain": "vinylrevivalrecordstore.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://vinylrevivalrecordstore.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "vinyltapguitarsrecords_com",
-      "name": "Vinyl Tap Guitars & Records",
-      "domain": "vinyltapguitarsrecords.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://vinyltapguitarsrecords.com/products.json?limit=20&page=1",
-      "source_run": "52602145549"
-    },
-    {
-      "key": "yourvinylshop_com",
-      "name": "Your Vinyl Shop",
-      "domain": "yourvinylshop.com",
-      "country": "US",
-      "currency": "USD",
-      "catalog_route": "https://yourvinylshop.com/collections/all/products.json?limit=20&page=1",
-      "source_run": "52602145549"
     }
   ]
 }
