@@ -126,6 +126,132 @@
       "currency": "GBP",
       "catalog_route": "https://recordstore.co.uk/products.json?limit=20&page=1",
       "source_run": "52629354369"
+    },
+    {
+      "key": "recordvault_co_uk",
+      "name": "Recordvault",
+      "domain": "recordvault.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://recordvault.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "recycle_vinyl_co_uk",
+      "name": "Recycle Vinyl",
+      "domain": "recycle-vinyl.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://recycle-vinyl.co.uk/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "redcat_ca",
+      "name": "Redcat",
+      "domain": "redcat.ca",
+      "country": null,
+      "currency": "CAD",
+      "catalog_route": "https://redcat.ca/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "redeye_com_au",
+      "name": "Redeye",
+      "domain": "redeye.com.au",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://redeye.com.au/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "redhouserecords_co_uk",
+      "name": "Redhouserecords",
+      "domain": "redhouserecords.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://redhouserecords.co.uk/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "redyetirecords_com",
+      "name": "Redyetirecords",
+      "domain": "redyetirecords.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://redyetirecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "released_co_uk",
+      "name": "Released",
+      "domain": "released.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://released.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "repressedrecords_com",
+      "name": "Repressedrecords",
+      "domain": "repressedrecords.com",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://repressedrecords.com/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "revolutionrecords_uk",
+      "name": "Revolutionrecords.Uk",
+      "domain": "revolutionrecords.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://revolutionrecords.uk/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "revorecords_com",
+      "name": "Revorecords",
+      "domain": "revorecords.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://revorecords.com/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "roastinrecords_com",
+      "name": "Roastinrecords",
+      "domain": "roastinrecords.com",
+      "country": null,
+      "currency": "ZAR",
+      "catalog_route": "https://roastinrecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "rockaway_com_au",
+      "name": "Rockaway",
+      "domain": "rockaway.com.au",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://rockaway.com.au/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "rockinghorse_net",
+      "name": "Rockinghorse",
+      "domain": "rockinghorse.net",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://rockinghorse.net/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "rockshoprecordstores_com",
+      "name": "Rockshoprecordstores",
+      "domain": "rockshoprecordstores.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://rockshoprecordstores.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
     }
   ]
 }
