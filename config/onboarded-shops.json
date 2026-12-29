@@ -63,6 +63,69 @@
       "currency": "INR",
       "catalog_route": "https://ramsmusique.in/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
+    },
+    {
+      "key": "rarekindrecords_co_uk",
+      "name": "Rarekindrecords",
+      "domain": "rarekindrecords.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://rarekindrecords.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "rarerecord_co_uk",
+      "name": "Rarerecord",
+      "domain": "rarerecord.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://rarerecord.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "reallygood_jp",
+      "name": "Reallygood",
+      "domain": "reallygood.jp",
+      "country": null,
+      "currency": "JPY",
+      "catalog_route": "https://reallygood.jp/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "recordcorner_co_uk",
+      "name": "Recordcorner",
+      "domain": "recordcorner.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://recordcorner.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "recordrevivals_co_uk",
+      "name": "Recordrevivals",
+      "domain": "recordrevivals.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://recordrevivals.co.uk/products.json?limit=20&page=1",
+      "source_run": "52621786978"
+    },
+    {
+      "key": "recordshopemissions_com",
+      "name": "Recordshopemissions",
+      "domain": "recordshopemissions.com",
+      "country": null,
+      "currency": "CAD",
+      "catalog_route": "https://recordshopemissions.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52629354369"
+    },
+    {
+      "key": "recordstore_co_uk",
+      "name": "Recordstore",
+      "domain": "recordstore.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://recordstore.co.uk/products.json?limit=20&page=1",
+      "source_run": "52629354369"
     }
   ]
 }
