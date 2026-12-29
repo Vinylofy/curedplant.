@@ -2,10 +2,9 @@
   "version": 1,
   "shop": "discords",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "exhausted_on": "2026-12-22"
+    "signature": "8a44187d6d82f0de96bc92775c9a63a17d6ee30dd4df7b573272736f4a176296"
   },
   "budget": {
     "date": "2026-12-29",
