@@ -20,7 +20,25 @@ def display_name(domain: str) -> str:
 def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict]:
     shops = {item["key"]: dict(item) for item in config.get("shops", [])}
     added = updated = pending_shipping = 0
-    for entry in ledger.get("awaiting_integration", [])[:limit]:
+    candidates = []
+    for entry in ledger.get("awaiting_integration", []):
+        result = entry.get("last_result") or {}
+        route = result.get("route")
+        currency = result.get("currency") or entry.get("currency")
+        shipping = result.get("shipping") or {}
+        current = shops.get(entry["key"])
+        confirmed = bool(route and currency and shipping.get("status") == "confirmed")
+        # Do not let old awaiting entries consume every run. Revisit an active
+        # shop only when its new result is unverified (so it can be removed),
+        # or revisit a confirmed entry only when its onboarding run changed.
+        needs_sync = current is None or (
+            not confirmed and current is not None
+        ) or (
+            confirmed and current.get("source_run") != entry.get("onboarding_run")
+        )
+        if needs_sync:
+            candidates.append(entry)
+    for entry in candidates[:limit]:
         result = entry.get("last_result") or {}
         route = result.get("route")
         currency = result.get("currency") or entry.get("currency")

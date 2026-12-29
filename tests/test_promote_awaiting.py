@@ -32,6 +32,24 @@ class PromoteAwaitingTests(unittest.TestCase):
         self.assertEqual(output["shops"], [])
         self.assertEqual(summary["shipping_pending"], 1)
 
+    def test_new_entry_after_historical_entries_is_promoted(self):
+        ledger = {"awaiting_integration": [
+            {"key": "old_com", "domain": "old.com", "onboarding_run": "1",
+             "last_result": {"route": "https://old.com/products.json?limit=20&page=1",
+                             "currency": "USD", "shipping": {"status": "confirmed"}}},
+            {"key": "new_com", "domain": "new.com", "onboarding_run": "2",
+             "last_result": {"route": "https://new.com/products.json?limit=20&page=1",
+                             "currency": "USD", "shipping": {"status": "confirmed"}}},
+        ]}
+        config = {"schema_version": 1, "shops": [{
+            "key": "old_com", "name": "Old", "domain": "old.com", "country": None,
+            "currency": "USD", "catalog_route": "https://old.com/products.json?limit=20&page=1",
+            "source_run": "1",
+        }]}
+        output, summary = sync_config(ledger, config, limit=1)
+        self.assertEqual(summary["added"], 1)
+        self.assertEqual([shop["key"] for shop in output["shops"]], ["new_com", "old_com"])
+
 
 if __name__ == "__main__":
     unittest.main()
