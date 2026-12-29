@@ -5,206 +5,6 @@
   "attempts_per_day": 100,
   "pending": [
     {
-      "key": "asliceofvinyl_co_uk",
-      "domain": "asliceofvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/asliceofvinyl_co_uk.json",
-      "profile_sha256": "6f5ecc10b957e113952d2a63d23611b3dbc0903dcfbe768d0f0359a8ad40e07a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "45919046863",
-      "currency": "GBP"
-    },
-    {
-      "key": "assai_co_uk",
-      "domain": "assai.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/assai_co_uk.json",
-      "profile_sha256": "31c36ecad82d19bfe95215b9adca731a8187ae8952ec102f3b46bfb99a0cd1a6",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240255679",
-      "currency": "GBP"
-    },
-    {
-      "key": "atlasrecords_co_uk",
-      "domain": "atlasrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/atlasrecords_co_uk.json",
-      "profile_sha256": "9f26df0461861de969e00dcf812b09c8c9f34073e3104309cb257e83ae650182",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "badlands_co_uk",
-      "domain": "badlands.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/badlands_co_uk.json",
-      "profile_sha256": "35fb111795eeb6cd5b9d3ac90e14dd408b6125984737021030fe071d3695c6da",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "badlandsvinyl_com",
-      "domain": "badlandsvinyl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/badlandsvinyl_com.json",
-      "profile_sha256": "53ee6b916e98e5a34c1b1552f49ff4d066b0e20679a44f33f223257a057c55a2",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "beartreerecords_com",
-      "domain": "beartreerecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beartreerecords_com.json",
-      "profile_sha256": "ff33eece0bfe1a23783065ad2be20adf72a04d903756e839afc5287ee277c4a6",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "beatdownrecords_org",
-      "domain": "beatdownrecords.org",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatdownrecords_org.json",
-      "profile_sha256": "5dd815c0cbd4e226acff5632176a00187255be99259bb673a80d123546af1082",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "beatgoeson_com",
-      "domain": "beatgoeson.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatgoeson_com.json",
-      "profile_sha256": "452ea89ca76e7d9446835af8425e9fc001d3b237f1793dde37e4169d5e26c816",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD"
-    },
-    {
-      "key": "beatniksrecords_com_au",
-      "domain": "beatniksrecords.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatniksrecords_com_au.json",
-      "profile_sha256": "1676a5dc17868f3a4af0021de559fb84d4f33e407bd2d4df687b33cf4af9fed7",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46089824251",
-      "currency": "AUD"
-    },
-    {
-      "key": "beatstreet_ca",
-      "domain": "beatstreet.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beatstreet_ca.json",
-      "profile_sha256": "09fb8f3661a9d871d54325350711d200c4e540d96749e1cec9eea197e5ec733c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD"
-    },
-    {
-      "key": "bellaunionvinylshop_com",
-      "domain": "bellaunionvinylshop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bellaunionvinylshop_com.json",
-      "profile_sha256": "65b81363799d0e370ec0924fbb7ccb49cfa56f7d957db28fa9d11c600dbaf6ea",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "bendingsound_co_uk",
-      "domain": "bendingsound.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bendingsound_co_uk.json",
-      "profile_sha256": "c7938f3d5d32b5bbbebe1f49c3a1804af735e88c7e2dd18b2a4a1c0c095e7912",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "beyondvinyl_co_uk",
-      "domain": "beyondvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/beyondvinyl_co_uk.json",
-      "profile_sha256": "a982549927320e0bab67cb59a6c666ca46a4c6080ecccf6a616ebffd569bf6d7",
-      "qa_status": "FROZEN",
-      "qa_run_id": "45731525847",
-      "currency": "GBP"
-    },
-    {
-      "key": "bigloverecords_jp",
-      "domain": "bigloverecords.jp",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bigloverecords_jp.json",
-      "profile_sha256": "aaa9e13f8c39bd60bb4c462bae57830bab0848029816205e7f9bf8ba31285784",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "JPY"
-    },
-    {
-      "key": "bisaufsmesser_com",
-      "domain": "bisaufsmesser.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/bisaufsmesser_com.json",
-      "profile_sha256": "733f17375e541cea87476c0d5d9c873759547e2c87b15b1a3c736e491bcf9e0a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "blackcityrecords_co_uk",
-      "domain": "blackcityrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/blackcityrecords_co_uk.json",
-      "profile_sha256": "0934a91664e4787ec6dedc345a212249364f2671b8168c5e51b2b94d99872ceb",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "blitzkriegshop_co_uk",
-      "domain": "blitzkriegshop.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/blitzkriegshop_co_uk.json",
-      "profile_sha256": "9538cd85141f1f8e8ffda12a28c8a75dee85a50f1e58f06effabaac3ff98944b",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "boilerroomrecords_co_uk",
-      "domain": "boilerroomrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/boilerroomrecords_co_uk.json",
-      "profile_sha256": "bdf268d048bfc3413a7bb962488a10a2b41dd91710e6fbe1497b0afac678f5ff",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "butterbeatsrecordstore_com",
-      "domain": "butterbeatsrecordstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/butterbeatsrecordstore_com.json",
-      "profile_sha256": "473c61fd28e79199323dd4fb54e4d432ec08dc4ebd4ab793167fc4cfe19cceaa",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "capsulerecords_co_uk",
-      "domain": "capsulerecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/capsulerecords_co_uk.json",
-      "profile_sha256": "0498a906d0f8d5520cf07d0a736411bea42c0d85ffa3bdd12d37c1e79ca8e1c3",
-      "qa_status": "FROZEN",
-      "qa_run_id": "50586476540",
-      "currency": "GBP"
-    },
-    {
       "key": "cellar_records_com",
       "domain": "cellar-records.com",
       "platform": "shopify",
@@ -5607,7 +5407,268 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [],
+  "in_progress": [
+    {
+      "key": "asliceofvinyl_co_uk",
+      "domain": "asliceofvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/asliceofvinyl_co_uk.json",
+      "profile_sha256": "6f5ecc10b957e113952d2a63d23611b3dbc0903dcfbe768d0f0359a8ad40e07a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "45919046863",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "assai_co_uk",
+      "domain": "assai.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/assai_co_uk.json",
+      "profile_sha256": "31c36ecad82d19bfe95215b9adca731a8187ae8952ec102f3b46bfb99a0cd1a6",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240255679",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "atlasrecords_co_uk",
+      "domain": "atlasrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/atlasrecords_co_uk.json",
+      "profile_sha256": "9f26df0461861de969e00dcf812b09c8c9f34073e3104309cb257e83ae650182",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "badlands_co_uk",
+      "domain": "badlands.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/badlands_co_uk.json",
+      "profile_sha256": "35fb111795eeb6cd5b9d3ac90e14dd408b6125984737021030fe071d3695c6da",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "badlandsvinyl_com",
+      "domain": "badlandsvinyl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/badlandsvinyl_com.json",
+      "profile_sha256": "53ee6b916e98e5a34c1b1552f49ff4d066b0e20679a44f33f223257a057c55a2",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beartreerecords_com",
+      "domain": "beartreerecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beartreerecords_com.json",
+      "profile_sha256": "ff33eece0bfe1a23783065ad2be20adf72a04d903756e839afc5287ee277c4a6",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beatdownrecords_org",
+      "domain": "beatdownrecords.org",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatdownrecords_org.json",
+      "profile_sha256": "5dd815c0cbd4e226acff5632176a00187255be99259bb673a80d123546af1082",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beatgoeson_com",
+      "domain": "beatgoeson.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatgoeson_com.json",
+      "profile_sha256": "452ea89ca76e7d9446835af8425e9fc001d3b237f1793dde37e4169d5e26c816",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beatniksrecords_com_au",
+      "domain": "beatniksrecords.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatniksrecords_com_au.json",
+      "profile_sha256": "1676a5dc17868f3a4af0021de559fb84d4f33e407bd2d4df687b33cf4af9fed7",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46089824251",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beatstreet_ca",
+      "domain": "beatstreet.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beatstreet_ca.json",
+      "profile_sha256": "09fb8f3661a9d871d54325350711d200c4e540d96749e1cec9eea197e5ec733c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "bellaunionvinylshop_com",
+      "domain": "bellaunionvinylshop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bellaunionvinylshop_com.json",
+      "profile_sha256": "65b81363799d0e370ec0924fbb7ccb49cfa56f7d957db28fa9d11c600dbaf6ea",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "bendingsound_co_uk",
+      "domain": "bendingsound.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bendingsound_co_uk.json",
+      "profile_sha256": "c7938f3d5d32b5bbbebe1f49c3a1804af735e88c7e2dd18b2a4a1c0c095e7912",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "beyondvinyl_co_uk",
+      "domain": "beyondvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/beyondvinyl_co_uk.json",
+      "profile_sha256": "a982549927320e0bab67cb59a6c666ca46a4c6080ecccf6a616ebffd569bf6d7",
+      "qa_status": "FROZEN",
+      "qa_run_id": "45731525847",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "bigloverecords_jp",
+      "domain": "bigloverecords.jp",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bigloverecords_jp.json",
+      "profile_sha256": "aaa9e13f8c39bd60bb4c462bae57830bab0848029816205e7f9bf8ba31285784",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "bisaufsmesser_com",
+      "domain": "bisaufsmesser.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/bisaufsmesser_com.json",
+      "profile_sha256": "733f17375e541cea87476c0d5d9c873759547e2c87b15b1a3c736e491bcf9e0a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "blackcityrecords_co_uk",
+      "domain": "blackcityrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/blackcityrecords_co_uk.json",
+      "profile_sha256": "0934a91664e4787ec6dedc345a212249364f2671b8168c5e51b2b94d99872ceb",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "blitzkriegshop_co_uk",
+      "domain": "blitzkriegshop.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/blitzkriegshop_co_uk.json",
+      "profile_sha256": "9538cd85141f1f8e8ffda12a28c8a75dee85a50f1e58f06effabaac3ff98944b",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "boilerroomrecords_co_uk",
+      "domain": "boilerroomrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/boilerroomrecords_co_uk.json",
+      "profile_sha256": "bdf268d048bfc3413a7bb962488a10a2b41dd91710e6fbe1497b0afac678f5ff",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "butterbeatsrecordstore_com",
+      "domain": "butterbeatsrecordstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/butterbeatsrecordstore_com.json",
+      "profile_sha256": "473c61fd28e79199323dd4fb54e4d432ec08dc4ebd4ab793167fc4cfe19cceaa",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    },
+    {
+      "key": "capsulerecords_co_uk",
+      "domain": "capsulerecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/capsulerecords_co_uk.json",
+      "profile_sha256": "0498a906d0f8d5520cf07d0a736411bea42c0d85ffa3bdd12d37c1e79ca8e1c3",
+      "qa_status": "FROZEN",
+      "qa_run_id": "50586476540",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "onboarding_run": "52608975565"
+    }
+  ],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -6442,6 +6503,146 @@
         "phase": "verification",
         "reason": "Patient Seed QA: FROZEN"
       }
+    },
+    {
+      "domain": "asliceofvinyl.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "assai.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "atlasrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "badlands.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "badlandsvinyl.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beartreerecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beatdownrecords.org",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beatgoeson.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beatniksrecords.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beatstreet.ca",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "bellaunionvinylshop.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "bendingsound.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "beyondvinyl.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "bigloverecords.jp",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "bisaufsmesser.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "blackcityrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "blitzkriegshop.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "boilerroomrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "butterbeatsrecordstore.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
+    },
+    {
+      "domain": "capsulerecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:38:36.197548+00:00",
+      "outcome": "reserved",
+      "run": "52608975565"
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
