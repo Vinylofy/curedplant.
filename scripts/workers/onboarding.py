@@ -48,6 +48,19 @@ def reserve(state, quality, moment, run, max_candidates=RUN_LIMIT):
     # There is deliberately no cumulative daily quota. A run is bounded to 20
     # candidates, while a second run can continue with the next candidates.
     capacity = max_candidates
+    # A shop that reached the integration bridge but failed the independent
+    # shipping gate is no longer active. Give it one bounded recheck at the
+    # back of the onboarding queue; a second identical failure stays deferred.
+    for item in list(state.get("awaiting_integration", [])):
+        result = item.get("last_result") or {}
+        shipping = result.get("shipping") or {}
+        if (result.get("phase") == "shipping"
+                and shipping.get("status") != "confirmed"
+                and not item.get("shipping_recheck_attempted")):
+            state["awaiting_integration"].remove(item)
+            item.update(deferred_at=moment.isoformat(), reason="shipping_recheck",
+                        failure=result)
+            state["deferred_tail"].append(item)
     for item in list(state["deferred_tail"]):
         key = item.get("key") or re.sub("[^a-z0-9]+", "_", item["domain"])
         qa = quality.get(key, {})
@@ -63,10 +76,16 @@ def reserve(state, quality, moment, run, max_candidates=RUN_LIMIT):
             and not item.get("requalification_attempted")
             and item.get("profile_sha256")
         )
-        if approved_refresh or market_requalification:
+        shipping_recheck = (
+            item.get("reason") == "shipping_recheck"
+            and not item.get("shipping_recheck_attempted")
+        )
+        if approved_refresh or market_requalification or shipping_recheck:
             state["deferred_tail"].remove(item)
             if market_requalification:
                 item["requalification_attempted"] = True
+            if shipping_recheck:
+                item["shipping_recheck_attempted"] = True
             state["pending"].append(item)
     tried = {a["domain"] for a in state["attempts"] if a["day"] == day}
     available = [item for item in state["pending"] if item["domain"] not in tried]

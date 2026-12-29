@@ -89,3 +89,15 @@ class ShopOnboardingTests(unittest.TestCase):
         flow.reserve(ledger, {"shop_com": qa}, NOW, "requalify", max_candidates=1)
         self.assertEqual(len(ledger["in_progress"]), 1)
         self.assertTrue(ledger["in_progress"][0]["requalification_attempted"])
+
+    def test_shipping_failure_returns_once_to_end_of_queue(self):
+        ledger = state(1)
+        item = dict(domain="failed.com", key="failed_com", profile_sha256="hash",
+                    last_result={"phase": "shipping", "reason": "No destination",
+                                 "shipping": {"status": "unknown"}})
+        ledger["awaiting_integration"] = [item]
+        flow.reserve(ledger, {}, NOW, "shipping-recheck", max_candidates=1)
+        self.assertEqual(len(ledger["in_progress"]), 1)
+        self.assertEqual(ledger["in_progress"][0]["domain"], "shop0.com")
+        self.assertEqual(ledger["pending"][-1]["domain"], "failed.com")
+        self.assertTrue(ledger["pending"][-1]["shipping_recheck_attempted"])
