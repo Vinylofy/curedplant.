@@ -114,17 +114,13 @@ def make_session() -> requests.Session:
 
 
 def fetch_page(session: requests.Session, page: int) -> list[dict[str, Any]]:
-    url = collection_url(page)
+    url = f"{BASE_URL}/collections/all/products.json?limit={PAGE_SIZE}&page={page}"
     response = session.get(url, timeout=(8, 20))
     response.raise_for_status()  # In particular, never retry a 401/403/429.
     payload = response.json()
     if not isinstance(payload, dict) or set(payload) != {"products"} or not isinstance(payload["products"], list):
         raise ValueError("Gold Soundz Shopify listing contract changed")
     return payload["products"]
-
-
-def collection_url(page: int) -> str:
-    return f"{BASE_URL}/collections/all/products.json?limit={PAGE_SIZE}&page={page}"
 
 
 def collect(session: requests.Session, *, max_pages: int, detail_limit: int, delay: float) -> list[dict[str, str]]:

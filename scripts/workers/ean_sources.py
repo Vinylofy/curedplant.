@@ -11,7 +11,7 @@ import hashlib
 import importlib
 import re
 import time
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -26,7 +26,7 @@ REVIEWED = {"cdhal", "colouredvinyl", "dgmoutlet", "everythingjazz", "fiftiessto
             "myrecordstore", "shop3345", "soundshaarlem", "discords", "basvinyl",
             "velveteindhoven", "velvetbreda", "velvetdonner"}
 GREEN = tuple(sorted(LEGACY | REVIEWED | {"bobsvinyl", "platenzaak", "sounds", "variaworld", "imusic", "jpc"}))
-PILOT = {"musiconvinyl", "goldsoundz"}  # Gold Soundz remains gated by its workflow until a live pilot passes.
+PILOT = {"musiconvinyl"}  # Manual only until the live no-write pilot is verified.
 SHOPIFY_PRODUCTS_JSON_MAX_PAGES = 250
 TRANSIENT_RETRY_SHOPS = {"cdhal", "dgmoutlet", "jpc", "viprecords", "velvetdonner"}
 
@@ -56,8 +56,6 @@ class EanSource:
     def _session(self):
         if self.shop == "basvinyl":
             return module("basvinyl").make_session()
-        if self.shop == "goldsoundz":
-            return module("goldsoundz").make_session()
         if self.shop == "velveteindhoven":
             return module("velveteindhoven").make_session()
         if self.shop in {"velvetbreda", "velvetdonner"}:
@@ -287,22 +285,6 @@ class EanSource:
                 return [], next_cursor
             if page >= SHOPIFY_PRODUCTS_JSON_MAX_PAGES:
                 next_cursor = {"page": 1, "seed": 0, "exhausted": True}
-        elif shop == "goldsoundz":
-            source = module("goldsoundz")
-            if page > 500:
-                raise ValueError("Gold Soundz catalogue exceeded the reviewed 500-page cap")
-            listing = self.get(source.collection_url(page)).json()
-            if not isinstance(listing, dict) or set(listing) != {"products"} or not isinstance(listing["products"], list):
-                raise ValueError("Gold Soundz Shopify listing contract changed")
-            products = listing["products"]
-            for product in products:
-                for parsed in source.listing_records(product, now):
-                    rows.append({"source_url": parsed["product_url"],
-                                 "source_product_id": parsed["product_id"], "payload": parsed})
-            if products and not rows:
-                return [], next_cursor
-            if len(products) < source.PAGE_SIZE:
-                next_cursor = {"page": 1, "seed": 0, "exhausted": True}
         elif shop == "shop3345":
             products = self.get(f"https://3345.nl/products.json?limit=100&page={page}&currency=EUR").json()["products"]
             for p in products:
@@ -496,22 +478,6 @@ class EanSource:
         title = payload.get("title_raw") or payload.get("title") or payload.get("raw_name")
         result = {"title": title, "domain": urlparse(url).hostname.removeprefix("www."),
                   "is_secondhand": str(payload.get("is_secondhand", "false")).lower() in {"true", "yes", "ja", "1"}}
-        if shop == "goldsoundz":
-            source = module("goldsoundz")
-            parsed_url = urlparse(url)
-            variant = parse_qs(parsed_url.query).get("variant")
-            if (parsed_url.scheme != "https" or parsed_url.netloc != "goldsoundz.it"
-                    or not re.fullmatch(r"/products/[^/]+", parsed_url.path)
-                    or variant != [str(payload.get("variant_id"))]):
-                raise ValueError("Invalid Gold Soundz queued variant URL")
-            detail_url = f"https://goldsoundz.it{parsed_url.path}.js"
-            response = self.get(detail_url)
-            parsed = source.detail_record(response.json(), {"product_url": url, **payload})
-            return {**result, "ean": parsed.get("ean") or None,
-                    "artist": parsed.get("artist"), "title": parsed.get("title"),
-                    "detail_url": response.url,
-                    "detail_sha256": hashlib.sha256(response.content).hexdigest(),
-                    "issue": None if parsed.get("ean") else "missing_or_invalid_variant_gtin"}
         if shop == "fiftiesstore":
             result["ean_parser_version"] = 2
         if shop == "shop3345":

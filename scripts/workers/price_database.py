@@ -96,26 +96,6 @@ def _ensure_discords_nl_shipping(cur, shop_id):
           verified_at=excluded.verified_at,note=excluded.note""", (shop_id,))
 
 
-def _ensure_goldsoundz_destinations(cur, shop_id):
-    """Record verified EU delivery without inventing checkout shipping rates."""
-    policy = "https://www.goldsoundz.it/en/policies/shipping-policy"
-    cur.execute("""update public.shops
-        set shop_type=coalesce(shop_type,'physical_record_store')
-        where id=%s""", (shop_id,))
-    for country in ("NL", "BE"):
-        cur.execute("""insert into public.shop_shipping_destinations
-            (shop_id,country_code,status,source_url,verified_at,note)
-            values (%s,%s,'confirmed',%s,now(),
-                    'Shipping from Italy to EU destinations; checkout rate depends on address and weight.')
-            on conflict (shop_id,country_code) do update set
-              status='confirmed',source_url=excluded.source_url,
-              verified_at=excluded.verified_at,note=excluded.note
-            where (shop_shipping_destinations.status,shop_shipping_destinations.source_url,
-                   shop_shipping_destinations.note) is distinct from
-                  (excluded.status,excluded.source_url,excluded.note)""",
-                    (shop_id, country, policy))
-
-
 def update_existing(worker, records, started_at, *, allow_no_matches=False, preserve_unknown=True):
     """Update existing offers; selected shops may add an exact stored-EAN offer.
 
@@ -143,15 +123,13 @@ def update_existing(worker, records, started_at, *, allow_no_matches=False, pres
             shop_id = shops[0]["id"]
             if worker == "discords":
                 _ensure_discords_nl_shipping(cur, shop_id)
-            if worker == "goldsoundz":
-                _ensure_goldsoundz_destinations(cur, shop_id)
             # One narrowly scoped shop snapshot. Stable lock order prevents
             # two price writers taking these rows in opposite orders.
             cur.execute("""select product_id,product_url from public.prices where shop_id=%s""", (shop_id,))
             registered = cur.fetchall()
             fallbacks = {}
             new_matches = {}
-            if worker in {"sounds", "variaworld", "discords", "goldsoundz", "basvinyl", "velveteindhoven", "velvetbreda", "velvetdonner"}:
+            if worker in {"sounds", "variaworld", "discords", "basvinyl", "velveteindhoven", "velvetbreda", "velvetdonner"}:
                 stored = _stored_ean_matches(cur, worker, records)
                 registered_ids = {str(row["product_id"]) for row in registered}
                 registered_urls = {url_key(row["product_url"]): str(row["product_id"]) for row in registered}
