@@ -2,6 +2,42 @@
   "schema_version": 1,
   "shops": [
     {
+      "key": "eclecticorecords_com_au",
+      "name": "Eclecticorecords",
+      "domain": "eclecticorecords.com.au",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://eclecticorecords.com.au/collections/all/products.json?limit=20&page=1",
+      "source_run": "52545421454"
+    },
+    {
+      "key": "fivebuckbin_com",
+      "name": "Fivebuckbin",
+      "domain": "fivebuckbin.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://fivebuckbin.com/products.json?limit=20&page=1",
+      "source_run": "52545421454"
+    },
+    {
+      "key": "freesonrock_com",
+      "name": "Freesonrock",
+      "domain": "freesonrock.com",
+      "country": null,
+      "currency": "CAD",
+      "catalog_route": "https://freesonrock.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52545421454"
+    },
+    {
+      "key": "kingsroadmerch_co_uk",
+      "name": "Kingsroadmerch",
+      "domain": "kingsroadmerch.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://kingsroadmerch.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52545421454"
+    },
+    {
       "key": "stellarrecordsfl_com",
       "name": "Stellar Records FL",
       "domain": "stellarrecordsfl.com",
@@ -34,7 +70,7 @@
       "domain": "thirdmanrecords.com",
       "country": "US",
       "currency": "USD",
-      "catalog_route": "https://thirdmanrecords.com/products.json?limit=20&page=1",
+      "catalog_route": "https://thirdmanrecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52602145549"
     },
     {
