@@ -6711,6 +6711,466 @@
         "phase": "verification",
         "reason": "Patient Seed QA: FROZEN"
       }
+    },
+    {
+      "key": "musicfarmers_com",
+      "domain": "musicfarmers.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/musicfarmers_com.json",
+      "profile_sha256": "24e9b5049d4ac55984cba94382028e25dc46bab591085b7ff2f8ee6e41e59cfa",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "musiclab_mx",
+      "domain": "musiclab.mx",
+      "platform": "shopify",
+      "profile_path": "collector/generated/musiclab_mx.json",
+      "profile_sha256": "15aec6bbf9db062f077efa9fcd8f39ae5223bc5a3c6790e761027f812e7545b8",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "MXN",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "musicrecordshop_com",
+      "domain": "musicrecordshop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/musicrecordshop_com.json",
+      "profile_sha256": "c58ea2130e10ec193bd91e12a8c9658d9c841c18763207b1914e3849a221ab8d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "mutingthenoise_com",
+      "domain": "mutingthenoise.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/mutingthenoise_com.json",
+      "profile_sha256": "29bc09f9e400ac1b4dfd68727bef3a7f5e1f01aab0753a6723cf7009e26b3a94",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "mygeneration_be",
+      "domain": "mygeneration.be",
+      "platform": "shopify",
+      "profile_path": "collector/generated/mygeneration_be.json",
+      "profile_sha256": "1a7bc36a166c81f40c146675983144abbe8bce2037a3fd2d579b100f9dc3997c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "nakasha_spain_com",
+      "domain": "nakasha-spain.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nakasha_spain_com.json",
+      "profile_sha256": "4442dff7f5fa4e6e88ca29b0b17b2d1ae45dcba0e02a9527e5fc64a8ccb0316f",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "nicepriceboo_com",
+      "domain": "nicepriceboo.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nicepriceboo_com.json",
+      "profile_sha256": "98035b90aee14c663dda134c0d465ad048cd51beb810271da6fb00de2ce689e5",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "nieuwvinyl_nl",
+      "domain": "nieuwvinyl.nl",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nieuwvinyl_nl.json",
+      "profile_sha256": "b908448935a65629c57c74c370971d421f387a3f7a6255d721a3e65da0fddc02",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "nodustrecords_com",
+      "domain": "nodustrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nodustrecords_com.json",
+      "profile_sha256": "4daefcc70ff0cd4e89f6342988a332853fbbd8528718d1650f74e4a3bd945775",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "nothingventuredvinyl_co_uk",
+      "domain": "nothingventuredvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nothingventuredvinyl_co_uk.json",
+      "profile_sha256": "948df41d67586727e346b2e9ea9f2c803046ee6cd0289466344a5311526617b8",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "offthebeatentracks_co_uk",
+      "domain": "offthebeatentracks.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/offthebeatentracks_co_uk.json",
+      "profile_sha256": "483991e6c9bc7ba42634dad178748e37c7b54286ef39c04e43eb75917676cdb3",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "ohjeanrecords_com",
+      "domain": "ohjeanrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/ohjeanrecords_com.json",
+      "profile_sha256": "ae8fc1070a67380f928c958faac32c011506318eaa25b8e84e9fe6f9b5c6ffa4",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "onthejunglefloor_com",
+      "domain": "onthejunglefloor.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/onthejunglefloor_com.json",
+      "profile_sha256": "ba378171791211da60bb60690ad3212f6069bef2b27f6f33f4e2ac19a48c506b",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "INR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "orchardrecords_com",
+      "domain": "orchardrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/orchardrecords_com.json",
+      "profile_sha256": "2239f82bdc9a5369d3d1e371e562d9d584ff901592b65df505861d4fd4d9e4d0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Patient Seed QA: FROZEN",
+      "failure": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
+    },
+    {
+      "key": "outofjointrecords_com",
+      "domain": "outofjointrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/outofjointrecords_com.json",
+      "profile_sha256": "f1dd1308aeb913459cb8e70598c97154cce1bf877b64726a85aed974debed40a",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "ovenuniverse_net",
+      "domain": "ovenuniverse.net",
+      "platform": "shopify",
+      "profile_path": "collector/generated/ovenuniverse_net.json",
+      "profile_sha256": "9fe06528c1e9d7c86f2c4d3bb7738d4a407f6eb082932b11e76ee365097db241",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "palebluedotrecords_com",
+      "domain": "palebluedotrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/palebluedotrecords_com.json",
+      "profile_sha256": "25b37544ab22fc1870fa1a16cfa8c238366f2ba83e13741dd200e06fcb95dce9",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "pandemonium_shop",
+      "domain": "pandemonium.shop",
+      "platform": "shopify",
+      "profile_path": "collector/generated/pandemonium_shop.json",
+      "profile_sha256": "495666f6ad6716aca2e990ad4902c3d284dc1fbe6de3a0ebdaa15611f04363bc",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "paradiserecordsandtradingpost_com",
+      "domain": "paradiserecordsandtradingpost.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/paradiserecordsandtradingpost_com.json",
+      "profile_sha256": "103bdee029527d8a1d39aae22fdc24f7c6e06b8bb9df8a3622af940b2e5f600b",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
+    },
+    {
+      "key": "pdv_com_hr",
+      "domain": "pdv.com.hr",
+      "platform": "shopify",
+      "profile_path": "collector/generated/pdv_com_hr.json",
+      "profile_sha256": "e4738b6c8381ad512a78035e5052b107c19f44c3ae65afe5a0bf119b43262ed0",
+      "qa_status": "FROZEN",
+      "qa_run_id": "47625867375",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
+      "onboarding_run": "52621191621",
+      "last_result": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      },
+      "deferred_at": "2026-12-29T21:49:58.599797+00:00",
+      "reason": "Missing valid EAN or passing price evidence",
+      "failure": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     }
   ],
   "completed": [
@@ -6803,268 +7263,7 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [
-    {
-      "key": "musicfarmers_com",
-      "domain": "musicfarmers.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/musicfarmers_com.json",
-      "profile_sha256": "24e9b5049d4ac55984cba94382028e25dc46bab591085b7ff2f8ee6e41e59cfa",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "musiclab_mx",
-      "domain": "musiclab.mx",
-      "platform": "shopify",
-      "profile_path": "collector/generated/musiclab_mx.json",
-      "profile_sha256": "15aec6bbf9db062f077efa9fcd8f39ae5223bc5a3c6790e761027f812e7545b8",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "MXN",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "musicrecordshop_com",
-      "domain": "musicrecordshop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/musicrecordshop_com.json",
-      "profile_sha256": "c58ea2130e10ec193bd91e12a8c9658d9c841c18763207b1914e3849a221ab8d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "mutingthenoise_com",
-      "domain": "mutingthenoise.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/mutingthenoise_com.json",
-      "profile_sha256": "29bc09f9e400ac1b4dfd68727bef3a7f5e1f01aab0753a6723cf7009e26b3a94",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "mygeneration_be",
-      "domain": "mygeneration.be",
-      "platform": "shopify",
-      "profile_path": "collector/generated/mygeneration_be.json",
-      "profile_sha256": "1a7bc36a166c81f40c146675983144abbe8bce2037a3fd2d579b100f9dc3997c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "nakasha_spain_com",
-      "domain": "nakasha-spain.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nakasha_spain_com.json",
-      "profile_sha256": "4442dff7f5fa4e6e88ca29b0b17b2d1ae45dcba0e02a9527e5fc64a8ccb0316f",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "nicepriceboo_com",
-      "domain": "nicepriceboo.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nicepriceboo_com.json",
-      "profile_sha256": "98035b90aee14c663dda134c0d465ad048cd51beb810271da6fb00de2ce689e5",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "nieuwvinyl_nl",
-      "domain": "nieuwvinyl.nl",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nieuwvinyl_nl.json",
-      "profile_sha256": "b908448935a65629c57c74c370971d421f387a3f7a6255d721a3e65da0fddc02",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "nodustrecords_com",
-      "domain": "nodustrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nodustrecords_com.json",
-      "profile_sha256": "4daefcc70ff0cd4e89f6342988a332853fbbd8528718d1650f74e4a3bd945775",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "nothingventuredvinyl_co_uk",
-      "domain": "nothingventuredvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nothingventuredvinyl_co_uk.json",
-      "profile_sha256": "948df41d67586727e346b2e9ea9f2c803046ee6cd0289466344a5311526617b8",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "offthebeatentracks_co_uk",
-      "domain": "offthebeatentracks.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/offthebeatentracks_co_uk.json",
-      "profile_sha256": "483991e6c9bc7ba42634dad178748e37c7b54286ef39c04e43eb75917676cdb3",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "ohjeanrecords_com",
-      "domain": "ohjeanrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/ohjeanrecords_com.json",
-      "profile_sha256": "ae8fc1070a67380f928c958faac32c011506318eaa25b8e84e9fe6f9b5c6ffa4",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "AUD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "onthejunglefloor_com",
-      "domain": "onthejunglefloor.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/onthejunglefloor_com.json",
-      "profile_sha256": "ba378171791211da60bb60690ad3212f6069bef2b27f6f33f4e2ac19a48c506b",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "INR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "orchardrecords_com",
-      "domain": "orchardrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/orchardrecords_com.json",
-      "profile_sha256": "2239f82bdc9a5369d3d1e371e562d9d584ff901592b65df505861d4fd4d9e4d0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "outofjointrecords_com",
-      "domain": "outofjointrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/outofjointrecords_com.json",
-      "profile_sha256": "f1dd1308aeb913459cb8e70598c97154cce1bf877b64726a85aed974debed40a",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "ovenuniverse_net",
-      "domain": "ovenuniverse.net",
-      "platform": "shopify",
-      "profile_path": "collector/generated/ovenuniverse_net.json",
-      "profile_sha256": "9fe06528c1e9d7c86f2c4d3bb7738d4a407f6eb082932b11e76ee365097db241",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "JPY",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "palebluedotrecords_com",
-      "domain": "palebluedotrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/palebluedotrecords_com.json",
-      "profile_sha256": "25b37544ab22fc1870fa1a16cfa8c238366f2ba83e13741dd200e06fcb95dce9",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "pandemonium_shop",
-      "domain": "pandemonium.shop",
-      "platform": "shopify",
-      "profile_path": "collector/generated/pandemonium_shop.json",
-      "profile_sha256": "495666f6ad6716aca2e990ad4902c3d284dc1fbe6de3a0ebdaa15611f04363bc",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "GBP",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "paradiserecordsandtradingpost_com",
-      "domain": "paradiserecordsandtradingpost.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/paradiserecordsandtradingpost_com.json",
-      "profile_sha256": "103bdee029527d8a1d39aae22fdc24f7c6e06b8bb9df8a3622af940b2e5f600b",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "USD",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    },
-    {
-      "key": "pdv_com_hr",
-      "domain": "pdv.com.hr",
-      "platform": "shopify",
-      "profile_path": "collector/generated/pdv_com_hr.json",
-      "profile_sha256": "e4738b6c8381ad512a78035e5052b107c19f44c3ae65afe5a0bf119b43262ed0",
-      "qa_status": "FROZEN",
-      "qa_run_id": "47625867375",
-      "currency": "EUR",
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "onboarding_run": "52621191621"
-    }
-  ],
+  "in_progress": [],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -9104,141 +9303,241 @@
       "domain": "musicfarmers.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "musiclab.mx",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "musicrecordshop.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "mutingthenoise.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "mygeneration.be",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "nakasha-spain.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "nicepriceboo.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "nieuwvinyl.nl",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "nodustrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "nothingventuredvinyl.co.uk",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "offthebeatentracks.co.uk",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "ohjeanrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "onthejunglefloor.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "orchardrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Patient Seed QA: FROZEN"
+      }
     },
     {
       "domain": "outofjointrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "ovenuniverse.net",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "palebluedotrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "pandemonium.shop",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "paradiserecordsandtradingpost.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     },
     {
       "domain": "pdv.com.hr",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T21:49:56.816521+00:00",
-      "outcome": "reserved",
-      "run": "52621191621"
+      "outcome": "deferred",
+      "run": "52621191621",
+      "completed_at": "2026-12-29T21:49:58.599797+00:00",
+      "evidence": {
+        "phase": "verification",
+        "reason": "Missing valid EAN or passing price evidence"
+      }
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
