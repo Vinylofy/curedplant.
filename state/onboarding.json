@@ -5178,6 +5178,466 @@
         "phase": "price",
         "reason": "Source currency unconfirmed or inconsistent"
       }
+    },
+    {
+      "key": "dbzbooks_com",
+      "domain": "dbzbooks.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dbzbooks_com.json",
+      "profile_sha256": "f0d02ac559f07d9284cbeffe06eaa8cd2f6ee2cebfe93347319da28409c2a7ae",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39203245483",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "erodingwinds_com",
+      "domain": "erodingwinds.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/erodingwinds_com.json",
+      "profile_sha256": "3bc21b709a81d97e17703387eb83f9a20a1fb5bf63cf92c59e64bfedf158fef6",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39203245483",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "factoryrecords_com",
+      "domain": "factoryrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/factoryrecords_com.json",
+      "profile_sha256": "e502267d2e9d194db6e8ff53fdeb45a9d686e3d6a5fec92b97433ab87a7a7062",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39373494403",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "finersounds_com",
+      "domain": "finersounds.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/finersounds_com.json",
+      "profile_sha256": "0e813ae6fba258619da475452d820a18325e0daaac2312b334429d25d7f60693",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39373494403",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "fortherecordnyc_com",
+      "domain": "fortherecordnyc.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/fortherecordnyc_com.json",
+      "profile_sha256": "ca65957e9219ba1c1f4ebddf4d63a5dab270d034b41f4a49c712aaea6f57e8cd",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39373494403",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "getresurrected_com",
+      "domain": "getresurrected.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/getresurrected_com.json",
+      "profile_sha256": "eba540602d2b98ec9c3dfcd22cc8e75f926b6a261123d9222fe8d38f771ab039",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39373494403",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "gryphonswing_com",
+      "domain": "gryphonswing.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/gryphonswing_com.json",
+      "profile_sha256": "8fe64fa925b4e6e80cf03bbb3aae04a531c3d0548c45cb280f3e92519f56e0f1",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40272946607",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "highvoltagevinyl_com",
+      "domain": "highvoltagevinyl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/highvoltagevinyl_com.json",
+      "profile_sha256": "2807ad75db344e793af90ddb51e36288dba954e029258fb21d45b203c4dc41b1",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39373494403",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "latchkeyrecords_com",
+      "domain": "latchkeyrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/latchkeyrecords_com.json",
+      "profile_sha256": "b7c97d6c89786c64502cc6c02d9301f5c46e376795d2ada51f0d2817acf69695",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39548302912",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "lovepeoplerecords_com",
+      "domain": "lovepeoplerecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/lovepeoplerecords_com.json",
+      "profile_sha256": "5796c8eaabe7d02d9d9023284705167cb4e5ce6928216378fa4784eb874d6510",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39548302912",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "lunarecordshop_com",
+      "domain": "lunarecordshop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/lunarecordshop_com.json",
+      "profile_sha256": "eaefe88181361f871c45f06f5dc1dbcab6c56acf60f4e4a6be527d9c4f273b73",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39548302912",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "nhvintagevinyl_com",
+      "domain": "nhvintagevinyl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nhvintagevinyl_com.json",
+      "profile_sha256": "9ddad4318bae33b7841601d2b44307af9e3b8bfd15e022c7eba96d8ea92407ae",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39727047909",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "nxvinyl_com",
+      "domain": "nxvinyl.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/nxvinyl_com.json",
+      "profile_sha256": "529f1bf41dd1dbb42f28f8fbea953987f7d940010514e25fab8e4649d2387640",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39727047909",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "oldrockingchair_com",
+      "domain": "oldrockingchair.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/oldrockingchair_com.json",
+      "profile_sha256": "54707e54544997de87a125c539ae4125aa7bd4319c4c49a69a37474f8b75ae06",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39727047909",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "parasolrecords_com",
+      "domain": "parasolrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/parasolrecords_com.json",
+      "profile_sha256": "f2b567a7c759780af0e9b8cb451433ad3c762548b77db653bc5c8235e7c6b7b4",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39727047909",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "paul_rose_com",
+      "domain": "paul-rose.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/paul_rose_com.json",
+      "profile_sha256": "413b7a0c6f12f1d29a0d5158a9c9b0830e84954040d4cd5ebeeb9a4708795f4a",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39727047909",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "producerpluguni_com",
+      "domain": "producerpluguni.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/producerpluguni_com.json",
+      "profile_sha256": "8f63e9f84133fc656beece696e24887cbbbd8af6341f0e4636f5b8861445ae2f",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39904748109",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "record_stop_com",
+      "domain": "record-stop.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/record_stop_com.json",
+      "profile_sha256": "e9456ba52f23db86a5bd1a1f412738edf2f5610623fbdef1ccc0c3293ab8e44c",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39904748109",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "saintmarierecords_com",
+      "domain": "saintmarierecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/saintmarierecords_com.json",
+      "profile_sha256": "38022246838816140e3d54b96cb0f7e1e9387cb2525e2a24105512bdc228b60a",
+      "qa_status": "APPROVED",
+      "qa_run_id": "39904748109",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
+    },
+    {
+      "key": "soldoutvinylrecords_com",
+      "domain": "soldoutvinylrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/soldoutvinylrecords_com.json",
+      "profile_sha256": "1407d371c86aa9af6e84986f0b815627e24f1c18cdde50459fd00f74893ef144",
+      "qa_status": "APPROVED",
+      "qa_run_id": "40064351096",
+      "currency": null,
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
+      "onboarding_run": "52553079654",
+      "last_result": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      },
+      "deferred_at": "2026-12-29T15:31:14.984277+00:00",
+      "reason": "Source currency unconfirmed or inconsistent",
+      "failure": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     }
   ],
   "completed": [
@@ -5270,268 +5730,7 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [
-    {
-      "key": "dbzbooks_com",
-      "domain": "dbzbooks.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dbzbooks_com.json",
-      "profile_sha256": "f0d02ac559f07d9284cbeffe06eaa8cd2f6ee2cebfe93347319da28409c2a7ae",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39203245483",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "erodingwinds_com",
-      "domain": "erodingwinds.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/erodingwinds_com.json",
-      "profile_sha256": "3bc21b709a81d97e17703387eb83f9a20a1fb5bf63cf92c59e64bfedf158fef6",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39203245483",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "factoryrecords_com",
-      "domain": "factoryrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/factoryrecords_com.json",
-      "profile_sha256": "e502267d2e9d194db6e8ff53fdeb45a9d686e3d6a5fec92b97433ab87a7a7062",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39373494403",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "finersounds_com",
-      "domain": "finersounds.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/finersounds_com.json",
-      "profile_sha256": "0e813ae6fba258619da475452d820a18325e0daaac2312b334429d25d7f60693",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39373494403",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "fortherecordnyc_com",
-      "domain": "fortherecordnyc.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/fortherecordnyc_com.json",
-      "profile_sha256": "ca65957e9219ba1c1f4ebddf4d63a5dab270d034b41f4a49c712aaea6f57e8cd",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39373494403",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "getresurrected_com",
-      "domain": "getresurrected.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/getresurrected_com.json",
-      "profile_sha256": "eba540602d2b98ec9c3dfcd22cc8e75f926b6a261123d9222fe8d38f771ab039",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39373494403",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "gryphonswing_com",
-      "domain": "gryphonswing.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/gryphonswing_com.json",
-      "profile_sha256": "8fe64fa925b4e6e80cf03bbb3aae04a531c3d0548c45cb280f3e92519f56e0f1",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40272946607",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "highvoltagevinyl_com",
-      "domain": "highvoltagevinyl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/highvoltagevinyl_com.json",
-      "profile_sha256": "2807ad75db344e793af90ddb51e36288dba954e029258fb21d45b203c4dc41b1",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39373494403",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "latchkeyrecords_com",
-      "domain": "latchkeyrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/latchkeyrecords_com.json",
-      "profile_sha256": "b7c97d6c89786c64502cc6c02d9301f5c46e376795d2ada51f0d2817acf69695",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39548302912",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "lovepeoplerecords_com",
-      "domain": "lovepeoplerecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/lovepeoplerecords_com.json",
-      "profile_sha256": "5796c8eaabe7d02d9d9023284705167cb4e5ce6928216378fa4784eb874d6510",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39548302912",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "lunarecordshop_com",
-      "domain": "lunarecordshop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/lunarecordshop_com.json",
-      "profile_sha256": "eaefe88181361f871c45f06f5dc1dbcab6c56acf60f4e4a6be527d9c4f273b73",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39548302912",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "nhvintagevinyl_com",
-      "domain": "nhvintagevinyl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nhvintagevinyl_com.json",
-      "profile_sha256": "9ddad4318bae33b7841601d2b44307af9e3b8bfd15e022c7eba96d8ea92407ae",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39727047909",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "nxvinyl_com",
-      "domain": "nxvinyl.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/nxvinyl_com.json",
-      "profile_sha256": "529f1bf41dd1dbb42f28f8fbea953987f7d940010514e25fab8e4649d2387640",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39727047909",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "oldrockingchair_com",
-      "domain": "oldrockingchair.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/oldrockingchair_com.json",
-      "profile_sha256": "54707e54544997de87a125c539ae4125aa7bd4319c4c49a69a37474f8b75ae06",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39727047909",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "parasolrecords_com",
-      "domain": "parasolrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/parasolrecords_com.json",
-      "profile_sha256": "f2b567a7c759780af0e9b8cb451433ad3c762548b77db653bc5c8235e7c6b7b4",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39727047909",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "paul_rose_com",
-      "domain": "paul-rose.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/paul_rose_com.json",
-      "profile_sha256": "413b7a0c6f12f1d29a0d5158a9c9b0830e84954040d4cd5ebeeb9a4708795f4a",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39727047909",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "producerpluguni_com",
-      "domain": "producerpluguni.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/producerpluguni_com.json",
-      "profile_sha256": "8f63e9f84133fc656beece696e24887cbbbd8af6341f0e4636f5b8861445ae2f",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39904748109",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "record_stop_com",
-      "domain": "record-stop.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/record_stop_com.json",
-      "profile_sha256": "e9456ba52f23db86a5bd1a1f412738edf2f5610623fbdef1ccc0c3293ab8e44c",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39904748109",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "saintmarierecords_com",
-      "domain": "saintmarierecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/saintmarierecords_com.json",
-      "profile_sha256": "38022246838816140e3d54b96cb0f7e1e9387cb2525e2a24105512bdc228b60a",
-      "qa_status": "APPROVED",
-      "qa_run_id": "39904748109",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    },
-    {
-      "key": "soldoutvinylrecords_com",
-      "domain": "soldoutvinylrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/soldoutvinylrecords_com.json",
-      "profile_sha256": "1407d371c86aa9af6e84986f0b815627e24f1c18cdde50459fd00f74893ef144",
-      "qa_status": "APPROVED",
-      "qa_run_id": "40064351096",
-      "currency": null,
-      "day": "2026-12-29",
-      "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "onboarding_run": "52553079654"
-    }
-  ],
+  "in_progress": [],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -5825,141 +6024,241 @@
       "domain": "dbzbooks.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "erodingwinds.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "factoryrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "finersounds.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "fortherecordnyc.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "getresurrected.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "gryphonswing.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "highvoltagevinyl.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "latchkeyrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "lovepeoplerecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "lunarecordshop.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "nhvintagevinyl.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "nxvinyl.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "oldrockingchair.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "parasolrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "paul-rose.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "producerpluguni.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "record-stop.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "saintmarierecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     },
     {
       "domain": "soldoutvinylrecords.com",
       "day": "2026-12-29",
       "reserved_at": "2026-12-29T15:31:13.095213+00:00",
-      "outcome": "reserved",
-      "run": "52553079654"
+      "outcome": "deferred",
+      "run": "52553079654",
+      "completed_at": "2026-12-29T15:31:14.984277+00:00",
+      "evidence": {
+        "phase": "price",
+        "reason": "Source currency unconfirmed or inconsistent"
+      }
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
