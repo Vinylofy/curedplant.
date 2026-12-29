@@ -31,10 +31,11 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
         # Do not let old awaiting entries consume every run. Revisit an active
         # shop only when its new result is unverified (so it can be removed),
         # or revisit a confirmed entry only when its onboarding run changed.
-        needs_sync = current is None or (
-            not confirmed and current is not None
-        ) or (
-            confirmed and current.get("source_run") != entry.get("onboarding_run")
+        needs_sync = (
+            (current is None and confirmed)
+            or (current is not None and not confirmed)
+            or (confirmed and current is not None
+                and current.get("source_run") != entry.get("onboarding_run"))
         )
         if needs_sync:
             candidates.append(entry)
