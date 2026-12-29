@@ -24,7 +24,11 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
         result = entry.get("last_result") or {}
         route = result.get("route")
         currency = result.get("currency") or entry.get("currency")
-        if not route or not currency:
+        shipping = result.get("shipping") or {}
+        if not route or not currency or shipping.get("status") != "confirmed":
+            # Keep unverified shops out of the active registry. They remain in
+            # the ledger and can be re-promoted after shipping requalification.
+            shops.pop(entry["key"], None)
             pending_shipping += 1
             continue
         current = shops.get(entry["key"])
