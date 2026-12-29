@@ -2,7 +2,7 @@
   "schema_version": 1,
   "patientseed_build_commit": "183ae35076b4a79aad1a73d0dc782f5d0ba51669",
   "patientseed_quality_commit": "e04e0b7d89185384777d4695e02fff35bd0efabe",
-  "attempts_per_day": 20,
+  "attempts_per_day": 100,
   "pending": [
     {
       "key": "dbzbooks_com",
