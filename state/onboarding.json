@@ -5,206 +5,6 @@
   "attempts_per_day": 100,
   "pending": [
     {
-      "key": "cellar_records_com",
-      "domain": "cellar-records.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cellar_records_com.json",
-      "profile_sha256": "dbfacb5fef2c28e922859f0b9f366b7b68c19f838c45b7716b60334ee8611352",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "JPY"
-    },
-    {
-      "key": "citynoiserecords_com",
-      "domain": "citynoiserecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/citynoiserecords_com.json",
-      "profile_sha256": "027d471d26733894110305d4770d955843e8b65c3d9525d54f402c45df35d6bd",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "USD"
-    },
-    {
-      "key": "compactmusic_ca",
-      "domain": "compactmusic.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/compactmusic_ca.json",
-      "profile_sha256": "5c9683e01ce379c792f7081dc2b5cbb5065c69a9572f010c8d47f0bd957d5664",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD"
-    },
-    {
-      "key": "crashrecords_co_uk",
-      "domain": "crashrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/crashrecords_co_uk.json",
-      "profile_sha256": "a66de2801d94b99b4304160653cd519a9ce0037f1f5ae29785e93475533a5857",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "cruiserecords_de",
-      "domain": "cruiserecords.de",
-      "platform": "shopify",
-      "profile_path": "collector/generated/cruiserecords_de.json",
-      "profile_sha256": "5a9ca2d3640f163765d442024966767089640005a91d798a9f095e367e822e3d",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "daddyrichrecords_com",
-      "domain": "daddyrichrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/daddyrichrecords_com.json",
-      "profile_sha256": "b0c21a91860a6c8afbbc0f3e87e1bf9296c960f7e3ce1b1f8579dd8cab2cfbbd",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "dalesmusicstore_com",
-      "domain": "dalesmusicstore.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dalesmusicstore_com.json",
-      "profile_sha256": "5a7e4e93fb8e07cb4754d780985527dbd9764e68b56a8dbff6560cc56aa8b4bc",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46089824251",
-      "currency": "GBP"
-    },
-    {
-      "key": "davids_music_co_uk",
-      "domain": "davids-music.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/davids_music_co_uk.json",
-      "profile_sha256": "340c9b968bec5a11b5a2ae3ecea9e3cef0c4548c724a4d98427fe10f4295825f",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "deadairvinyl_co_uk",
-      "domain": "deadairvinyl.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/deadairvinyl_co_uk.json",
-      "profile_sha256": "47848856daa378106f5c5696accd3349fcd6748ac85cb642dd1ab24e3c09a4df",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "deserthighways_com",
-      "domain": "deserthighways.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/deserthighways_com.json",
-      "profile_sha256": "8b866d84571c65afe45fe8391654aa51dd33656d73332c1c7b409c44119bb4e1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "devildogdistro_com",
-      "domain": "devildogdistro.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/devildogdistro_com.json",
-      "profile_sha256": "ee2ce3e5f4a788029e13474b39fb3a26cc185e267c4d83b1e12aaf93b19cfa34",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "diginrecords_com",
-      "domain": "diginrecords.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/diginrecords_com.json",
-      "profile_sha256": "62c8d22290e72a75bd65f8a68bcd7c40527de0d1fa52eadc2c3cfca213424181",
-      "qa_status": "FROZEN",
-      "qa_run_id": "40240002837",
-      "currency": "GBP"
-    },
-    {
-      "key": "discossupersonicsantander_com",
-      "domain": "discossupersonicsantander.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/discossupersonicsantander_com.json",
-      "profile_sha256": "283cd147f136f438ac6b14ff1258d7631056e8354d2c327c2d325ce8d1a720ba",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "djungelochjazz_se",
-      "domain": "djungelochjazz.se",
-      "platform": "shopify",
-      "profile_path": "collector/generated/djungelochjazz_se.json",
-      "profile_sha256": "d72f5330b51ea61a5fabd0e6a4ff4be27d3b5f9ee30f10c92376ae49f8d2c3a2",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "SEK"
-    },
-    {
-      "key": "dreamstreetrecords_co_uk",
-      "domain": "dreamstreetrecords.co.uk",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dreamstreetrecords_co_uk.json",
-      "profile_sha256": "e55d033adc2e51b1c081ad86ede793112eb448f1155aa4f0f051bb596614fc18",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "GBP"
-    },
-    {
-      "key": "dutchvinyl_com_au",
-      "domain": "dutchvinyl.com.au",
-      "platform": "shopify",
-      "profile_path": "collector/generated/dutchvinyl_com_au.json",
-      "profile_sha256": "065b6fa2a074d22492f885a7ad3672c32068483f8fba78cd84380da5bae7e816",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "AUD"
-    },
-    {
-      "key": "earcave_com",
-      "domain": "earcave.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/earcave_com.json",
-      "profile_sha256": "4907d94622f2b6794117a44bd83850ae72448c49e260a0bfba44bf5be2b93ca1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "USD"
-    },
-    {
-      "key": "elmuelle1931_com",
-      "domain": "elmuelle1931.com",
-      "platform": "shopify",
-      "profile_path": "collector/generated/elmuelle1931_com.json",
-      "profile_sha256": "6466294c1590351623a340cc384918bf38a863ef294fd488755ea067242bcac1",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "empirestore_gr",
-      "domain": "empirestore.gr",
-      "platform": "shopify",
-      "profile_path": "collector/generated/empirestore_gr.json",
-      "profile_sha256": "32d0e61617155881c570098fb4f249aa32f288633489993b0063ff78c3794b8c",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "EUR"
-    },
-    {
-      "key": "encorerecords_ca",
-      "domain": "encorerecords.ca",
-      "platform": "shopify",
-      "profile_path": "collector/generated/encorerecords_ca.json",
-      "profile_sha256": "d072e7e5fb0e2ff0f9772c9dbf7cfc7e6d1a291e87a129c68310e4d64ad03230",
-      "qa_status": "FROZEN",
-      "qa_run_id": "46208518907",
-      "currency": "CAD"
-    },
-    {
       "key": "endlessmediacorporation_com",
       "domain": "endlessmediacorporation.com",
       "platform": "shopify",
@@ -5867,7 +5667,268 @@
       "outcome": "already_present"
     }
   ],
-  "in_progress": [],
+  "in_progress": [
+    {
+      "key": "cellar_records_com",
+      "domain": "cellar-records.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cellar_records_com.json",
+      "profile_sha256": "dbfacb5fef2c28e922859f0b9f366b7b68c19f838c45b7716b60334ee8611352",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "JPY",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "citynoiserecords_com",
+      "domain": "citynoiserecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/citynoiserecords_com.json",
+      "profile_sha256": "027d471d26733894110305d4770d955843e8b65c3d9525d54f402c45df35d6bd",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "compactmusic_ca",
+      "domain": "compactmusic.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/compactmusic_ca.json",
+      "profile_sha256": "5c9683e01ce379c792f7081dc2b5cbb5065c69a9572f010c8d47f0bd957d5664",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "crashrecords_co_uk",
+      "domain": "crashrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/crashrecords_co_uk.json",
+      "profile_sha256": "a66de2801d94b99b4304160653cd519a9ce0037f1f5ae29785e93475533a5857",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "cruiserecords_de",
+      "domain": "cruiserecords.de",
+      "platform": "shopify",
+      "profile_path": "collector/generated/cruiserecords_de.json",
+      "profile_sha256": "5a9ca2d3640f163765d442024966767089640005a91d798a9f095e367e822e3d",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "daddyrichrecords_com",
+      "domain": "daddyrichrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/daddyrichrecords_com.json",
+      "profile_sha256": "b0c21a91860a6c8afbbc0f3e87e1bf9296c960f7e3ce1b1f8579dd8cab2cfbbd",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "dalesmusicstore_com",
+      "domain": "dalesmusicstore.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dalesmusicstore_com.json",
+      "profile_sha256": "5a7e4e93fb8e07cb4754d780985527dbd9764e68b56a8dbff6560cc56aa8b4bc",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46089824251",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "davids_music_co_uk",
+      "domain": "davids-music.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/davids_music_co_uk.json",
+      "profile_sha256": "340c9b968bec5a11b5a2ae3ecea9e3cef0c4548c724a4d98427fe10f4295825f",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "deadairvinyl_co_uk",
+      "domain": "deadairvinyl.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/deadairvinyl_co_uk.json",
+      "profile_sha256": "47848856daa378106f5c5696accd3349fcd6748ac85cb642dd1ab24e3c09a4df",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "deserthighways_com",
+      "domain": "deserthighways.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/deserthighways_com.json",
+      "profile_sha256": "8b866d84571c65afe45fe8391654aa51dd33656d73332c1c7b409c44119bb4e1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "devildogdistro_com",
+      "domain": "devildogdistro.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/devildogdistro_com.json",
+      "profile_sha256": "ee2ce3e5f4a788029e13474b39fb3a26cc185e267c4d83b1e12aaf93b19cfa34",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "diginrecords_com",
+      "domain": "diginrecords.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/diginrecords_com.json",
+      "profile_sha256": "62c8d22290e72a75bd65f8a68bcd7c40527de0d1fa52eadc2c3cfca213424181",
+      "qa_status": "FROZEN",
+      "qa_run_id": "40240002837",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "discossupersonicsantander_com",
+      "domain": "discossupersonicsantander.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/discossupersonicsantander_com.json",
+      "profile_sha256": "283cd147f136f438ac6b14ff1258d7631056e8354d2c327c2d325ce8d1a720ba",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "djungelochjazz_se",
+      "domain": "djungelochjazz.se",
+      "platform": "shopify",
+      "profile_path": "collector/generated/djungelochjazz_se.json",
+      "profile_sha256": "d72f5330b51ea61a5fabd0e6a4ff4be27d3b5f9ee30f10c92376ae49f8d2c3a2",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "SEK",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "dreamstreetrecords_co_uk",
+      "domain": "dreamstreetrecords.co.uk",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dreamstreetrecords_co_uk.json",
+      "profile_sha256": "e55d033adc2e51b1c081ad86ede793112eb448f1155aa4f0f051bb596614fc18",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "GBP",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "dutchvinyl_com_au",
+      "domain": "dutchvinyl.com.au",
+      "platform": "shopify",
+      "profile_path": "collector/generated/dutchvinyl_com_au.json",
+      "profile_sha256": "065b6fa2a074d22492f885a7ad3672c32068483f8fba78cd84380da5bae7e816",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "AUD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "earcave_com",
+      "domain": "earcave.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/earcave_com.json",
+      "profile_sha256": "4907d94622f2b6794117a44bd83850ae72448c49e260a0bfba44bf5be2b93ca1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "USD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "elmuelle1931_com",
+      "domain": "elmuelle1931.com",
+      "platform": "shopify",
+      "profile_path": "collector/generated/elmuelle1931_com.json",
+      "profile_sha256": "6466294c1590351623a340cc384918bf38a863ef294fd488755ea067242bcac1",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "empirestore_gr",
+      "domain": "empirestore.gr",
+      "platform": "shopify",
+      "profile_path": "collector/generated/empirestore_gr.json",
+      "profile_sha256": "32d0e61617155881c570098fb4f249aa32f288633489993b0063ff78c3794b8c",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "EUR",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    },
+    {
+      "key": "encorerecords_ca",
+      "domain": "encorerecords.ca",
+      "platform": "shopify",
+      "profile_path": "collector/generated/encorerecords_ca.json",
+      "profile_sha256": "d072e7e5fb0e2ff0f9772c9dbf7cfc7e6d1a291e87a129c68310e4d64ad03230",
+      "qa_status": "FROZEN",
+      "qa_run_id": "46208518907",
+      "currency": "CAD",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "onboarding_run": "52610593464"
+    }
+  ],
   "attempts": [
     {
       "domain": "goldsoundz.it",
@@ -6942,6 +7003,146 @@
         "phase": "verification",
         "reason": "Patient Seed QA: FROZEN"
       }
+    },
+    {
+      "domain": "cellar-records.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "citynoiserecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "compactmusic.ca",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "crashrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "cruiserecords.de",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "daddyrichrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "dalesmusicstore.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "davids-music.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "deadairvinyl.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "deserthighways.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "devildogdistro.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "diginrecords.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "discossupersonicsantander.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "djungelochjazz.se",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "dreamstreetrecords.co.uk",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "dutchvinyl.com.au",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "earcave.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "elmuelle1931.com",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "empirestore.gr",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
+    },
+    {
+      "domain": "encorerecords.ca",
+      "day": "2026-12-29",
+      "reserved_at": "2026-12-29T20:47:58.299049+00:00",
+      "outcome": "reserved",
+      "run": "52610593464"
     }
   ],
   "profile_hash_algorithm": "sha256_of_pinned_git_blob_bytes",
