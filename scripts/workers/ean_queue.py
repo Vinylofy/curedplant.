@@ -203,9 +203,10 @@ class EanQueue:
             # CanonicalRecord field in this metadata-only call.
             if ean and artist and title:
                 record = CanonicalRecord(source_row_number=0,
-                    shop_name={"basvinyl": "Bas Vinyl", "velveteindhoven": "Velvet Eindhoven",
+                    shop_name={"goldsoundz": "Gold Soundz Dischi", "basvinyl": "Bas Vinyl", "velveteindhoven": "Velvet Eindhoven",
                                "velvetbreda": "Velvet Breda", "velvetdonner": "Velvet Donner"}.get(shop, shop),
-                    shop_domain=result["domain"], shop_country="NL", ean=ean, artist=artist, title=title,
+                    shop_domain=result["domain"], shop_country="IT" if shop == "goldsoundz" else "NL",
+                    ean=ean, artist=artist, title=title,
                     format_label=data.get("format") or data.get("carrier"), cover_url=result.get("image_url"),
                     product_url=row["source_url"], price=0.0, currency=data.get("currency") or "EUR",
                     availability="unknown", captured_at=datetime.now(timezone.utc), product_handle=None,

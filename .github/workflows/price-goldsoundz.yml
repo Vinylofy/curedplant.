@@ -1,0 +1,37 @@
+name: "Curedplant | Price | Gold Soundz"
+run-name: "Price | Gold Soundz | ${{ github.event_name == 'schedule' && 'scheduled write' || (inputs.write && 'write=true' || 'write=false') }}"
+
+on:
+  schedule:
+    - cron: "14 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "0 = complete bounded catalogue; positive = pilot pages"
+        required: true
+        default: "1"
+        type: string
+      write:
+        description: "Write only after the source and importer pilot have passed"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: curedplant-goldsoundz-source
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    # A missing repository variable keeps the scheduled writer dormant.
+    if: github.event_name != 'schedule' || vars.GOLDSOUNDZ_ENABLED == 'true'
+    uses: ./.github/workflows/_catalog-price-worker.yml
+    with:
+      worker: goldsoundz
+      limit: ${{ github.event_name == 'schedule' && '0' || inputs.limit }}
+      write: ${{ github.event_name == 'schedule' || inputs.write }}
+    secrets: inherit
