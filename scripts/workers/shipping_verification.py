@@ -59,7 +59,7 @@ def candidate_links(home_url: str, homepage: bytes) -> list[str]:
     ):
         if re.search(r"shipping|delivery|postage|freight", re.sub(r"<[^>]+>", " ", label), re.I):
             links.append(href)
-    preferred = []
+    preferred = [home_url]
     for link in links:
         url = urljoin(home_url, html.unescape(link))
         if urlsplit(url).scheme != "https" or urlsplit(url).netloc != urlsplit(home_url).netloc:
