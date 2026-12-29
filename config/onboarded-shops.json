@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "shops": [
+    {
+      "key": "stellarrecordsfl_com",
+      "name": "Stellar Records FL",
+      "domain": "stellarrecordsfl.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://stellarrecordsfl.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "thevinylgrooverecords_com",
+      "name": "The Vinyl Groove Records",
+      "domain": "thevinylgrooverecords.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://thevinylgrooverecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "thevinyluniverse_com",
+      "name": "The Vinyl Universe",
+      "domain": "thevinyluniverse.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://thevinyluniverse.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "thirdmanrecords_com",
+      "name": "Third Man Records",
+      "domain": "thirdmanrecords.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://thirdmanrecords.com/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "toadhallonline_com",
+      "name": "Toad Hall Online",
+      "domain": "toadhallonline.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://toadhallonline.com/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "vinylfrontierrecords_com",
+      "name": "Vinyl Frontier Records",
+      "domain": "vinylfrontierrecords.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://vinylfrontierrecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "vinylrevivalrecordstore_com",
+      "name": "Vinyl Revival Record Store",
+      "domain": "vinylrevivalrecordstore.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://vinylrevivalrecordstore.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "vinyltapguitarsrecords_com",
+      "name": "Vinyl Tap Guitars & Records",
+      "domain": "vinyltapguitarsrecords.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://vinyltapguitarsrecords.com/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    },
+    {
+      "key": "yourvinylshop_com",
+      "name": "Your Vinyl Shop",
+      "domain": "yourvinylshop.com",
+      "country": "US",
+      "currency": "USD",
+      "catalog_route": "https://yourvinylshop.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52602145549"
+    }
+  ]
+}

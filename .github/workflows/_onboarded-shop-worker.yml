@@ -1,0 +1,65 @@
+name: Curedplant onboarded Shopify worker (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      shop:
+        required: true
+        type: string
+      mode:
+        required: false
+        default: price
+        type: string
+      limit:
+        required: false
+        default: "100"
+        type: string
+      write:
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      DATABASE_URL:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ inputs.shop }} | ${{ inputs.mode }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: curedplant-onboarded-${{ inputs.shop }}-${{ inputs.mode }}
+      cancel-in-progress: false
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install scraper dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run Cured Plant-owned onboarded scraper
+        run: |
+          set -euo pipefail
+          args=(--shop "${{ inputs.shop }}" --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}")
+          if [ "${{ inputs.write }}" = "true" ]; then
+            if [ -z "${DATABASE_URL:-}" ]; then
+              echo "DATABASE_URL is required for a write run"
+              exit 1
+            fi
+            args+=(--write)
+          fi
+          python -u -m scripts.workers.onboarded_shop "${args[@]}"
+      - name: Upload onboarded-shop evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onboarded-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}
+          path: output/onboarded/
+          if-no-files-found: ignore
+          retention-days: 14
