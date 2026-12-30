@@ -1,6 +1,16 @@
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
-from scripts.workers.onboarded_shop import is_new_vinyl, variant_barcode, first_price, mapper
+from scripts.workers.onboarded_shop import (
+    CATALOG_PAGE_SIZE,
+    catalogue_rows,
+    catalog_page_url,
+    first_price,
+    is_new_vinyl,
+    mapper,
+    variant_barcode,
+)
 from scripts.importers.common import ImportConfig
 
 
@@ -29,6 +39,55 @@ class OnboardedShopTests(unittest.TestCase):
         }, 2)
         self.assertIsNone(reason)
         self.assertEqual(record.artist, "Artist")
+
+    def test_catalog_route_replaces_configured_pagination(self):
+        self.assertEqual(
+            catalog_page_url("https://demo.com/products.json?limit=20&page=1&foo=bar", 3),
+            "https://demo.com/products.json?foo=bar&limit=250&page=3",
+        )
+
+    def test_catalogue_scans_next_page_for_usable_ean(self):
+        shop = {"domain": "demo.com", "currency": "USD",
+                "catalog_route": "https://demo.com/products.json?limit=20&page=1"}
+
+        class FakeSource:
+            origin = "https://demo.com"
+
+            def __init__(self):
+                self.rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+                self.pages = []
+
+            def get(self, url, **_):
+                return b'Shopify.currency = {"active":"USD"}'
+
+            def json(self, url):
+                page = int(parse_qs(urlsplit(url).query)["page"][0])
+                self.pages.append(url)
+                if page == 1:
+                    # A full page of excluded products must not make the worker
+                    # conclude that the catalog itself ended.
+                    return {"products": [
+                        {"id": i, "handle": f"cd-{i}", "title": "Album CD",
+                         "product_type": "CD", "variants": [{"id": i, "barcode": str(i), "price": "10"}]}
+                        for i in range(CATALOG_PAGE_SIZE)
+                    ]}
+                if page == 2:
+                    return {"products": [{
+                        "id": 999, "handle": "album", "title": "Artist - Album Vinyl",
+                        "product_type": "Vinyl LP", "variants": [{
+                            "id": 999, "barcode": "8719262044807", "price": "27.99",
+                            "available": True,
+                        }],
+                    }]}
+                return {"products": []}
+
+        with patch("scripts.workers.onboarded_shop.verify_shipping",
+                   return_value={"status": "confirmed", "destinations": {}}):
+            rows, _, scan = catalogue_rows(shop, FakeSource(), "ean", 0, 1)
+
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["ean"], "08719262044807")
+        self.assertEqual(scan["pages_scanned"], 2)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib import error, request, robotparser
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import psycopg
 
@@ -32,6 +32,8 @@ from scripts.workers.shipping_verification import verify_shipping
 
 AGENT = "CuredPlant-Catalog/1.0 (+https://www.vinylofy.com)"
 CAP = 2_000_000
+CATALOG_PAGE_SIZE = 250
+MAX_CATALOG_PAGES = 200
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "onboarded-shops.json"
 FIELDS = (
     "product_id", "handle", "variant_id", "product_url", "ean", "artist", "title",
@@ -134,7 +136,17 @@ def variant_barcode(variant: dict) -> str | None:
     return None
 
 
-def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int) -> tuple[list[dict], dict]:
+def catalog_page_url(route: str, page: int, page_size: int = CATALOG_PAGE_SIZE) -> str:
+    """Return a bounded Shopify catalog page without trusting config pagination."""
+    parts = urlsplit(route)
+    query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
+             if key not in {"limit", "page"}]
+    query.extend((("limit", str(page_size)), ("page", str(page))))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+
+
+def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
+                   row_limit: int) -> tuple[list[dict], dict, dict]:
     homepage = source.get(source.origin + "/")
     homepage_currency = extract_currency(homepage)
     if homepage_currency != shop["currency"]:
@@ -143,63 +155,95 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int) -> 
                                can_fetch=lambda url: source.rules.can_fetch(AGENT, url))
     if shipping["status"] != "confirmed":
         raise SourceBlocked("no explicit public shipping destination found")
-    payload = source.json(shop["catalog_route"])
-    products = payload.get("products")
-    if not isinstance(products, list):
-        raise SourceBlocked("catalog response has no products list")
     detail_fetched = 0
     rows: list[dict] = []
+    seen_variants: set[tuple[str, str]] = set()
+    seen_eans: set[str] = set()
+    pages_scanned = 0
+    products_seen = 0
+    variants_seen = 0
     observed = datetime.now(timezone.utc).isoformat()
-    for product in products:
-        if not isinstance(product, dict):
-            continue
-        handle = normalize_text(product.get("handle"))
-        variants = product.get("variants")
-        if not handle or not isinstance(variants, list):
-            continue
-        for variant in variants:
-            if not isinstance(variant, dict) or not is_new_vinyl(product, variant):
+    for page in range(1, MAX_CATALOG_PAGES + 1):
+        payload = source.json(catalog_page_url(shop["catalog_route"], page))
+        products = payload.get("products")
+        if not isinstance(products, list):
+            raise SourceBlocked("catalog response has no products list")
+        pages_scanned += 1
+        products_seen += len(products)
+        if not products:
+            break
+        for product in products:
+            if not isinstance(product, dict):
                 continue
-            barcode = variant_barcode(variant)
-            if not barcode and detail_fetched < detail_limit:
-                detail_fetched += 1
-                try:
-                    detail = source.json(f"{source.origin}/products/{handle}.js")
-                    for candidate in detail.get("variants", []):
-                        if str(candidate.get("id")) == str(variant.get("id")):
-                            barcode = variant_barcode(candidate)
-                            break
-                except SourceBlocked:
-                    # A blocked detail endpoint must not turn a good listing into
-                    # an endless retry loop; the row is rejected by the importer.
-                    pass
-            # Shopify's vendor is often the label, not the artist. Prefer an
-            # explicit artist field or a title split; use vendor only when the
-            # source gives us no artist/title split at all.
-            artist, title = infer_artist_title(product.get("artist"), product.get("title"))
-            if not artist:
-                artist, title = infer_artist_title(product.get("vendor"), title)
-            price = first_price(variant)
-            if not title or price is None:
+            handle = normalize_text(product.get("handle"))
+            variants = product.get("variants")
+            if not handle or not isinstance(variants, list):
                 continue
-            image = product.get("images")
-            image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
-            rows.append({
-                "product_id": product.get("id"),
-                "handle": handle,
-                "variant_id": variant.get("id"),
-                "product_url": f"{source.origin}/products/{handle}",
-                "ean": barcode or "",
-                "artist": artist,
-                "title": title,
-                "price": price,
-                "currency": shop["currency"],
-                "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
-                "format": product.get("product_type") or variant.get("title") or "LP",
-                "image_url": image_url,
-                "scraped_at": observed,
-            })
-    return rows, shipping
+            for variant in variants:
+                if not isinstance(variant, dict):
+                    continue
+                variants_seen += 1
+                variant_key = (str(product.get("id") or handle), str(variant.get("id") or ""))
+                if variant_key in seen_variants:
+                    continue
+                seen_variants.add(variant_key)
+                if not is_new_vinyl(product, variant):
+                    continue
+                barcode = variant_barcode(variant)
+                if not barcode and detail_fetched < detail_limit:
+                    detail_fetched += 1
+                    try:
+                        detail = source.json(f"{source.origin}/products/{handle}.js")
+                        for candidate in detail.get("variants", []):
+                            if str(candidate.get("id")) == str(variant.get("id")):
+                                barcode = variant_barcode(candidate)
+                                break
+                    except SourceBlocked:
+                        # A blocked detail endpoint must not turn a good listing into
+                        # an endless retry loop; the row is rejected by the importer.
+                        pass
+                # The import contract requires a usable EAN.  Do not count a
+                # visually valid listing toward the requested limit when it cannot
+                # be written, and keep scanning later catalog pages for usable rows.
+                if not barcode or barcode in seen_eans:
+                    continue
+                # Shopify's vendor is often the label, not the artist. Prefer an
+                # explicit artist field or a title split; use vendor only when the
+                # source gives us no artist/title split at all.
+                artist, title = infer_artist_title(product.get("artist"), product.get("title"))
+                if not artist:
+                    artist, title = infer_artist_title(product.get("vendor"), title)
+                price = first_price(variant)
+                if not title or price is None:
+                    continue
+                image = product.get("images")
+                image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
+                seen_eans.add(barcode)
+                rows.append({
+                    "product_id": product.get("id"),
+                    "handle": handle,
+                    "variant_id": variant.get("id"),
+                    "product_url": f"{source.origin}/products/{handle}",
+                    "ean": barcode,
+                    "artist": artist,
+                    "title": title,
+                    "price": price,
+                    "currency": shop["currency"],
+                    "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
+                    "format": product.get("product_type") or variant.get("title") or "LP",
+                    "image_url": image_url,
+                    "scraped_at": observed,
+                })
+                if len(rows) >= row_limit:
+                    break
+            if len(rows) >= row_limit:
+                break
+        if len(rows) >= row_limit or len(products) < CATALOG_PAGE_SIZE:
+            break
+    scan = {"pages_scanned": pages_scanned, "products_seen": products_seen,
+            "variants_seen": variants_seen, "rows_returned": len(rows),
+            "detail_pages_fetched": detail_fetched}
+    return rows, shipping, scan
 
 
 def mapper(config: ImportConfig):
@@ -284,7 +328,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     csv_path = args.output / f"{args.shop}-{args.mode}.csv"
     try:
-        rows, shipping = catalogue_rows(shop, Source(shop), args.mode, args.detail_limit)
+        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, args.detail_limit, args.limit)
     except SourceBlocked as exc:
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc
@@ -295,7 +339,7 @@ def main() -> None:
         writer.writerows(rows)
     summary = {"shop": shop["key"], "domain": shop["domain"], "mode": args.mode,
                "rows": len(rows), "rows_with_ean": sum(bool(row["ean"]) for row in rows),
-               "write": args.write, "csv": str(csv_path), "shipping": shipping}
+               "write": args.write, "csv": str(csv_path), "shipping": shipping, "scan": scan}
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if args.write:
