@@ -28,7 +28,7 @@ jobs:
             echo "send=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Send daily Actions digest
-        if: steps.window.outputs.send == 'true'
+        if: steps.window.outputs.send == 'true' && secrets.SMTP_HOST != '' && secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -37,3 +37,6 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           REPORT_TO: edwindejager@gmail.com
         run: python -u scripts/ops/render_actions_digest.py
+      - name: Report missing SMTP configuration
+        if: steps.window.outputs.send == 'true' && (secrets.SMTP_HOST == '' || secrets.SMTP_USERNAME == '' || secrets.SMTP_PASSWORD == '')
+        run: echo "SMTP secrets are not configured; no digest email was sent."
