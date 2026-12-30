@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "shop": "rubadub_co_uk",
+  "cursor": {
+    "page": 1,
+    "seed": 0
+  },
+  "budget_limit": 250,
+  "budget": {
+    "date": "2026-12-30",
+    "reserved": 250
+  }
+}
