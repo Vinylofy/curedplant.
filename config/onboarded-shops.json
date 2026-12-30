@@ -68,7 +68,7 @@
       "key": "rarekindrecords_co_uk",
       "name": "Rarekindrecords",
       "domain": "rarekindrecords.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rarekindrecords.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -77,7 +77,7 @@
       "key": "rarerecord_co_uk",
       "name": "Rarerecord",
       "domain": "rarerecord.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rarerecord.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -86,7 +86,7 @@
       "key": "reallygood_jp",
       "name": "Reallygood",
       "domain": "reallygood.jp",
-      "country": null,
+      "country": "JP",
       "currency": "JPY",
       "catalog_route": "https://reallygood.jp/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -95,7 +95,7 @@
       "key": "recordcorner_co_uk",
       "name": "Recordcorner",
       "domain": "recordcorner.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://recordcorner.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -104,7 +104,7 @@
       "key": "recordrevivals_co_uk",
       "name": "Recordrevivals",
       "domain": "recordrevivals.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://recordrevivals.co.uk/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -122,7 +122,7 @@
       "key": "recordstore_co_uk",
       "name": "Recordstore",
       "domain": "recordstore.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://recordstore.co.uk/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -131,7 +131,7 @@
       "key": "recordvault_co_uk",
       "name": "Recordvault",
       "domain": "recordvault.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://recordvault.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -140,7 +140,7 @@
       "key": "recycle_vinyl_co_uk",
       "name": "Recycle Vinyl",
       "domain": "recycle-vinyl.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://recycle-vinyl.co.uk/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -149,7 +149,7 @@
       "key": "redcat_ca",
       "name": "Redcat",
       "domain": "redcat.ca",
-      "country": null,
+      "country": "CA",
       "currency": "CAD",
       "catalog_route": "https://redcat.ca/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -158,7 +158,7 @@
       "key": "redeye_com_au",
       "name": "Redeye",
       "domain": "redeye.com.au",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://redeye.com.au/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -167,7 +167,7 @@
       "key": "redhouserecords_co_uk",
       "name": "Redhouserecords",
       "domain": "redhouserecords.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://redhouserecords.co.uk/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -185,7 +185,7 @@
       "key": "released_co_uk",
       "name": "Released",
       "domain": "released.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://released.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -203,7 +203,7 @@
       "key": "revolutionrecords_uk",
       "name": "Revolutionrecords.Uk",
       "domain": "revolutionrecords.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://revolutionrecords.uk/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -230,7 +230,7 @@
       "key": "rockaway_com_au",
       "name": "Rockaway",
       "domain": "rockaway.com.au",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://rockaway.com.au/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -252,6 +252,60 @@
       "currency": "USD",
       "catalog_route": "https://rockshoprecordstores.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
+    },
+    {
+      "key": "rockthistownrecords_com",
+      "name": "Rockthistownrecords",
+      "domain": "rockthistownrecords.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://rockthistownrecords.com/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "rokerrecords_co_uk",
+      "name": "Rokerrecords",
+      "domain": "rokerrecords.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://rokerrecords.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "roundandroundrecords_com",
+      "name": "Roundandroundrecords",
+      "domain": "roundandroundrecords.com",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://roundandroundrecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "rpmmusiconline_com",
+      "name": "Rpmmusiconline",
+      "domain": "rpmmusiconline.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://rpmmusiconline.com/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "rubadub_co_uk",
+      "name": "Rubadub",
+      "domain": "rubadub.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://rubadub.co.uk/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "secondlinerecords_com",
+      "name": "Secondlinerecords",
+      "domain": "secondlinerecords.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://secondlinerecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
     }
   ]
 }
