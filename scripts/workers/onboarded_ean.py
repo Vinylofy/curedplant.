@@ -134,7 +134,7 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
     state = progress.load()
     # Older/missing generic checkpoints used the default 100-record budget.
     # Preserve their cursor but explicitly upgrade the onboarded lane to 250.
-    if "budget_limit" not in state:
+    if int(state.get("budget_limit", 0)) < DAILY_LIMIT:
         state["budget_limit"] = DAILY_LIMIT
     state = validate_state(state, shop_key)
     allocated = reserve(state, limit, today)
