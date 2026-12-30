@@ -113,7 +113,7 @@
       "key": "recordshopemissions_com",
       "name": "Recordshopemissions",
       "domain": "recordshopemissions.com",
-      "country": null,
+      "country": "CA",
       "currency": "CAD",
       "catalog_route": "https://recordshopemissions.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -176,7 +176,7 @@
       "key": "redyetirecords_com",
       "name": "Redyetirecords",
       "domain": "redyetirecords.com",
-      "country": null,
+      "country": "US",
       "currency": "USD",
       "catalog_route": "https://redyetirecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -194,7 +194,7 @@
       "key": "repressedrecords_com",
       "name": "Repressedrecords",
       "domain": "repressedrecords.com",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://repressedrecords.com/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -212,7 +212,7 @@
       "key": "revorecords_com",
       "name": "Revorecords",
       "domain": "revorecords.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://revorecords.com/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -221,7 +221,7 @@
       "key": "roastinrecords_com",
       "name": "Roastinrecords",
       "domain": "roastinrecords.com",
-      "country": null,
+      "country": "ZA",
       "currency": "ZAR",
       "catalog_route": "https://roastinrecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -239,7 +239,7 @@
       "key": "rockinghorse_net",
       "name": "Rockinghorse",
       "domain": "rockinghorse.net",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://rockinghorse.net/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -248,7 +248,7 @@
       "key": "rockshoprecordstores_com",
       "name": "Rockshoprecordstores",
       "domain": "rockshoprecordstores.com",
-      "country": null,
+      "country": "US",
       "currency": "USD",
       "catalog_route": "https://rockshoprecordstores.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52629354369"
@@ -257,7 +257,7 @@
       "key": "rockthistownrecords_com",
       "name": "Rockthistownrecords",
       "domain": "rockthistownrecords.com",
-      "country": null,
+      "country": "US",
       "currency": "USD",
       "catalog_route": "https://rockthistownrecords.com/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -275,7 +275,7 @@
       "key": "roundandroundrecords_com",
       "name": "Roundandroundrecords",
       "domain": "roundandroundrecords.com",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://roundandroundrecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -284,7 +284,7 @@
       "key": "rpmmusiconline_com",
       "name": "Rpmmusiconline",
       "domain": "rpmmusiconline.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rpmmusiconline.com/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -302,7 +302,7 @@
       "key": "secondlinerecords_com",
       "name": "Secondlinerecords",
       "domain": "secondlinerecords.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://secondlinerecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -311,7 +311,7 @@
       "key": "shop_cooldiscsmusic_com",
       "name": "Shop.Cooldiscsmusic",
       "domain": "shop.cooldiscsmusic.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://shop.cooldiscsmusic.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -320,7 +320,7 @@
       "key": "shop_darksiderecords_com",
       "name": "Shop.Darksiderecords",
       "domain": "shop.darksiderecords.com",
-      "country": null,
+      "country": "US",
       "currency": "USD",
       "catalog_route": "https://shop.darksiderecords.com/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -329,7 +329,7 @@
       "key": "shop_lastnightfromglasgow_com",
       "name": "Shop.Lastnightfromglasgow",
       "domain": "shop.lastnightfromglasgow.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://shop.lastnightfromglasgow.com/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -347,7 +347,7 @@
       "key": "shop_smugglersrecords_com",
       "name": "Shop.Smugglersrecords",
       "domain": "shop.smugglersrecords.com",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://shop.smugglersrecords.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -356,7 +356,7 @@
       "key": "shop_subpop_com",
       "name": "Shop.Subpop",
       "domain": "shop.subpop.com",
-      "country": null,
+      "country": "US",
       "currency": "USD",
       "catalog_route": "https://shop.subpop.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -374,7 +374,7 @@
       "key": "sixthgarden_com",
       "name": "Sixthgarden",
       "domain": "sixthgarden.com",
-      "country": null,
+      "country": "JP",
       "currency": "JPY",
       "catalog_route": "https://sixthgarden.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
