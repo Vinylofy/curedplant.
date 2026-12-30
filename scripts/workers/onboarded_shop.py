@@ -214,7 +214,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 if not artist:
                     artist, title = infer_artist_title(product.get("vendor"), title)
                 price = first_price(variant)
-                if not title or price is None:
+                if not title or (mode == "price" and price is None):
                     continue
                 image = product.get("images")
                 image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
@@ -227,7 +227,10 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                     "ean": barcode,
                     "artist": artist,
                     "title": title,
-                    "price": price,
+                    # EAN mode deliberately permits a missing price.  Its import
+                    # writes product identity only; the price worker supplies the
+                    # price later when a valid offer is available.
+                    "price": price if price is not None else "",
                     "currency": shop["currency"],
                     "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
                     "format": product.get("product_type") or variant.get("title") or "LP",
@@ -246,7 +249,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
     return rows, shipping, scan
 
 
-def mapper(config: ImportConfig):
+def mapper(config: ImportConfig, *, allow_missing_price: bool = False):
     def map_row(row: dict, line: int):
         ean = strict_normalize_gtin(row.get("ean"))
         if not ean:
@@ -256,7 +259,7 @@ def mapper(config: ImportConfig):
         artist, title = infer_artist_title(row.get("artist"), row.get("title"))
         if not url:
             return None, "missing_url"
-        if price is None or price <= 0:
+        if not allow_missing_price and (price is None or price <= 0):
             return None, "invalid_price"
         if not title:
             return None, "missing_title"
@@ -267,7 +270,8 @@ def mapper(config: ImportConfig):
             source_row_number=line, shop_name=config.shop_name, shop_domain=config.shop_domain,
             shop_country=config.shop_country, ean=ean, artist=artist, title=title,
             format_label=normalize_text(row.get("format")) or "LP", cover_url=None,
-            product_url=url, price=price, currency=config.currency, availability=availability,
+            product_url=url, price=price if price is not None else 0.0,
+            currency=config.currency, availability=availability,
             captured_at=datetime.fromisoformat(row["scraped_at"]).astimezone(timezone.utc),
             product_handle=normalize_text(row.get("handle")) or None, detail_status="ok",
             is_secondhand=False, raw=row, cover_candidate_url=normalize_text(row.get("image_url")) or None,
@@ -328,7 +332,8 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     csv_path = args.output / f"{args.shop}-{args.mode}.csv"
     try:
-        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, args.detail_limit, args.limit)
+        detail_limit = max(args.detail_limit, args.limit) if args.mode == "ean" else args.detail_limit
+        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, detail_limit, args.limit)
     except SourceBlocked as exc:
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc
@@ -343,7 +348,7 @@ def main() -> None:
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if args.write:
-        run_import(config, str(csv_path), mapper(config), dry_run=False,
+        run_import(config, str(csv_path), mapper(config, allow_missing_price=args.mode == "ean"), dry_run=False,
                    skip_prices=args.mode == "ean",
                    rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
                    summary_path=str(args.output / f"{args.shop}-import-summary.json"))

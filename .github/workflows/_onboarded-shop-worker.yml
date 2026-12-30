@@ -51,6 +51,9 @@ jobs:
             exit 1
           fi
           args=(--shop "${{ inputs.shop }}" --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}")
+          if [ "${{ inputs.mode }}" = "ean" ]; then
+            args+=(--detail-limit "${{ inputs.limit }}")
+          fi
           if [ "${{ inputs.write }}" = "true" ]; then
             if [ -z "${DATABASE_URL:-}" ]; then
               echo "DATABASE_URL is required for a write run"

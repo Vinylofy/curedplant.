@@ -40,6 +40,19 @@ class OnboardedShopTests(unittest.TestCase):
         self.assertIsNone(reason)
         self.assertEqual(record.artist, "Artist")
 
+    def test_ean_mapper_accepts_missing_price_when_prices_are_skipped(self):
+        fn = mapper(ImportConfig("Demo", "demo.com", "US", "USD"), allow_missing_price=True)
+        record, reason = fn({
+            "ean": "8719262044807", "price": "",
+            "product_url": "https://demo.com/products/album", "artist": "Artist",
+            "title": "Album", "availability": "in_stock", "format": "Vinyl",
+            "scraped_at": "2026-12-29T20:00:00+00:00", "handle": "album",
+            "image_url": "",
+        }, 1)
+        self.assertIsNone(reason)
+        self.assertEqual(record.ean, "08719262044807")
+        self.assertEqual(record.price, 0.0)
+
     def test_catalog_route_replaces_configured_pagination(self):
         self.assertEqual(
             catalog_page_url("https://demo.com/products.json?limit=20&page=1&foo=bar", 3),
@@ -75,7 +88,7 @@ class OnboardedShopTests(unittest.TestCase):
                     return {"products": [{
                         "id": 999, "handle": "album", "title": "Artist - Album Vinyl",
                         "product_type": "Vinyl LP", "variants": [{
-                            "id": 999, "barcode": "8719262044807", "price": "27.99",
+                            "id": 999, "barcode": "8719262044807", "price": "",
                             "available": True,
                         }],
                     }]}
