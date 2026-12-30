@@ -145,8 +145,14 @@ def catalog_page_url(route: str, page: int, page_size: int = CATALOG_PAGE_SIZE) 
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
 
 
+def variant_source_url(origin: str, handle: str, variant_id: object | None) -> str:
+    """Use a stable variant URL as the queue key without changing the route."""
+    url = f"{origin}/products/{handle}"
+    return f"{url}?variant={variant_id}" if variant_id not in (None, "") else url
+
+
 def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
-                   row_limit: int | None) -> tuple[list[dict], dict, dict]:
+                   row_limit: int | None, stored_ean_lookup=None) -> tuple[list[dict], dict, dict]:
     homepage = source.get(source.origin + "/")
     homepage_currency = extract_currency(homepage)
     if homepage_currency != shop["currency"]:
@@ -172,6 +178,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
         products_seen += len(products)
         if not products:
             break
+        page_candidates = []
         for product in products:
             if not isinstance(product, dict):
                 continue
@@ -189,58 +196,75 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 seen_variants.add(variant_key)
                 if not is_new_vinyl(product, variant):
                     continue
-                barcode = variant_barcode(variant)
-                if not barcode and detail_fetched < detail_limit:
-                    detail_fetched += 1
-                    try:
-                        detail = source.json(f"{source.origin}/products/{handle}.js")
-                        for candidate in detail.get("variants", []):
-                            if str(candidate.get("id")) == str(variant.get("id")):
-                                barcode = variant_barcode(candidate)
-                                break
-                    except SourceBlocked:
-                        # A blocked detail endpoint must not turn a good listing into
-                        # an endless retry loop; the row is rejected by the importer.
-                        pass
-                # The import contract requires a usable EAN.  Do not count a
-                # visually valid listing toward the requested limit when it cannot
-                # be written, and keep scanning later catalog pages for usable rows.
-                if not barcode or barcode in seen_eans:
-                    continue
-                # Shopify's vendor is often the label, not the artist. Prefer an
-                # explicit artist field or a title split; use vendor only when the
-                # source gives us no artist/title split at all.
-                artist, title = infer_artist_title(product.get("artist"), product.get("title"))
-                if not artist:
-                    artist, title = infer_artist_title(product.get("vendor"), title)
-                price = first_price(variant)
-                if not title or (mode == "price" and price is None):
-                    continue
-                image = product.get("images")
-                image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
-                seen_eans.add(barcode)
-                rows.append({
-                    "product_id": product.get("id"),
-                    "handle": handle,
-                    "variant_id": variant.get("id"),
-                    "product_url": f"{source.origin}/products/{handle}",
-                    "ean": barcode,
-                    "artist": artist,
-                    "title": title,
-                    # EAN mode deliberately permits a missing price.  Its import
-                    # writes product identity only; the price worker supplies the
-                    # price later when a valid offer is available.
-                    "price": price if price is not None else "",
-                    "currency": shop["currency"],
-                    "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
-                    "format": product.get("product_type") or variant.get("title") or "LP",
-                    "image_url": image_url,
-                    "scraped_at": observed,
-                })
-                if row_limit is not None and len(rows) >= row_limit:
-                    break
+                page_candidates.append((product, variant, handle))
+
+        stored_eans = {}
+        if stored_ean_lookup and page_candidates:
+            stored_eans = stored_ean_lookup(
+                [variant_source_url(source.origin, handle, variant.get("id"))
+                 for _, variant, handle in page_candidates]
+            )
+
+        for product, variant, handle in page_candidates:
+            barcode = variant_barcode(variant)
+            product_url = variant_source_url(source.origin, handle, variant.get("id"))
+            if not barcode and stored_eans:
+                barcode = stored_eans.get(product_url)
+            # Price runs must never reopen detail pages. Missing EANs belong
+            # to the EAN queue, which records a durable per-URL result.
+            if not barcode and mode == "price" and stored_ean_lookup:
+                continue
+            if not barcode and detail_fetched < detail_limit:
+                detail_fetched += 1
+                try:
+                    detail = source.json(f"{source.origin}/products/{handle}.js")
+                    for candidate in detail.get("variants", []):
+                        if str(candidate.get("id")) == str(variant.get("id")):
+                            barcode = variant_barcode(candidate)
+                            break
+                except SourceBlocked:
+                    # A blocked detail endpoint must not turn a good listing into
+                    # an endless retry loop; the row is rejected by the importer.
+                    pass
+            # The import contract requires a usable EAN.  Do not count a
+            # visually valid listing toward the requested limit when it cannot
+            # be written, and keep scanning later catalog pages for usable rows.
+            if not barcode or barcode in seen_eans:
+                continue
+            # Shopify's vendor is often the label, not the artist. Prefer an
+            # explicit artist field or a title split; use vendor only when the
+            # source gives us no artist/title split at all.
+            artist, title = infer_artist_title(product.get("artist"), product.get("title"))
+            if not artist:
+                artist, title = infer_artist_title(product.get("vendor"), title)
+            price = first_price(variant)
+            if not title or (mode == "price" and price is None):
+                continue
+            image = product.get("images")
+            image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
+            seen_eans.add(barcode)
+            rows.append({
+                "product_id": product.get("id"),
+                "handle": handle,
+                "variant_id": variant.get("id"),
+                "product_url": product_url,
+                "ean": barcode,
+                "artist": artist,
+                "title": title,
+                # EAN mode deliberately permits a missing price.  Its import
+                # writes product identity only; the price worker supplies the
+                # price later when a valid offer is available.
+                "price": price if price is not None else "",
+                "currency": shop["currency"],
+                "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
+                "format": product.get("product_type") or variant.get("title") or "LP",
+                "image_url": image_url,
+                "scraped_at": observed,
+            })
             if row_limit is not None and len(rows) >= row_limit:
                 break
+        if row_limit is not None and len(rows) >= row_limit:
+            break
         if (row_limit is not None and len(rows) >= row_limit) or len(products) < CATALOG_PAGE_SIZE:
             break
     scan = {"pages_scanned": pages_scanned, "products_seen": products_seen,
@@ -336,7 +360,15 @@ def main() -> None:
     try:
         detail_limit = max(args.detail_limit, args.limit) if args.mode == "ean" else args.detail_limit
         row_limit = None if args.limit == 0 else args.limit
-        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, detail_limit, row_limit)
+        stored_ean_lookup = None
+        if args.mode == "price" and os.environ.get("DATABASE_URL"):
+            from scripts.workers.ean_queue import EanQueue
+            queue = EanQueue()
+            stored_ean_lookup = lambda urls: queue.stored_eans(args.shop, urls)
+        rows, shipping, scan = catalogue_rows(
+            shop, Source(shop), args.mode, detail_limit, row_limit,
+            stored_ean_lookup=stored_ean_lookup,
+        )
     except SourceBlocked as exc:
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc

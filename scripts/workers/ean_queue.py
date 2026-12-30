@@ -120,6 +120,40 @@ class EanQueue:
             done = {row[0] for row in cur.fetchall()}
         return [row for row in rows if row["source_url"] not in done]
 
+    def stored_eans(self, shop, urls):
+        """Return only unambiguous EAN evidence already collected for URLs.
+
+        Price workers use this lookup instead of opening detail pages again.
+        A URL with conflicting observations is deliberately omitted so an
+        ambiguous identity cannot create a price offer.
+        """
+        urls = list(dict.fromkeys(url for url in urls if url))
+        if not urls:
+            return {}
+        with db_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("""
+                select source_url, array_agg(distinct ean_raw) as eans
+                from (
+                    select source_url, ean_raw
+                    from public.raw_shop_scrapes
+                    where shop_id=%s and source_url=any(%s)
+                      and payload->>'source'='curedplant_daily_ean'
+                    union all
+                    select source_url, payload->>'last_successful_ean'
+                    from public.shop_product_links
+                    where shop_id=%s and source_url=any(%s)
+                      and nullif(payload->>'last_successful_ean','') is not null
+                ) evidence
+                where nullif(ean_raw,'') is not null
+                group by source_url
+            """, (shop, urls, shop, urls))
+            resolved = {}
+            for row in cur.fetchall():
+                codes = {strict_normalize_gtin(value) for value in row["eans"]} - {None}
+                if len(codes) == 1:
+                    resolved[row["source_url"]] = next(iter(codes))
+            return resolved
+
     def candidates(self, shop, limit):
         order = ("l.last_seen_at desc nulls last, l.first_seen_at asc, l.id asc"
                  if shop == "soundshaarlem" else "l.first_seen_at asc, l.id asc")
@@ -193,11 +227,19 @@ class EanQueue:
                   ean, result.get("image_url"), Jsonb({"source":"curedplant_daily_ean", **result})))
             cur.execute("""
                 update public.shop_product_links
-                set last_detail_scraped_at=now(), ean_enrichment_status=%s,
-                    ean_last_result=%s, ean_next_attempt_at=null,
+                set last_detail_scraped_at=case when %s='technical_error' then null else now() end,
+                    ean_enrichment_status=%s,
+                    ean_technical_failure_count=case when %s='technical_error'
+                        then coalesce(ean_technical_failure_count,0)+1
+                        else coalesce(ean_technical_failure_count,0) end,
+                    ean_last_result=%s,
+                    ean_next_attempt_at=case when %s='technical_error'
+                        then now()+least(interval '24 hours', interval '15 minutes' *
+                             power(2, least(coalesce(ean_technical_failure_count,0), 6)))
+                        else null end,
                     payload=coalesce(payload,'{}'::jsonb) || %s
                 where id=%s and shop_id=%s
-            """, (outcome, outcome, Jsonb(payload), row["id"], shop))
+            """, (outcome, outcome, outcome, outcome, outcome, Jsonb(payload), row["id"], shop))
             # EAN updates may create/enrich product identity, never an offer,
             # price, availability or price-history row. Price is an unused
             # CanonicalRecord field in this metadata-only call.

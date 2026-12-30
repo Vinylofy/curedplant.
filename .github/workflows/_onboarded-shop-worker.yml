@@ -23,7 +23,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   run:
@@ -35,6 +35,7 @@ jobs:
     timeout-minutes: 30
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v5
@@ -65,7 +66,11 @@ jobs:
             fi
             args+=(--write)
           fi
-          python -u -m scripts.workers.onboarded_shop "${args[@]}"
+          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.write }}" = "true" ]; then
+            python -u -m scripts.workers.onboarded_ean --shop "${{ inputs.shop }}" --limit "${{ inputs.limit }}" --write
+          else
+            python -u -m scripts.workers.onboarded_shop "${args[@]}"
+          fi
       - name: Upload onboarded-shop evidence
         if: always()
         uses: actions/upload-artifact@v4

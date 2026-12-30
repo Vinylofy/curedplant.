@@ -28,16 +28,20 @@ def day_key(now=None):
     return (now or datetime.now(ZoneInfo("Europe/Amsterdam"))).astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
 
 
-def initial_state(shop):
+def initial_state(shop, budget_limit=None):
+    limit = daily_limit(shop) if budget_limit is None else int(budget_limit)
     return {"version": 1, "shop": shop, "cursor": {"page": 1, "seed": 0},
-            "budget": {"date": "", "reserved": 0}}
+            "budget_limit": limit, "budget": {"date": "", "reserved": 0}}
 
 
 def validate_state(state, shop):
     if state.get("version") != 1 or state.get("shop") != shop:
         raise ValueError("Wrong EAN checkpoint version or shop; refusing to reset progress")
     budget, cursor = state["budget"], state["cursor"]
-    if not isinstance(budget["reserved"], int) or not 0 <= budget["reserved"] <= daily_limit(shop):
+    budget_limit = int(state.get("budget_limit", daily_limit(shop)))
+    if budget_limit < 1:
+        raise ValueError("Invalid EAN budget limit")
+    if not isinstance(budget["reserved"], int) or not 0 <= budget["reserved"] <= budget_limit:
         raise ValueError("Invalid daily EAN budget")
     if not isinstance(cursor.get("page"), int) or cursor["page"] < 1 or cursor.get("seed", -1) < 0:
         raise ValueError("Invalid EAN catalogue cursor")
@@ -45,7 +49,7 @@ def validate_state(state, shop):
 
 
 def reserve(state, requested, today):
-    limit = daily_limit(state["shop"])
+    limit = int(state.get("budget_limit", daily_limit(state["shop"])))
     if not 1 <= requested <= limit:
         raise ValueError(f"EAN limit for {state['shop']} must be 1..{limit}")
     budget = state["budget"]

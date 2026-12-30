@@ -140,6 +140,47 @@ class OnboardedShopTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(scan["pages_scanned"], 2)
 
+    def test_price_uses_stored_ean_without_reopening_detail_page(self):
+        shop = {"domain": "demo.com", "currency": "USD",
+                "catalog_route": "https://demo.com/products.json?limit=20&page=1"}
+
+        class FakeSource:
+            origin = "https://demo.com"
+
+            def __init__(self):
+                self.rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+                self.detail_calls = 0
+
+            def get(self, url, **_):
+                return b'Shopify.currency = {"active":"USD"}'
+
+            def json(self, url):
+                if "/products/" in url:
+                    self.detail_calls += 1
+                    raise AssertionError("price worker must not reopen an EAN detail page")
+                page = int(parse_qs(urlsplit(url).query)["page"][0])
+                if page == 1:
+                    return {"products": [{
+                        "id": 1, "handle": "one", "title": "Artist - One Vinyl",
+                        "product_type": "Vinyl LP", "variants": [{
+                            "id": 1, "barcode": "", "price": "27.99", "available": True,
+                        }],
+                    }]}
+                return {"products": []}
+
+        source = FakeSource()
+        with patch("scripts.workers.onboarded_shop.verify_shipping",
+                   return_value={"status": "confirmed", "destinations": {}}):
+            rows, _, scan = catalogue_rows(
+                shop, source, "price", 25, None,
+                stored_ean_lookup=lambda urls: {urls[0]: "08719262044807"},
+            )
+
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["ean"], "08719262044807")
+        self.assertEqual(scan["detail_pages_fetched"], 0)
+        self.assertEqual(source.detail_calls, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
