@@ -338,7 +338,7 @@
       "key": "shop_phantasysound_co_uk",
       "name": "Shop.Phantasysound",
       "domain": "shop.phantasysound.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://shop.phantasysound.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -365,7 +365,7 @@
       "key": "shopinglen_com_au",
       "name": "Shopinglen",
       "domain": "shopinglen.com.au",
-      "country": null,
+      "country": "AU",
       "currency": "AUD",
       "catalog_route": "https://shopinglen.com.au/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
