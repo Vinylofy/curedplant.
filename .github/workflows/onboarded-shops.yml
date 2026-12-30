@@ -22,7 +22,7 @@ on:
     - cron: "42 3 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   list:
