@@ -266,7 +266,7 @@
       "key": "rokerrecords_co_uk",
       "name": "Rokerrecords",
       "domain": "rokerrecords.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rokerrecords.co.uk/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -293,7 +293,7 @@
       "key": "rubadub_co_uk",
       "name": "Rubadub",
       "domain": "rubadub.co.uk",
-      "country": null,
+      "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rubadub.co.uk/products.json?limit=20&page=1",
       "source_run": "52694412938"
@@ -305,6 +305,78 @@
       "country": null,
       "currency": "GBP",
       "catalog_route": "https://secondlinerecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_cooldiscsmusic_com",
+      "name": "Shop.Cooldiscsmusic",
+      "domain": "shop.cooldiscsmusic.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://shop.cooldiscsmusic.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_darksiderecords_com",
+      "name": "Shop.Darksiderecords",
+      "domain": "shop.darksiderecords.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://shop.darksiderecords.com/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_lastnightfromglasgow_com",
+      "name": "Shop.Lastnightfromglasgow",
+      "domain": "shop.lastnightfromglasgow.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://shop.lastnightfromglasgow.com/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_phantasysound_co_uk",
+      "name": "Shop.Phantasysound",
+      "domain": "shop.phantasysound.co.uk",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://shop.phantasysound.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_smugglersrecords_com",
+      "name": "Shop.Smugglersrecords",
+      "domain": "shop.smugglersrecords.com",
+      "country": null,
+      "currency": "GBP",
+      "catalog_route": "https://shop.smugglersrecords.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shop_subpop_com",
+      "name": "Shop.Subpop",
+      "domain": "shop.subpop.com",
+      "country": null,
+      "currency": "USD",
+      "catalog_route": "https://shop.subpop.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "shopinglen_com_au",
+      "name": "Shopinglen",
+      "domain": "shopinglen.com.au",
+      "country": null,
+      "currency": "AUD",
+      "catalog_route": "https://shopinglen.com.au/collections/all/products.json?limit=20&page=1",
+      "source_run": "52694412938"
+    },
+    {
+      "key": "sixthgarden_com",
+      "name": "Sixthgarden",
+      "domain": "sixthgarden.com",
+      "country": null,
+      "currency": "JPY",
+      "catalog_route": "https://sixthgarden.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
     }
   ]
