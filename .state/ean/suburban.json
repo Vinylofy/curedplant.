@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "suburban",
   "cursor": {
-    "page": 179,
+    "page": 1,
     "seed": 0,
-    "signature": "ee5d3283b7993277e3fd4f500de5fdb5fece57883e4eee1281c3a3c6db215cad"
+    "exhausted": true,
+    "exhausted_on": "2026-12-30"
   },
   "budget": {
     "date": "2026-12-30",
