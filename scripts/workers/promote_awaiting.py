@@ -12,6 +12,26 @@ import re
 from pathlib import Path
 
 
+COUNTRY_TLDS = {
+    "uk": "GB", "au": "AU", "ca": "CA", "se": "SE", "de": "DE", "dk": "DK",
+    "jp": "JP", "in": "IN", "ie": "IE", "nl": "NL", "fr": "FR", "es": "ES",
+    "it": "IT", "be": "BE", "at": "AT", "ch": "CH", "no": "NO", "fi": "FI",
+    "pl": "PL", "pt": "PT", "cz": "CZ", "gr": "GR", "nz": "NZ", "za": "ZA",
+    "br": "BR", "mx": "MX", "ar": "AR", "cl": "CL", "co": "CO", "us": "US",
+    "ru": "RU", "ua": "UA", "tr": "TR", "il": "IL", "sg": "SG", "my": "MY",
+    "id": "ID", "kr": "KR", "hk": "HK", "tw": "TW", "cn": "CN", "is": "IS",
+    "ro": "RO", "hu": "HU", "sk": "SK", "si": "SI", "hr": "HR", "bg": "BG",
+    "lt": "LT", "lv": "LV", "ee": "EE", "rs": "RS", "ba": "BA", "mt": "MT",
+    "cy": "CY", "lu": "LU", "li": "LI", "ae": "AE", "sa": "SA",
+}
+
+
+def infer_origin_country(domain: str) -> str | None:
+    """Use a country-code TLD as origin evidence; generic TLDs stay unknown."""
+    labels = domain.lower().rstrip(".").split(".")
+    return COUNTRY_TLDS.get(labels[-1]) if labels else None
+
+
 def display_name(domain: str) -> str:
     value = re.sub(r"\.(?:com|net|org|co\.uk|com\.au|ca|de|dk|jp|shop)$", "", domain, flags=re.I)
     return re.sub(r"[-_]+", " ", value).strip().title()
@@ -28,6 +48,7 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
         shipping = result.get("shipping") or {}
         current = shops.get(entry["key"])
         confirmed = bool(route and currency and shipping.get("status") == "confirmed")
+        inferred_country = infer_origin_country(entry["domain"])
         # Do not let old awaiting entries consume every run. Revisit an active
         # shop only when its new result is unverified (so it can be removed),
         # or revisit a confirmed entry only when its onboarding run changed.
@@ -35,7 +56,8 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
             (current is None and confirmed)
             or (current is not None and not confirmed)
             or (confirmed and current is not None
-                and current.get("source_run") != entry.get("onboarding_run"))
+                and (current.get("source_run") != entry.get("onboarding_run")
+                     or (not current.get("country") and inferred_country)))
         )
         if needs_sync:
             candidates.append(entry)
@@ -56,7 +78,7 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
                 "key": entry["key"],
                 "name": display_name(entry["domain"]),
                 "domain": entry["domain"],
-                "country": None,
+                "country": inferred_country,
                 "currency": currency,
                 "catalog_route": route,
                 "source_run": entry.get("onboarding_run"),
@@ -67,6 +89,8 @@ def sync_config(ledger: dict, config: dict, limit: int = 20) -> tuple[dict, dict
             current["currency"] = currency
             current["catalog_route"] = route
             current["source_run"] = entry.get("onboarding_run")
+            if not current.get("country"):
+                current["country"] = infer_origin_country(entry["domain"])
         shops[entry["key"]] = current
     output = dict(config)
     output["shops"] = sorted(shops.values(), key=lambda item: item["key"])

@@ -1,9 +1,15 @@
 import unittest
 
-from scripts.workers.promote_awaiting import sync_config
+from scripts.workers.promote_awaiting import infer_origin_country, sync_config
 
 
 class PromoteAwaitingTests(unittest.TestCase):
+    def test_country_code_tlds_are_origin_evidence(self):
+        self.assertEqual(infer_origin_country("shop.co.uk"), "GB")
+        self.assertEqual(infer_origin_country("shop.com.au"), "AU")
+        self.assertIsNone(infer_origin_country("shop.com"))
+        self.assertIsNone(infer_origin_country("shop.net"))
+
     def test_sync_is_idempotent_and_preserves_unknown_origin(self):
         ledger = {"awaiting_integration": [{
             "key": "demo_com", "domain": "demo.com", "onboarding_run": "123",
