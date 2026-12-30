@@ -2,8 +2,10 @@
   "version": 1,
   "shop": "proprecords_com_au",
   "cursor": {
-    "page": 2,
-    "seed": 0
+    "page": 3,
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-30"
   },
   "budget_limit": 250,
   "budget": {
