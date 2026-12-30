@@ -102,6 +102,44 @@ class OnboardedShopTests(unittest.TestCase):
         self.assertEqual(rows[0]["ean"], "08719262044807")
         self.assertEqual(scan["pages_scanned"], 2)
 
+    def test_catalogue_none_limit_scans_until_catalog_end(self):
+        shop = {"domain": "demo.com", "currency": "USD",
+                "catalog_route": "https://demo.com/products.json?limit=20&page=1"}
+
+        class FakeSource:
+            origin = "https://demo.com"
+
+            def __init__(self):
+                self.rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+
+            def get(self, url, **_):
+                return b'Shopify.currency = {"active":"USD"}'
+
+            def json(self, url):
+                page = int(parse_qs(urlsplit(url).query)["page"][0])
+                if page == 1:
+                    return {"products": [{
+                        "id": 1, "handle": "one", "title": "Artist - One Vinyl",
+                        "product_type": "Vinyl LP", "variants": [{
+                            "id": 1, "barcode": "8719262044807", "price": "27.99",
+                        }],
+                    }] * CATALOG_PAGE_SIZE}
+                if page == 2:
+                    return {"products": [{
+                        "id": 2, "handle": "two", "title": "Artist - Two Vinyl",
+                        "product_type": "Vinyl LP", "variants": [{
+                            "id": 2, "barcode": "8719262044814", "price": "19.99",
+                        }],
+                    }]}
+                return {"products": []}
+
+        with patch("scripts.workers.onboarded_shop.verify_shipping",
+                   return_value={"status": "confirmed", "destinations": {}}):
+            rows, _, scan = catalogue_rows(shop, FakeSource(), "price", 0, None)
+
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(scan["pages_scanned"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

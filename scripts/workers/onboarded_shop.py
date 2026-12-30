@@ -146,7 +146,7 @@ def catalog_page_url(route: str, page: int, page_size: int = CATALOG_PAGE_SIZE) 
 
 
 def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
-                   row_limit: int) -> tuple[list[dict], dict, dict]:
+                   row_limit: int | None) -> tuple[list[dict], dict, dict]:
     homepage = source.get(source.origin + "/")
     homepage_currency = extract_currency(homepage)
     if homepage_currency != shop["currency"]:
@@ -237,11 +237,11 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                     "image_url": image_url,
                     "scraped_at": observed,
                 })
-                if len(rows) >= row_limit:
+                if row_limit is not None and len(rows) >= row_limit:
                     break
-            if len(rows) >= row_limit:
+            if row_limit is not None and len(rows) >= row_limit:
                 break
-        if len(rows) >= row_limit or len(products) < CATALOG_PAGE_SIZE:
+        if (row_limit is not None and len(rows) >= row_limit) or len(products) < CATALOG_PAGE_SIZE:
             break
     scan = {"pages_scanned": pages_scanned, "products_seen": products_seen,
             "variants_seen": variants_seen, "rows_returned": len(rows),
@@ -322,8 +322,10 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--output", type=Path, default=Path("output/onboarded"))
     args = parser.parse_args()
-    if args.limit < 1 or args.detail_limit < 0:
-        parser.error("limit must be positive and detail-limit cannot be negative")
+    if args.limit < 0 or args.detail_limit < 0:
+        parser.error("limit cannot be negative and detail-limit cannot be negative")
+    if args.mode == "ean" and args.limit < 1:
+        parser.error("EAN limit must be positive")
     shop = load_shop(args.shop)
     if args.write and not shop.get("country"):
         raise SystemExit("origin country is unconfirmed; production write is blocked")
@@ -333,11 +335,13 @@ def main() -> None:
     csv_path = args.output / f"{args.shop}-{args.mode}.csv"
     try:
         detail_limit = max(args.detail_limit, args.limit) if args.mode == "ean" else args.detail_limit
-        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, detail_limit, args.limit)
+        row_limit = None if args.limit == 0 else args.limit
+        rows, shipping, scan = catalogue_rows(shop, Source(shop), args.mode, detail_limit, row_limit)
     except SourceBlocked as exc:
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc
-    rows = rows[: args.limit]
+    if args.limit:
+        rows = rows[: args.limit]
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS)
         writer.writeheader()

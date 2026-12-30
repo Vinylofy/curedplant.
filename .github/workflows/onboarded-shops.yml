@@ -9,9 +9,9 @@ on:
         default: ""
         type: string
       limit:
-        description: "Maximum records per shop"
+        description: "Price records per shop; 0 scans the complete catalog"
         required: false
-        default: "100"
+        default: "0"
         type: string
       write:
         description: "Write accepted offers to Cured Plant (leave off for evidence-only run)"
@@ -57,6 +57,6 @@ jobs:
     with:
       shop: ${{ matrix.shop }}
       mode: price
-      limit: ${{ inputs.limit || '100' }}
+      limit: ${{ inputs.limit || '0' }}
       write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

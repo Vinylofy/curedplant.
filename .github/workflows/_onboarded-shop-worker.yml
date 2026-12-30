@@ -12,7 +12,7 @@ on:
         type: string
       limit:
         required: false
-        default: "100"
+        default: "0"
         type: string
       write:
         required: false
@@ -48,6 +48,10 @@ jobs:
           set -euo pipefail
           if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -gt 250 ]; then
             echo "EAN limit is capped at 250 records per shop"
+            exit 1
+          fi
+          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -lt 1 ]; then
+            echo "EAN limit must be positive"
             exit 1
           fi
           args=(--shop "${{ inputs.shop }}" --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}")
