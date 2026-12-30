@@ -2,8 +2,10 @@
   "version": 1,
   "shop": "peckhamsoul_com",
   "cursor": {
-    "page": 21,
-    "seed": 0
+    "page": 22,
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-30"
   },
   "budget_limit": 250,
   "budget": {
