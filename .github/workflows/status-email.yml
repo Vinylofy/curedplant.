@@ -1,0 +1,39 @@
+name: REPORT | Daily Actions digest
+
+on:
+  # Hourly trigger plus a local-time gate keeps 07:00 Europe/Amsterdam correct through DST.
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: daily-actions-digest
+  cancel-in-progress: false
+
+jobs:
+  email:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check Europe/Amsterdam send window
+        id: window
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Amsterdam date +%H)" = "07" ]; then
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "send=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Send daily Actions digest
+        if: steps.window.outputs.send == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          REPORT_TO: edwindejager@gmail.com
+        run: python -u scripts/ops/render_actions_digest.py
