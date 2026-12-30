@@ -2,8 +2,10 @@
   "version": 1,
   "shop": "shop_subpop_com",
   "cursor": {
-    "page": 7,
-    "seed": 0
+    "page": 8,
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-30"
   },
   "budget_limit": 250,
   "budget": {
