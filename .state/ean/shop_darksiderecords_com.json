@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "shop_darksiderecords_com",
   "cursor": {
-    "page": 19,
-    "seed": 0
+    "page": 20,
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
