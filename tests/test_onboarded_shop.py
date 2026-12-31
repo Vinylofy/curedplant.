@@ -10,6 +10,7 @@ from scripts.workers.onboarded_shop import (
     catalog_page_url,
     first_price,
     is_new_vinyl,
+    load_shop,
     mapper,
     variant_barcode,
     Source,
@@ -20,6 +21,10 @@ from scripts.importers.common import ImportConfig
 
 
 class OnboardedShopTests(unittest.TestCase):
+    def test_out_of_scope_portland_is_blocked_before_source_access(self):
+        with self.assertRaisesRegex(SourceBlocked, "Not a verified record shop"):
+            load_shop("portlandmusiccompany_com")
+
     def test_deadlock_retry_is_bounded_and_other_errors_not_retried(self):
         args = (ImportConfig("Demo", "demo.com", "US", "USD"), "file.csv", lambda *_: None)
         kwargs = {"skip_prices": False, "rejects_path": "rejects.csv", "summary_path": "summary.json"}
@@ -249,6 +254,15 @@ class OnboardedShopTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["ean"], "08719262044807")
         self.assertEqual(scan["detail_pages_fetched"], 0)
+        self.assertEqual(source.detail_calls, 0)
+
+        # A preview without database credentials must also never fetch details.
+        with patch("scripts.workers.onboarded_shop.verify_shipping",
+                   return_value={"status": "confirmed", "destinations": {}}):
+            rows, _, scan = catalogue_rows(shop, source, "price", 25, None)
+        self.assertEqual(rows, [])
+        self.assertEqual(scan["vinyl_candidates"], 1)
+        self.assertEqual(scan["missing_ean_candidates"], 1)
         self.assertEqual(source.detail_calls, 0)
 
 

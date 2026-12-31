@@ -34,6 +34,7 @@
       "domain": "portlandmusiccompany.com",
       "country": "US",
       "currency": "USD",
+      "disabled_reason": "Not a verified record shop: catalog contains instruments and sheet music; no vinyl offers found",
       "catalog_page_size": 50,
       "catalog_route": "https://portlandmusiccompany.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
@@ -69,6 +70,7 @@
       "key": "rarekindrecords_co_uk",
       "name": "Rarekindrecords",
       "domain": "rarekindrecords.co.uk",
+      "manual_limit_input": true,
       "country": "GB",
       "currency": "GBP",
       "catalog_route": "https://rarekindrecords.co.uk/collections/all/products.json?limit=20&page=1",

@@ -17,6 +17,16 @@ def workflow_text(shop: dict, mode: str, position: int) -> str:
     label = "EAN" if mode == "ean" else "Price"
     limit = "0"
     hours = f"{hour},{hour + 12}" if mode == "ean" else str(hour)
+    manual_limit = '''      limit:
+        description: "Maximum records for a test; 0 uses the normal run scope"
+        required: false
+        default: "0"
+        type: string
+''' if shop.get("manual_limit_input") else ""
+    schedule = f'''  schedule:
+    - cron: "{minute} {hours} * * *"
+''' if not shop.get("disabled_reason") else ""
+    limit_value = "${{ inputs.limit || '0' }}" if shop.get("manual_limit_input") else f'"{limit}"'
     return f'''name: Onboarded {shop["name"]} {label}
 
 on:
@@ -27,9 +37,7 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    - cron: "{minute} {hours} * * *"
-
+{manual_limit}{schedule}
 permissions:
   contents: write
 
@@ -39,7 +47,7 @@ jobs:
     with:
       shop: "{shop["key"]}"
       mode: "{mode}"
-      limit: "{limit}"
+      limit: {limit_value}
       write: ${{{{ github.event_name == 'schedule' || inputs.write || false }}}}
     secrets: inherit
 '''

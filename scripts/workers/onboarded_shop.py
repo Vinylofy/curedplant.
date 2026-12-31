@@ -52,6 +52,8 @@ def load_shop(key: str) -> dict:
     data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     for shop in data.get("shops", []):
         if shop.get("key") == key:
+            if shop.get("disabled_reason"):
+                raise SourceBlocked(f"Shop disabled: {shop['disabled_reason']}")
             return shop
     raise SystemExit(f"Unknown onboarded shop: {key}")
 
@@ -180,6 +182,8 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
     pages_scanned = 0
     products_seen = 0
     variants_seen = 0
+    vinyl_candidates = 0
+    missing_ean_candidates = 0
     observed = datetime.now(timezone.utc).isoformat()
     page_size = int(shop.get("catalog_page_size", CATALOG_PAGE_SIZE))
     if not 1 <= page_size <= CATALOG_PAGE_SIZE:
@@ -211,6 +215,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 seen_variants.add(variant_key)
                 if not is_new_vinyl(product, variant):
                     continue
+                vinyl_candidates += 1
                 page_candidates.append((product, variant, handle))
 
         stored_eans = {}
@@ -227,7 +232,8 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 barcode = stored_eans.get(product_url)
             # Price runs must never reopen detail pages. Missing EANs belong
             # to the EAN queue, which records a durable per-URL result.
-            if not barcode and mode == "price" and stored_ean_lookup:
+            if not barcode and mode == "price":
+                missing_ean_candidates += 1
                 continue
             if not barcode and detail_fetched < detail_limit:
                 detail_fetched += 1
@@ -288,6 +294,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
         raise SourceBlocked(f"catalog page safety limit reached ({MAX_CATALOG_PAGES}); scan incomplete")
     scan = {"pages_scanned": pages_scanned, "products_seen": products_seen,
             "variants_seen": variants_seen, "rows_returned": len(rows),
+            "vinyl_candidates": vinyl_candidates, "missing_ean_candidates": missing_ean_candidates,
             "detail_pages_fetched": detail_fetched}
     return rows, shipping, scan
 

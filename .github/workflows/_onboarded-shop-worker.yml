@@ -42,6 +42,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check shop is eligible for scraping
+        env:
+          SHOP_KEY: ${{ inputs.shop }}
+        run: |
+          python - <<'PY'
+          import json, os
+          shops = json.load(open('config/onboarded-shops.json', encoding='utf-8'))['shops']
+          matches = [shop for shop in shops if shop['key'] == os.environ['SHOP_KEY']]
+          if len(matches) != 1:
+              raise SystemExit('Shop configuration missing or ambiguous')
+          if matches[0].get('disabled_reason'):
+              raise SystemExit('Shop disabled: ' + matches[0]['disabled_reason'])
+          PY
       - name: Install scraper dependencies
         run: python -m pip install -r requirements.txt
       - name: Mark scraper start

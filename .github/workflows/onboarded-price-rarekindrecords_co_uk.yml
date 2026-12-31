@@ -8,6 +8,11 @@ on:
         required: false
         default: false
         type: boolean
+      limit:
+        description: "Maximum records for a test; 0 uses the normal run scope"
+        required: false
+        default: "0"
+        type: string
   schedule:
     - cron: "42 6 * * *"
 
@@ -20,6 +25,6 @@ jobs:
     with:
       shop: "rarekindrecords_co_uk"
       mode: "price"
-      limit: "0"
+      limit: ${{ inputs.limit || '0' }}
       write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

@@ -38,11 +38,15 @@ class OnboardedWorkflowsTests(unittest.TestCase):
             for mode in starts:
                 path = ROOT / ".github/workflows" / f"onboarded-{mode}-{shop['key']}.yml"
                 self.assertEqual(path.read_text(encoding="utf-8"), workflow_text(shop, mode, position))
+                if shop.get("disabled_reason"):
+                    self.assertNotIn("  schedule:", path.read_text(encoding="utf-8"))
+                    continue
                 cron = next(line for line in path.read_text(encoding="utf-8").splitlines() if "cron:" in line)
                 self.assertNotIn(cron, starts[mode])
                 starts[mode].add(cron)
-        self.assertEqual(len(starts["ean"]), len(shops))
-        self.assertEqual(len(starts["price"]), len(shops))
+        active = sum(not shop.get("disabled_reason") for shop in shops)
+        self.assertEqual(len(starts["ean"]), active)
+        self.assertEqual(len(starts["price"]), active)
         for matrix in ("onboarded-ean.yml", "onboarded-shops.yml"):
             self.assertNotIn("  schedule:", (ROOT / ".github/workflows" / matrix).read_text(encoding="utf-8"))
 
