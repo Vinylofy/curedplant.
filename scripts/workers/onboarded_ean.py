@@ -110,6 +110,9 @@ class OnboardedEanSource:
                         "artist_raw": product.get("artist"),
                         "vendor": product.get("vendor"),
                         "title_raw": product.get("title"),
+                        "product_type": product.get("product_type"),
+                        "tags": product.get("tags"),
+                        "variant_title": variant.get("title"),
                         "format": product.get("product_type") or variant.get("title") or "LP",
                         "currency": self.shop["currency"],
                         "image_url": image_url,
@@ -170,7 +173,7 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
     summary = {"shop": shop_key, "requested": limit, "batch_capacity": allocated,
                "selected": 0, "attempted": 0, "valid_eans": 0,
                "missing_ean": 0, "technical_errors": 0, "discovery_pages": 0,
-               "cached_variants": 0, "legacy_page_review": 0, "investigated_products": 0,
+               "cached_variants": 0, "legacy_page_review": 0, "vinyl_review": 0, "investigated_products": 0,
                "source_valid_gtins": 0, "unavailable": 0,
                "errors": []}
     source = None
@@ -224,6 +227,16 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
             product_id = str(data.get("product_id") or "")
             source_checked = False
             try:
+                # Older queue entries were created by a looser vinyl filter.
+                # Its fallback format "LP" alone is not evidence of vinyl.
+                product_type = data.get("product_type") if "product_type" in data else data.get("format")
+                if "product_type" not in data and str(product_type or "").strip().upper() == "LP":
+                    product_type = None
+                if not is_new_vinyl({"title": data.get("title_raw"), "product_type": product_type,
+                                     "tags": data.get("tags")}, {"title": data.get("variant_title")}):
+                    queue.defer_onboarded_vinyl_review(shop_key, row)
+                    summary["vinyl_review"] += 1
+                    continue
                 if not product_id:
                     raise SourceBlocked("product identity missing; page requires review")
                 known = page_evidence.get(product_id)
@@ -274,6 +287,8 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
         summary["unique_pages"] = len(investigated_pages)
         if summary["legacy_page_review"]:
             summary["errors"].append({"error": f"{summary['legacy_page_review']} variants need review of old page evidence"})
+        if summary["vinyl_review"]:
+            summary["errors"].append({"error": f"{summary['vinyl_review']} candidates need review of vinyl evidence"})
         if summary["investigated_products"] and not summary["valid_eans"] and not summary["errors"]:
             summary["errors"].append({"error": "No valid EAN in detail batch; source requires review"})
         summary["outcome"] = ("partial" if summary["errors"] else

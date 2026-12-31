@@ -2,15 +2,35 @@ import json
 import unittest
 from pathlib import Path
 import tempfile
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 from scripts.workers.generate_onboarded_workflows import ROOT, workflow_text
 from scripts.monitoring.auto_recovery import TARGET
 from scripts.monitoring.health_history import ART
 from scripts.monitoring.onboarded_health import build_record
+from scripts.monitoring import auto_recovery, health_history
 
 
 class OnboardedWorkflowsTests(unittest.TestCase):
+    def test_run_history_is_split_per_day_to_avoid_github_search_cap(self):
+        now = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
+        with patch.object(auto_recovery, "api", return_value={"total_count": 1, "workflow_runs": [{"id": 1}]}) as api:
+            self.assertEqual(len(list(auto_recovery.history(now))), 5)
+            queries = [call.args[0] for call in api.call_args_list]
+        self.assertEqual(len(queries), 5)
+        self.assertTrue(all("created=" in query and "%3E%3D" not in query for query in queries))
+        with patch.object(auto_recovery, "api", return_value={"total_count": 1001, "workflow_runs": []}):
+            with self.assertRaisesRegex(RuntimeError, "1000-result cap"):
+                list(auto_recovery.history(now))
+
+    def test_health_history_reads_fifteen_distinct_days(self):
+        now = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
+        with patch.object(health_history, "api", return_value={"total_count": 0, "workflow_runs": []}) as api:
+            self.assertEqual(list(health_history.scheduled(now)), [])
+            queries = [call.args[0] for call in api.call_args_list]
+        self.assertEqual(len(queries), 15)
+        self.assertEqual(len(set(queries)), 15)
     def test_one_separate_scheduled_workflow_per_shop_and_lane(self):
         shops = json.loads((ROOT / "config/onboarded-shops.json").read_text(encoding="utf-8"))["shops"]
         starts = {"ean": set(), "price": set()}

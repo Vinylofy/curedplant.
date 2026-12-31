@@ -16,18 +16,20 @@ ART = re.compile(r"scraper-health-(watchdog|[a-z0-9_-]+-(?:price|ean))-(\d+)")
 
 def pages(query, key):
     for page in range(1, 101):
-        values = api(f"{query}&per_page=100&page={page}")[key]
+        data = api(f"{query}&per_page=100&page={page}")
+        if key == "workflow_runs" and data.get("total_count", 0) > 1000:
+            raise RuntimeError("Scheduled run history exceeds GitHub's 1000-result search cap")
+        values = data[key]
         yield from values
-        if len(values) < 100:
+        if len(values) < 100 or (key == "workflow_runs" and page * 100 >= data.get("total_count", 0)):
             return
     raise RuntimeError("Too many results")
 
 
 def scheduled(now):
-    for offset in range(0, 15, 5):
+    for offset in range(15):
         day = now.date() - timedelta(days=offset)
-        start = day - timedelta(days=4)
-        query = f"runs?branch=main&event=schedule&created={start}..{day}"
+        query = f"runs?branch=main&event=schedule&created={day}"
         for r in pages(query, "workflow_runs"):
             if r["status"] == "completed" and TARGET.fullmatch(Path(r["path"]).name):
                 yield r["id"], {k: r[k] for k in ("path", "conclusion", "created_at", "run_attempt", "id")}

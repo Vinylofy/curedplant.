@@ -32,19 +32,20 @@ def incident(name, run):
 
 def scan(now):
     latest = {}
-    since = (now - timedelta(days=4)).date()
-    for page in range(1, 101):
-        data = read(f"runs?branch=main&event=schedule&created=%3E%3D{since}&per_page=100&page={page}")
-        if data["total_count"] > 10000:
-            raise RuntimeError("Incomplete history, inspect Actions directly")
-        for r in data["workflow_runs"]:
-            name = Path(r["path"]).name
-            if not re.fullmatch(r"(?:price-[a-z0-9-]+|ean-detail-[a-z0-9-]+|onboarded-(?:ean|price)-[a-z0-9_]+|groovespin-catalog|album-offer-sources|rarevinyl-source-write|bol-feed-shadow)\.yml", name):
-                continue
-            if name not in latest or r["id"] > latest[name]["id"]:
-                latest[name] = r
-        if len(data["workflow_runs"]) < 100:
-            break
+    for offset in range(5):
+        day = (now - timedelta(days=offset)).date()
+        for page in range(1, 11):
+            data = read(f"runs?branch=main&event=schedule&created={day}&per_page=100&page={page}")
+            if data["total_count"] > 1000:
+                raise RuntimeError(f"Incomplete history for {day}, inspect Actions directly")
+            for r in data["workflow_runs"]:
+                name = Path(r["path"]).name
+                if not re.fullmatch(r"(?:price-[a-z0-9-]+|ean-detail-[a-z0-9-]+|onboarded-(?:ean|price)-[a-z0-9_]+|groovespin-catalog|album-offer-sources|rarevinyl-source-write|bol-feed-shadow)\.yml", name):
+                    continue
+                if name not in latest or r["id"] > latest[name]["id"]:
+                    latest[name] = r
+            if len(data["workflow_runs"]) < 100:
+                break
     if not latest:
         raise RuntimeError("No scraper history")
     result = []

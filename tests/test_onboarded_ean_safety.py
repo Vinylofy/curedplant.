@@ -22,7 +22,8 @@ class Progress:
 class Queue:
     def __init__(self):
         self.rows = [{"id": str(i), "source_url": f"https://demo.com/{i}",
-                      "payload": {"product_id": i + 1, "variant_id": i + 1}} for i in range(3)]
+                      "payload": {"product_id": i + 1, "variant_id": i + 1,
+                                  "title_raw": "Artist - Album Vinyl LP", "format": "Vinyl LP"}} for i in range(3)]
         self.finished = []
     def candidates(self, _shop, limit): return self.rows[:limit]
     def claim(self, _shop, _row): return True
@@ -169,8 +170,8 @@ class OnboardedEanSafetyTests(unittest.TestCase):
             def close(self): pass
         progress, queue = Progress(), Queue()
         queue.rows = [
-            {"id": "1", "source_url": "https://demo.com/record?variant=1", "payload": {"product_id": 9, "variant_id": 1}},
-            {"id": "2", "source_url": "https://demo.com/record?variant=2", "payload": {"product_id": 9, "variant_id": 2}},
+            {"id": "1", "source_url": "https://demo.com/record?variant=1", "payload": {"product_id": 9, "variant_id": 1, "format": "Vinyl LP"}},
+            {"id": "2", "source_url": "https://demo.com/record?variant=2", "payload": {"product_id": 9, "variant_id": 2, "format": "Vinyl LP"}},
         ]
         with tempfile.TemporaryDirectory() as output, \
              patch("scripts.workers.onboarded_ean.Path") as path, \
@@ -207,6 +208,31 @@ class OnboardedEanSafetyTests(unittest.TestCase):
         self.assertEqual(result["legacy_page_review"], 1)
         self.assertEqual(result["status"], "red")
         self.assertEqual(progress.state["budget"]["reserved"], 0)
+
+    def test_old_non_vinyl_candidate_is_held_without_detail_or_import(self):
+        class FakeSource:
+            def __init__(self, shop): self.shop = shop
+            def detail(self, row): raise AssertionError("non-vinyl page must not be fetched")
+            def close(self): pass
+        class ReviewQueue(Queue):
+            def __init__(self):
+                super().__init__()
+                self.rows = self.rows[:1]
+                self.rows[0]["payload"].update(title_raw="Magical Overtures: 10 Exciting Piano Solos", format="Print Music")
+                self.reviewed = []
+            def defer_onboarded_vinyl_review(self, _shop, row): self.reviewed.append(row)
+        progress, queue = Progress(), ReviewQueue()
+        with tempfile.TemporaryDirectory() as output, \
+             patch("scripts.workers.onboarded_ean.Path") as path, \
+             patch("scripts.workers.onboarded_ean.load_shop", return_value={"domain": "demo.com"}):
+            from pathlib import Path
+            path.return_value = Path(output)
+            result = execute("demo", 1, progress=progress, queue=queue, source_factory=FakeSource, today="2026-12-31")
+        self.assertEqual(result["attempted"], 0)
+        self.assertEqual(result["vinyl_review"], 1)
+        self.assertEqual(result["status"], "red")
+        self.assertEqual(len(queue.reviewed), 1)
+        self.assertEqual(queue.finished, [])
 
     def test_preview_reads_queue_without_source_or_progress_writes(self):
         progress, queue = Progress(), Queue()

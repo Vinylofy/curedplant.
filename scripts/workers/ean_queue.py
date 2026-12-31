@@ -250,6 +250,18 @@ class EanQueue:
                 where shop_id=%s and id=%s and coalesce(ean_enrichment_status,'pending')<>'found'
             """, (shop, row["id"]))
 
+    def defer_onboarded_vinyl_review(self, shop, row):
+        """Keep old, unconfirmed candidates out of source requests and imports."""
+        with db_connection() as conn, conn.cursor() as cur:
+            cur.execute("""
+                update public.shop_product_links
+                set last_detail_scraped_at=now(), ean_enrichment_status='technical_error',
+                    ean_last_result='vinyl_evidence_incomplete',
+                    ean_last_error='Saved listing does not establish that this is vinyl',
+                    ean_next_attempt_at=null
+                where shop_id=%s and id=%s and coalesce(ean_enrichment_status,'pending')<>'found'
+            """, (shop, row["id"]))
+
     def candidates(self, shop, limit):
         order = ("l.last_seen_at desc nulls last, l.first_seen_at asc, l.id asc"
                  if shop == "soundshaarlem" else "l.first_seen_at asc, l.id asc")

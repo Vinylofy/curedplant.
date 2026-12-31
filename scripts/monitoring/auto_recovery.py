@@ -22,15 +22,17 @@ def api(path, method="GET"):
 
 
 def history(now):
-    since = (now - timedelta(days=4)).date()
-    for page in range(1, 101):
-        data = api(f"runs?branch=main&event=schedule&created=%3E%3D{since}&per_page=100&page={page}")
-        if data["total_count"] > 10000:
-            raise RuntimeError("Scheduled run window incomplete")
-        yield from data["workflow_runs"]
-        if len(data["workflow_runs"]) < 100:
-            return
-    raise RuntimeError("Scheduled run window exceeded pagination bound")
+    # GitHub caps filtered run searches at 1,000 results. Query each UTC day
+    # separately and fail closed if even a single day exceeds that cap.
+    for offset in range(5):
+        day = (now - timedelta(days=offset)).date()
+        for page in range(1, 11):
+            data = api(f"runs?branch=main&event=schedule&created={day}&per_page=100&page={page}")
+            if data["total_count"] > 1000:
+                raise RuntimeError(f"Scheduled run history exceeds GitHub's 1000-result cap for {day}")
+            yield from data["workflow_runs"]
+            if len(data["workflow_runs"]) < 100:
+                break
 
 
 def decision(runs, now):
