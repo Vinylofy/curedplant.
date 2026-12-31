@@ -9,7 +9,7 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "36 1 * * *"
+    - cron: "36 1,13 * * *"
 
 permissions:
   contents: write
@@ -20,6 +20,6 @@ jobs:
     with:
       shop: "redcat_ca"
       mode: "ean"
-      limit: "250"
+      limit: "0"
       write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

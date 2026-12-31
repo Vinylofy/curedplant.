@@ -51,12 +51,8 @@ jobs:
         id: scrape
         run: |
           set -euo pipefail
-          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -gt 250 ]; then
-            echo "EAN limit is capped at 250 records per shop"
-            exit 1
-          fi
-          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -lt 1 ]; then
-            echo "EAN limit must be positive"
+          if [ "${{ inputs.limit }}" -lt 0 ]; then
+            echo "Run limit cannot be negative"
             exit 1
           fi
           args=(--shop "${{ inputs.shop }}" --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}")

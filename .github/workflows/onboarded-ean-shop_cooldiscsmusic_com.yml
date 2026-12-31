@@ -9,7 +9,7 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "24 3 * * *"
+    - cron: "24 3,15 * * *"
 
 permissions:
   contents: write
@@ -20,6 +20,6 @@ jobs:
     with:
       shop: "shop_cooldiscsmusic_com"
       mode: "ean"
-      limit: "250"
+      limit: "0"
       write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit

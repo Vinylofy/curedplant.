@@ -31,6 +31,28 @@ class Queue:
 
 
 class OnboardedEanSafetyTests(unittest.TestCase):
+    def test_existing_exhausted_daily_ledger_does_not_block_new_run(self):
+        class FakeSource:
+            calls = 0
+            def __init__(self, shop): self.shop = shop
+            def detail(self, row):
+                FakeSource.calls += 1
+                return {"ean": "08719262044807", "domain": "demo.com", "country": "NL",
+                        "variant_gtins": {"1": "08719262044807"}}
+            def close(self): pass
+        progress, queue = Progress(), Queue()
+        queue.rows = queue.rows[:1]
+        progress.state["budget"] = {"date": "2026-12-31", "reserved": 250}
+        with tempfile.TemporaryDirectory() as output, \
+             patch("scripts.workers.onboarded_ean.Path") as path, \
+             patch("scripts.workers.onboarded_ean.load_shop", return_value={"domain": "demo.com", "country": "NL", "currency": "EUR"}):
+            from pathlib import Path
+            path.return_value = Path(output)
+            result = execute("demo", 1, progress=progress, queue=queue, source_factory=FakeSource, today="2026-12-31")
+        self.assertEqual(FakeSource.calls, 1)
+        self.assertEqual(result["attempted"], 1)
+        self.assertEqual(progress.state["budget"]["reserved"], 250)
+
     def test_existing_price_and_legacy_evidence_never_becomes_complete_page(self):
         class Cursor:
             def __init__(self): self.query = 0
@@ -140,7 +162,7 @@ class OnboardedEanSafetyTests(unittest.TestCase):
         self.assertEqual(result["attempted"], 1)
         self.assertEqual(result["cached_variants"], 1)
         self.assertEqual(result["valid_eans"], 2)
-        self.assertEqual(progress.state["budget"]["reserved"], 1)
+        self.assertEqual(progress.state["budget"]["reserved"], 0)
 
     def test_legacy_page_is_held_for_review_without_source_request(self):
         class FakeSource:
@@ -201,7 +223,7 @@ class OnboardedEanSafetyTests(unittest.TestCase):
             result = execute("demo", 3, progress=progress, queue=queue, source_factory=BlockedSource, today="2026-12-31")
         self.assertEqual(result["attempted"], 1)
         self.assertEqual(len(queue.finished), 1)
-        self.assertEqual(progress.state["budget"]["reserved"], 1)
+        self.assertEqual(progress.state["budget"]["reserved"], 0)
         self.assertEqual(result["status"], "red")
 
 

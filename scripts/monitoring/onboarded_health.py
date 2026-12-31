@@ -24,7 +24,8 @@ def build_record(shop, mode, limit, write, outcome, started_at, run_id):
                                  valid_price_observations=rows, unique_pages=scan.get("pages_scanned"))
     if mode == "ean":
         record["metrics"].update(
-            intended_products=summary.get("selected"),
+            intended_products=(summary.get("investigated_products") if summary.get("continuation_required")
+                               else summary.get("selected")),
             investigated_products=summary.get("investigated_products"),
             unique_pages=summary.get("unique_pages"),
             valid_gtins=summary.get("valid_eans"),

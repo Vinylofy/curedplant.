@@ -15,7 +15,8 @@ def workflow_text(shop: dict, mode: str, position: int) -> str:
     minute_of_day = position * 6 + (0 if mode == "ean" else 360)
     hour, minute = divmod(minute_of_day, 60)
     label = "EAN" if mode == "ean" else "Price"
-    limit = "250" if mode == "ean" else "0"
+    limit = "0"
+    hours = f"{hour},{hour + 12}" if mode == "ean" else str(hour)
     return f'''name: Onboarded {shop["name"]} {label}
 
 on:
@@ -27,7 +28,7 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "{minute} {hour} * * *"
+    - cron: "{minute} {hours} * * *"
 
 permissions:
   contents: write

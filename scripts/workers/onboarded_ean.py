@@ -1,8 +1,8 @@
 """Durable EAN discovery for the generic onboarded Shopify shops.
 
 Listing discovery is checkpointed per shop and detail work is delegated to the
-existing ``shop_product_links`` queue.  A URL with a found EAN is never opened
-again; only pending URLs consume the daily budget.
+existing ``shop_product_links`` queue. Previously observed product pages are
+reused without repeat detail requests; runs continue from durable progress.
 """
 from __future__ import annotations
 
@@ -11,11 +11,12 @@ import copy
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.importers.common import infer_artist_title, normalize_text, strict_normalize_gtin
-from scripts.workers.ean_progress import GitHubProgress, day_key, initial_state, reserve, validate_state
+from scripts.workers.ean_progress import GitHubProgress, day_key, validate_state
 from scripts.workers.ean_queue import EanQueue
 from scripts.workers.onboarded_shop import (
     CATALOG_PAGE_SIZE,
@@ -28,7 +29,10 @@ from scripts.workers.onboarded_shop import (
     variant_barcode,
 )
 
-DAILY_LIMIT = 250
+# Limit one job's memory and runtime, not the number of EAN checks per day.
+# Subsequent runs resume from the persistent queue and may run the same day.
+MAX_BATCH_VARIANTS = 2000
+MAX_JOB_SECONDS = 25 * 60
 MAX_DISCOVERY_PAGES = 25
 REVISIT_AFTER_DAYS = 7
 
@@ -138,18 +142,17 @@ class OnboardedEanSource:
         self.source.rules = None
 
 
-def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
+def execute(shop_key: str, limit: int = 0, *, write: bool = True,
             progress=None, queue=None, source_factory=OnboardedEanSource, today=None) -> dict:
+    if limit < 0:
+        raise ValueError("EAN run limit cannot be negative")
+    allocated = min(limit, MAX_BATCH_VARIANTS) if limit else MAX_BATCH_VARIANTS
     if not write:
-        # A preview must not visit product pages: without a persisted budget it
-        # could repeat known pages or exceed the shop's real daily limit.
+        # A preview must not visit product pages or mutate durable progress.
         progress, queue = progress or GitHubProgress(shop_key), queue or EanQueue()
         state = copy.deepcopy(progress.load())
-        if int(state.get("budget_limit", 0)) < DAILY_LIMIT:
-            state["budget_limit"] = DAILY_LIMIT
         state = validate_state(state, shop_key)
-        allocated = reserve(state, limit, today or day_key())
-        selected = queue.candidates(shop_key, allocated) if allocated else []
+        selected = queue.candidates(shop_key, min(allocated, 250))
         summary = {"shop": shop_key, "requested": limit, "selected": len(selected),
                    "attempted": 0, "valid_eans": 0, "technical_errors": 0,
                    "errors": [], "outcome": "preview_no_source_requests", "status": "waiting"}
@@ -158,30 +161,20 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
         path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
         return summary
-    if not 1 <= limit <= DAILY_LIMIT:
-        raise ValueError(f"onboarded EAN limit must be 1..{DAILY_LIMIT}")
     progress = progress or GitHubProgress(shop_key)
     queue = queue or EanQueue()
     today = today or day_key()
     state = progress.load()
-    # Older/missing generic checkpoints used the default 100-record budget.
-    # Preserve their cursor but explicitly upgrade the onboarded lane to 250.
-    if int(state.get("budget_limit", 0)) < DAILY_LIMIT:
-        state["budget_limit"] = DAILY_LIMIT
     state = validate_state(state, shop_key)
-    allocated = reserve(state, limit, today)
-    summary = {"shop": shop_key, "requested": limit, "reserved": allocated,
+    deadline = time.monotonic() + MAX_JOB_SECONDS
+    summary = {"shop": shop_key, "requested": limit, "batch_capacity": allocated,
                "selected": 0, "attempted": 0, "valid_eans": 0,
                "missing_ean": 0, "technical_errors": 0, "discovery_pages": 0,
                "cached_variants": 0, "legacy_page_review": 0, "investigated_products": 0,
                "source_valid_gtins": 0,
                "errors": []}
-    progress.save(state)
     source = None
     try:
-        if allocated == 0:
-            summary["outcome"] = "daily_budget_exhausted"
-            return summary
         selected_by_url = {row["source_url"]: row for row in queue.candidates(shop_key, allocated)}
         cursor = state["cursor"]
         shop = load_shop(shop_key)
@@ -202,7 +195,7 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
 
         source = source_factory(shop)
         for _ in range(MAX_DISCOVERY_PAGES):
-            if len(selected_by_url) >= allocated or cursor.get("exhausted"):
+            if len(selected_by_url) >= allocated or cursor.get("exhausted") or time.monotonic() >= deadline:
                 break
             rows, following = source.catalog(cursor)
             following["page_size"] = new_page_size
@@ -216,10 +209,15 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
 
         selected = list(selected_by_url.values())[:allocated]
         summary["selected"] = len(selected)
+        if time.monotonic() >= deadline or len(selected) >= allocated:
+            summary["continuation_required"] = True
         page_evidence = queue.onboarded_page_evidence(shop_key, selected)
         unique_gtins = set()
         investigated_pages = set()
         for row in selected:
+            if time.monotonic() >= deadline:
+                summary["continuation_required"] = True
+                break
             if not queue.claim(shop_key, row):
                 continue
             data = row.get("payload") or {}
@@ -263,8 +261,7 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
                 unique_gtins.add(result["ean"])
             elif not result.get("error"):
                 summary["missing_ean"] += 1
-            # Stop on explicit source restrictions. Do not keep sending the
-            # remaining budget to a source that is blocking this worker.
+            # Stop on explicit source restrictions; never work around a block.
             if result.get("error") and re.search(r"\bHTTP (?:401|403|429)\b|robots\.txt disallows", result["error"]):
                 break
         summary["unique_valid_gtins"] = len(unique_gtins)
@@ -273,7 +270,8 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
             summary["errors"].append({"error": f"{summary['legacy_page_review']} variants need review of old page evidence"})
         if summary["investigated_products"] and not summary["valid_eans"] and not summary["errors"]:
             summary["errors"].append({"error": "No valid EAN in detail batch; source requires review"})
-        summary["outcome"] = "completed" if not summary["errors"] else "partial"
+        summary["outcome"] = ("partial" if summary["errors"] else
+                              "continuation_required" if summary.get("continuation_required") else "completed")
     except Exception as exc:
         summary["errors"].append({"error": error_text(exc)})
         summary["outcome"] = "failed"
@@ -283,10 +281,8 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
         summary["next_cursor"] = state["cursor"]
         summary["status"] = ("red" if summary["errors"] else
                              "green" if summary["investigated_products"] else "waiting")
-        # A claim skip or an early source stop does not consume a detail check.
-        # Persist only after the run is done; if the runner dies mid-run the
-        # original reservation remains, safely preventing budget overspend.
-        state["budget"]["reserved"] -= allocated - summary["attempted"]
+        # Keep older budget state untouched for compatibility. Queue writes
+        # and page checkpoints remain durable across repeated same-day runs.
         progress.save(state)
         path = Path("output/onboarded") / f"{shop_key}-ean-queue-summary.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -298,7 +294,7 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shop", required=True)
-    parser.add_argument("--limit", type=int, default=DAILY_LIMIT)
+    parser.add_argument("--limit", type=int, default=0, help="0 uses the time-bounded per-job batch; no daily limit")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     result = execute(args.shop, args.limit, write=args.write)

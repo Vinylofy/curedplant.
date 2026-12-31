@@ -9,9 +9,9 @@ on:
         default: ""
         type: string
       limit:
-        description: "Maximum EAN records per shop for this run (maximum 250)"
+        description: "Maximum EAN candidates for this run; 0 uses the time-bounded batch"
         required: false
-        default: "250"
+        default: "0"
         type: string
       write:
         description: "Write EAN-validated products (prices are untouched)"
@@ -55,6 +55,6 @@ jobs:
     with:
       shop: ${{ matrix.shop }}
       mode: ean
-      limit: ${{ inputs.limit || '250' }}
+      limit: ${{ inputs.limit || '0' }}
       write: ${{ github.event_name == 'schedule' || inputs.write || false }}
     secrets: inherit
