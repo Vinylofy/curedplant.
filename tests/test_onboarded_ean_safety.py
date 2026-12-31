@@ -271,6 +271,23 @@ class OnboardedEanSafetyTests(unittest.TestCase):
         self.assertEqual(len(queue.finished), 1)
         self.assertEqual(progress.state["budget"]["reserved"], 0)
         self.assertEqual(result["status"], "red")
+        self.assertFalse(result["recovery"]["retry_safe"])
+
+    def test_transient_detail_failure_produces_durable_queue_retry_evidence(self):
+        class FakeSource:
+            def __init__(self, shop): self.shop = shop
+            def detail(self, row): raise SourceBlocked("HTTP 503: https://demo.com/x")
+            def close(self): pass
+        progress, queue = Progress(), Queue()
+        queue.rows = queue.rows[:1]
+        with tempfile.TemporaryDirectory() as output, \
+             patch("scripts.workers.onboarded_ean.Path") as path, \
+             patch("scripts.workers.onboarded_ean.load_shop", return_value={"domain": "demo.com"}):
+            from pathlib import Path
+            path.return_value = Path(output)
+            result = execute("demo", 1, progress=progress, queue=queue, source_factory=FakeSource, today="2026-12-31")
+        self.assertEqual(result["recovery"], {"version": 1, "phase": "ean_durable_queue", "retry_safe": True, "reasons": ["http_503"]})
+        self.assertEqual(len(queue.finished), 1)
 
 
 if __name__ == "__main__":

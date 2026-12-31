@@ -18,6 +18,7 @@ from pathlib import Path
 from scripts.importers.common import infer_artist_title, normalize_text, strict_normalize_gtin
 from scripts.workers.ean_progress import GitHubProgress, day_key, validate_state
 from scripts.workers.ean_queue import EanQueue
+from scripts.monitoring.recovery_evidence import retry_evidence, transient_source_reason
 from scripts.workers.onboarded_shop import (
     CATALOG_PAGE_SIZE,
     Source,
@@ -265,7 +266,8 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
                     result = {"ean": None, "error": message,
                               "domain": source.shop["domain"]}
                     summary["technical_errors"] += 1
-                    summary["errors"].append({"url": row["source_url"], "error": result["error"]})
+                    summary["errors"].append({"url": row["source_url"], "error": result["error"],
+                        "retry_reason": transient_source_reason(message) if isinstance(exc, SourceBlocked) else None})
             queue.finish(shop_key, row, result)
             summary["investigated_products"] += 1
             investigated_pages.add(product_id)
@@ -294,7 +296,8 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
         summary["outcome"] = ("partial" if summary["errors"] else
                               "continuation_required" if summary.get("continuation_required") else "completed")
     except Exception as exc:
-        summary["errors"].append({"error": error_text(exc)})
+        summary["errors"].append({"error": error_text(exc),
+            "retry_reason": transient_source_reason(error_text(exc)) if isinstance(exc, SourceBlocked) else None})
         summary["outcome"] = "failed"
     finally:
         if source is not None:
@@ -302,6 +305,10 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
         summary["next_cursor"] = state["cursor"]
         summary["status"] = ("red" if summary["errors"] else
                              "green" if summary["investigated_products"] else "waiting")
+        reasons = [item.get("retry_reason") for item in summary["errors"]]
+        if summary["missing_ean"] or summary["vinyl_review"] or summary["legacy_page_review"]:
+            reasons.append(None)
+        summary["recovery"] = retry_evidence("ean_durable_queue", reasons)
         # Keep older budget state untouched for compatibility. Queue writes
         # and page checkpoints remain durable across repeated same-day runs.
         progress.save(state)

@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from scripts.monitoring.auto_recovery import api, TARGET, FAILED
 
-ART = re.compile(r"scraper-health-(watchdog|[a-z0-9_-]+-(?:price|ean))-(\d+)")
+ART = re.compile(r"scraper-health-(watchdog|[a-z0-9_-]+-(?:price|ean))-(\d+)(?:-attempt-(\d+))?")
 
 
 def pages(query, key):
@@ -69,6 +69,10 @@ def collect(directory):
         rid = run["id"]
         if int(match[2]) != rid:
             continue
+        if rid in scheduled_runs and Path(scheduled_runs[rid]["path"]).name.startswith("onboarded-"):
+            expected_attempt = scheduled_runs[rid].get("run_attempt", 1)
+            if int(match[3] or 1) != expected_attempt:
+                continue
         key = rid
         if match[1] == "watchdog":
             if key == int(os.environ["GITHUB_RUN_ID"]):

@@ -2,16 +2,19 @@
 import argparse
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+from zipfile import BadZipFile, ZipFile
 
 ROOT = ".github/workflows/"
 WATCH = ROOT + "scraper-health-watchdog.yml"
 TARGET = re.compile(r"(?:price-[a-z0-9-]+|ean-detail-[a-z0-9-]+|onboarded-(?:ean|price)-[a-z0-9_]+|groovespin-catalog|album-offer-sources|rarevinyl-source-write|bol-feed-shadow)\.yml")
 FAILED = {"failure", "timed_out"}
+SAFE_REASONS = {"http_500", "http_502", "http_503", "http_504", "network_transient"}
 
 
 def api(path, method="GET"):
@@ -33,6 +36,75 @@ def history(now):
             yield from data["workflow_runs"]
             if len(data["workflow_runs"]) < 100:
                 break
+
+
+def workflow_creation_times():
+    """Fetch the workflow inventory once, rather than one query per shop."""
+    result = {}
+    for page in range(1, 101):
+        data = api(f"workflows?per_page=100&page={page}")
+        workflows = data["workflows"]
+        for workflow in workflows:
+            result[workflow["path"]] = workflow.get("created_at")
+        if len(workflows) < 100:
+            return result
+    raise RuntimeError("Workflow inventory exceeded pagination bound")
+
+
+def awaiting_first_run(path, created_at, now):
+    """Give newly registered per-shop workflows time for their first cron."""
+    if not Path(path).name.startswith("onboarded-") or not created_at:
+        return False
+    try:
+        created = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+        return timedelta(0) <= now - created < timedelta(hours=48)
+    except (TypeError, ValueError):
+        return False
+
+
+def source_retry_safe(record, workflow, run):
+    """Trust only matching first-attempt evidence and a narrow source failure."""
+    match = re.fullmatch(r"onboarded-(price|ean)-([a-z0-9_]+)\.yml", workflow)
+    if not match or not isinstance(record, dict):
+        return False
+    mode, shop = match.groups()
+    recovery = record.get("recovery")
+    if not isinstance(recovery, dict):
+        return False
+    expected_phase = "source_before_import" if mode == "price" else "ean_durable_queue"
+    reasons = recovery.get("reasons")
+    return (str(record.get("run_id")) == str(run["id"]) and record.get("run_attempt") == 1
+            and record.get("shop_id") == shop and record.get("scraper_id") == shop
+            and record.get("function") == mode and record.get("run_type") == f"onboarded-{mode}"
+            and record.get("technical_status") == "failed" and record.get("exit_code") == 1
+            and recovery.get("version") == 1 and recovery.get("phase") == expected_phase
+            and recovery.get("retry_safe") is True and isinstance(reasons, list)
+            and bool(reasons) and all(isinstance(reason, str) and reason in SAFE_REASONS for reason in reasons))
+
+
+def onboarded_retry_evidence(workflow, run):
+    """Read the compact artifact for precisely this failed first attempt."""
+    match = re.fullmatch(r"onboarded-(price|ean)-([a-z0-9_]+)\.yml", workflow)
+    if not match:
+        return False
+    mode, shop = match.groups()
+    name = f"scraper-health-{shop}-{mode}-{run['id']}-attempt-1"
+    try:
+        artifacts = api(f"runs/{int(run['id'])}/artifacts?per_page=100")["artifacts"]
+        matches = [item for item in artifacts if item.get("name") == name and not item.get("expired")]
+        if len(matches) != 1:
+            return False
+        blob = subprocess.check_output(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{int(matches[0]['id'])}/zip"])
+        if len(blob) > 2_000_000:
+            return False
+        with ZipFile(BytesIO(blob)) as archive:
+            files = [info for info in archive.infolist() if not info.is_dir()]
+            if len(files) != 1 or files[0].file_size > 100_000 or not files[0].filename.endswith(".json"):
+                return False
+            record = json.loads(archive.read(files[0]))
+        return source_retry_safe(record, workflow, run)
+    except (subprocess.CalledProcessError, OSError, KeyError, TypeError, ValueError, BadZipFile):
+        return False
 
 
 def decision(runs, now):
@@ -71,20 +143,28 @@ def reconcile(now, apply=False):
     problems = []
     lines = ["## Scraper recovery", "", "|Workflow|State|Consecutive failures (window)|Run|",
              "|---|---|---:|---|"]
-    for file in sorted(Path(ROOT).glob("*.yml")):
-        path = str(file)
+    files = sorted(Path(ROOT).glob("*.yml"))
+    needs_inventory = any(file.name.startswith("onboarded-") and TARGET.fullmatch(file.name)
+                          and re.search(r"^  schedule:", file.read_text(), re.M)
+                          and not grouped.get(file.as_posix()) for file in files)
+    creation_times = workflow_creation_times() if needs_inventory else {}
+    for file in files:
+        path = file.as_posix()
         if path != WATCH and not TARGET.fullmatch(file.name):
             continue
         if not re.search(r"^  schedule:", file.read_text(), re.M):
             continue
         runs = grouped[path]
         state, streak = decision(runs, now)
+        if state == "missing" and awaiting_first_run(path, creation_times.get(path), now):
+            state = "awaiting first scheduled run"
         latest = max(runs, key=lambda r: (r["created_at"], r["id"]), default={})
         rid = latest.get("id")
-        # Source errors can include 403/429. The onboarded worker must not be
-        # retried blindly until the existing logs identify a safe cause.
+        # One retry per uninterrupted incident, and only with evidence that
+        # the source failed before a price import or within the durable EAN queue.
         if file.name.startswith("onboarded-") and state == "retry":
-            state = "investigate"
+            if streak != 1 or not onboarded_retry_evidence(file.name, latest):
+                state = "investigate"
         if path == WATCH:
             # A repair can be verified manually before the next scheduled check.
             checks = api("workflows/scraper-health-watchdog.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]

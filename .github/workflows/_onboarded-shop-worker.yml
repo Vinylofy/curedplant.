@@ -100,7 +100,7 @@ jobs:
         if: always() && steps.health_start.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: scraper-health-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}
+          name: scraper-health-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: output/scraper-health/runs/${{ inputs.shop }}-${{ inputs.mode }}.json
           if-no-files-found: error
           retention-days: 14
@@ -108,7 +108,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: onboarded-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}
+          name: onboarded-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: output/onboarded/
           if-no-files-found: ignore
           retention-days: 14

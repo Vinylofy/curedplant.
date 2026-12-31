@@ -29,6 +29,7 @@ from scripts.importers.common import (
     run_import,
 )
 from scripts.workers.shipping_verification import verify_shipping
+from scripts.monitoring.recovery_evidence import retry_evidence, transient_source_reason
 
 AGENT = "CuredPlant-Catalog/1.0 (+https://www.vinylofy.com)"
 CAP = 2_000_000
@@ -409,6 +410,13 @@ def main() -> None:
             stored_ean_lookup=stored_ean_lookup,
         )
     except SourceBlocked as exc:
+        # This failure happened before the import started, so a bounded retry
+        # cannot repeat an uncertain database commit.
+        failure = {"shop": shop["key"], "domain": shop["domain"], "mode": args.mode,
+                   "write": args.write, "recovery": retry_evidence(
+                       "source_before_import", [transient_source_reason(str(exc))])}
+        (args.output / f"{args.shop}-{args.mode}.json").write_text(
+            json.dumps(failure, indent=2) + "\n", encoding="utf-8")
         print(f"{shop['domain']}: deferred: {exc}")
         raise SystemExit(2) from exc
     if args.limit:

@@ -17,6 +17,9 @@ def build_record(shop, mode, limit, write, outcome, started_at, run_id):
     summary = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
     record["technical_status"] = "success" if outcome == "success" else "failed"
     record["exit_code"] = 0 if outcome == "success" else 1
+    record["run_attempt"] = int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
+    if outcome == "failure" and write and isinstance(summary.get("recovery"), dict):
+        record["recovery"] = summary["recovery"]
     if mode == "price":
         rows = summary.get("rows")
         scan = summary.get("scan") or {}
