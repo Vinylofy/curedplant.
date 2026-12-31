@@ -5,7 +5,8 @@
     "page": 4,
     "seed": 0,
     "exhausted": true,
-    "exhausted_on": "2026-12-31"
+    "exhausted_on": "2026-12-31",
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
