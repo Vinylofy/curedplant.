@@ -2,8 +2,10 @@
   "version": 1,
   "shop": "phoenix_sounds_co_uk",
   "cursor": {
-    "page": 3,
-    "seed": 0
+    "page": 4,
+    "seed": 0,
+    "exhausted": true,
+    "exhausted_on": "2026-12-31"
   },
   "budget_limit": 250,
   "budget": {
