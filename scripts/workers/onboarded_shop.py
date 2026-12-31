@@ -253,6 +253,8 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 continue
             image = product.get("images")
             image_url = image[0].get("src") if isinstance(image, list) and image and isinstance(image[0], dict) else (image[0] if isinstance(image, list) and image else None)
+            available = variant.get("available", product.get("available"))
+            availability = "in_stock" if available is True else "out_of_stock" if available is False else "unknown"
             seen_eans.add(barcode)
             rows.append({
                 "product_id": product.get("id"),
@@ -267,7 +269,7 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 # price later when a valid offer is available.
                 "price": price if price is not None else "",
                 "currency": shop["currency"],
-                "availability": "in_stock" if variant.get("available", product.get("available")) else "out_of_stock",
+                "availability": availability,
                 "format": product.get("product_type") or variant.get("title") or "LP",
                 "image_url": image_url,
                 "scraped_at": observed,

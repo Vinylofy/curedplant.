@@ -14,7 +14,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from scripts.importers.common import infer_artist_title, normalize_text
+from scripts.importers.common import infer_artist_title, normalize_text, strict_normalize_gtin
 from scripts.workers.ean_progress import GitHubProgress, day_key, initial_state, reserve, validate_state
 from scripts.workers.ean_queue import EanQueue
 from scripts.workers.onboarded_shop import (
@@ -39,6 +39,24 @@ def error_text(exc: Exception) -> str:
     if database_url:
         text = text.replace(database_url, "<database connection>")
     return re.sub(r"postgres(?:ql)?://\S+|password=\S+", "<redacted>", text)
+
+
+def result_from_page_evidence(shop: dict, row: dict, variant_gtins: dict, *, kind: str = "complete") -> dict:
+    payload = row.get("payload") or {}
+    variant_id = str(payload.get("variant_id") or "")
+    if not variant_id or variant_id not in variant_gtins:
+        raise SourceBlocked("listing variant absent from saved detail evidence")
+    raw_ean = variant_gtins[variant_id]
+    ean = strict_normalize_gtin(raw_ean) if raw_ean else None
+    if raw_ean and not ean:
+        raise SourceBlocked("invalid GTIN in saved detail evidence")
+    artist, title = infer_artist_title(payload.get("artist_raw"), payload.get("title_raw"))
+    if not artist:
+        artist, title = infer_artist_title(payload.get("vendor"), title)
+    return {"source_url": row["source_url"], "ean": ean, "artist": artist, "title": title,
+            "format": payload.get("format") or "LP", "image_url": payload.get("image_url"),
+            "domain": shop["domain"], "country": shop["country"], "currency": shop["currency"],
+            "variant_gtins": variant_gtins, "page_evidence_kind": kind}
 
 
 class OnboardedEanSource:
@@ -107,26 +125,14 @@ class OnboardedEanSource:
         variants = detail.get("variants")
         if not isinstance(variants, list):
             raise SourceBlocked("detail response has no variants list")
-        selected = next((candidate for candidate in variants
-                         if isinstance(candidate, dict) and str(candidate.get("id")) == variant_id), None)
-        if selected is None:
+        if not any(isinstance(candidate, dict) and str(candidate.get("id")) == variant_id for candidate in variants):
             raise SourceBlocked("listing variant missing from detail response")
-        ean = variant_barcode(selected)
-        artist, title = infer_artist_title(payload.get("artist_raw"), payload.get("title_raw"))
-        if not artist:
-            artist, title = infer_artist_title(payload.get("vendor"), title)
-        return {
-            "source_url": row["source_url"],
-            "ean": ean,
-            "artist": artist,
-            "title": title,
-            "format": payload.get("format") or "LP",
-            "image_url": payload.get("image_url"),
-            "domain": self.shop["domain"],
-            "country": self.shop["country"],
-            "currency": self.shop["currency"],
-            "available": selected.get("available"),
-        }
+        product_id = str(payload.get("product_id") or "")
+        if not product_id or str(detail.get("id") or "") != product_id:
+            raise SourceBlocked("detail product identity does not match listing")
+        variant_gtins = {str(candidate["id"]): variant_barcode(candidate) for candidate in variants
+                         if isinstance(candidate, dict) and candidate.get("id") is not None}
+        return result_from_page_evidence(self.shop, row, variant_gtins)
 
     def close(self) -> None:
         self.source.rules = None
@@ -167,6 +173,8 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
     summary = {"shop": shop_key, "requested": limit, "reserved": allocated,
                "selected": 0, "attempted": 0, "valid_eans": 0,
                "missing_ean": 0, "technical_errors": 0, "discovery_pages": 0,
+               "cached_variants": 0, "legacy_page_review": 0, "investigated_products": 0,
+               "source_valid_gtins": 0,
                "errors": []}
     progress.save(state)
     source = None
@@ -208,27 +216,62 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
 
         selected = list(selected_by_url.values())[:allocated]
         summary["selected"] = len(selected)
+        page_evidence = queue.onboarded_page_evidence(shop_key, selected)
+        unique_gtins = set()
+        investigated_pages = set()
         for row in selected:
             if not queue.claim(shop_key, row):
                 continue
-            summary["attempted"] += 1
+            data = row.get("payload") or {}
+            product_id = str(data.get("product_id") or "")
+            source_checked = False
             try:
-                result = source.detail(row)
+                if not product_id:
+                    raise SourceBlocked("product identity missing; page requires review")
+                known = page_evidence.get(product_id)
+                if isinstance(known, dict):
+                    variant_id = str(data.get("variant_id") or "")
+                    variants = known.get("variants") or {}
+                    incomplete = (variant_id not in variants or variants.get(variant_id) is False or
+                                  (known.get("kind") != "complete" and not variants.get(variant_id)))
+                    if incomplete:
+                        queue.defer_onboarded_page_review(shop_key, row)
+                        summary["legacy_page_review"] += 1
+                        continue
+                    result = result_from_page_evidence(shop, row, variants, kind=known.get("kind", "legacy"))
+                    summary["cached_variants"] += 1
+                else:
+                    summary["attempted"] += 1
+                    source_checked = True
+                    result = source.detail(row)
             except Exception as exc:
                 result = {"ean": None, "error": error_text(exc),
                           "domain": source.shop["domain"]}
                 summary["technical_errors"] += 1
                 summary["errors"].append({"url": row["source_url"], "error": result["error"]})
             queue.finish(shop_key, row, result)
+            summary["investigated_products"] += 1
+            investigated_pages.add(product_id)
+            if isinstance(result.get("variant_gtins"), dict):
+                # Legacy evidence may cover just one variant. Never silently
+                # upgrade that partial mapping into a complete page snapshot.
+                if product_id not in page_evidence:
+                    page_evidence[product_id] = {"kind": "complete", "variants": result["variant_gtins"]}
             if result.get("ean"):
                 summary["valid_eans"] += 1
+                summary["source_valid_gtins"] += int(source_checked)
+                unique_gtins.add(result["ean"])
             elif not result.get("error"):
                 summary["missing_ean"] += 1
             # Stop on explicit source restrictions. Do not keep sending the
             # remaining budget to a source that is blocking this worker.
             if result.get("error") and re.search(r"\bHTTP (?:401|403|429)\b|robots\.txt disallows", result["error"]):
                 break
-        if summary["attempted"] and not summary["valid_eans"] and not summary["errors"]:
+        summary["unique_valid_gtins"] = len(unique_gtins)
+        summary["unique_pages"] = len(investigated_pages)
+        if summary["legacy_page_review"]:
+            summary["errors"].append({"error": f"{summary['legacy_page_review']} variants need review of old page evidence"})
+        if summary["investigated_products"] and not summary["valid_eans"] and not summary["errors"]:
             summary["errors"].append({"error": "No valid EAN in detail batch; source requires review"})
         summary["outcome"] = "completed" if not summary["errors"] else "partial"
     except Exception as exc:
@@ -238,7 +281,8 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
         if source is not None:
             source.close()
         summary["next_cursor"] = state["cursor"]
-        summary["status"] = "red" if summary["errors"] else "green"
+        summary["status"] = ("red" if summary["errors"] else
+                             "green" if summary["investigated_products"] else "waiting")
         # A claim skip or an early source stop does not consume a detail check.
         # Persist only after the run is done; if the runner dies mid-run the
         # original reservation remains, safely preventing budget overspend.

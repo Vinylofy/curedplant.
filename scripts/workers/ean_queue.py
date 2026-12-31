@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from urllib.parse import parse_qs, quote, unquote, urlsplit, urlunsplit
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
@@ -153,6 +154,101 @@ class EanQueue:
                 if len(codes) == 1:
                     resolved[row["source_url"]] = next(iter(codes))
             return resolved
+
+    def onboarded_page_evidence(self, shop, rows):
+        """Load persisted page-level variant evidence for these product IDs.
+
+        Old observations record only one variant. Mark them as incomplete so
+        an already visited page is never fetched again on the assumption that
+        its other variants had no EAN.
+        """
+        product_ids = sorted({str((row.get("payload") or {}).get("product_id"))
+                              for row in rows if (row.get("payload") or {}).get("product_id")})
+        if not product_ids:
+            return {}
+        domains = {(row.get("payload") or {}).get("domain") for row in rows} - {None, ""}
+        if len(domains) > 1:
+            raise ValueError("Onboarded queue contains multiple source domains")
+        base_to_ids = {}
+        for row in rows:
+            product_id = str((row.get("payload") or {}).get("product_id") or "")
+            parts = urlsplit(str(row.get("source_url") or ""))
+            if product_id and parts.scheme and parts.netloc:
+                # The database may contain either Shopify's Unicode handle or
+                # its percent-encoded form; they identify the same page.
+                raw_path = unquote(parts.path)
+                encoded_path = quote(raw_path, safe="/:@!$&'()*+,;=-._~")
+                for path in {parts.path, raw_path, encoded_path}:
+                    base_url = urlunsplit((parts.scheme, parts.netloc, path, "", ""))
+                    base_to_ids.setdefault(base_url, set()).add(product_id)
+        with db_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("""
+                select source_product_id, ean_raw, payload->'variant_gtins' as variant_gtins,
+                       payload->>'page_evidence_kind' as page_evidence_kind
+                from public.raw_shop_scrapes
+                where shop_id=%s and split_part(source_product_id, ':', 1)=any(%s)
+                  and payload->>'source'='curedplant_daily_ean'
+                  and nullif(payload->>'error','') is null
+                order by scraped_at desc, id desc
+            """, (shop, product_ids))
+            evidence = {}
+            for entry in cur.fetchall():
+                product_id, _, variant_id = entry["source_product_id"].partition(":")
+                mapping = entry.get("variant_gtins")
+                item = evidence.setdefault(product_id, {"kind": "legacy", "variants": {}})
+                if isinstance(mapping, dict) and entry.get("page_evidence_kind") == "complete":
+                    # Preserve the newest complete snapshot, even if an older
+                    # single-variant observation was encountered first.
+                    if item["kind"] != "complete":
+                        evidence[product_id] = {"kind": "complete", "variants": mapping}
+                elif item["kind"] != "complete":
+                    partial = dict(mapping) if isinstance(mapping, dict) else {}
+                    if variant_id and entry.get("ean_raw"):
+                        partial[variant_id] = entry["ean_raw"]
+                    for key, raw in partial.items():
+                        ean = strict_normalize_gtin(raw)
+                        if ean:
+                            current = item["variants"].get(str(key))
+                            item["variants"][str(key)] = ean if current in (None, ean) else False
+            # Older price imports predate the EAN queue. A known offer URL is
+            # still evidence that this product page was already visited.
+            if domains and base_to_ids:
+                cur.execute("""
+                    select p.product_url, p.gtin_normalized as price_gtin,
+                           pr.gtin_normalized as product_gtin, pr.ean as product_ean
+                    from public.prices p
+                    join public.shops s on s.id=p.shop_id
+                    join public.products pr on pr.id=p.product_id
+                    where s.domain=%s and split_part(p.product_url, '?', 1)=any(%s)
+                """, (next(iter(domains)), list(base_to_ids)))
+                for entry in cur.fetchall():
+                    url = entry["product_url"]
+                    variant_id = (parse_qs(urlsplit(url).query).get("variant") or [None])[0]
+                    codes = {strict_normalize_gtin(entry.get(field)) for field in
+                             ("price_gtin", "product_gtin", "product_ean")} - {None}
+                    linked_ids = base_to_ids.get(url.split("?", 1)[0], set())
+                    for product_id in linked_ids:
+                        item = evidence.setdefault(product_id, {"kind": "legacy", "variants": {}})
+                        if item["kind"] != "complete" and variant_id and len(linked_ids) == 1:
+                            if len(codes) > 1:
+                                item["variants"][variant_id] = False
+                            elif len(codes) == 1:
+                                ean = next(iter(codes))
+                                current = item["variants"].get(variant_id)
+                                item["variants"][variant_id] = ean if current in (None, ean) else False
+            return evidence
+
+    def defer_onboarded_page_review(self, shop, row):
+        """Stop automatic visits where old evidence cannot identify variants."""
+        with db_connection() as conn, conn.cursor() as cur:
+            cur.execute("""
+                update public.shop_product_links
+                set last_detail_scraped_at=now(), ean_enrichment_status='technical_error',
+                    ean_last_result='legacy_page_evidence_incomplete',
+                    ean_last_error='Previously visited page has no complete variant evidence',
+                    ean_next_attempt_at=null
+                where shop_id=%s and id=%s and coalesce(ean_enrichment_status,'pending')<>'found'
+            """, (shop, row["id"]))
 
     def candidates(self, shop, limit):
         order = ("l.last_seen_at desc nulls last, l.first_seen_at asc, l.id asc"

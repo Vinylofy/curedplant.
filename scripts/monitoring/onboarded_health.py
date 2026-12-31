@@ -22,9 +22,24 @@ def build_record(shop, mode, limit, write, outcome, started_at, run_id):
         scan = summary.get("scan") or {}
         record["metrics"].update(unique_products=rows, accepted_products=rows,
                                  valid_price_observations=rows, unique_pages=scan.get("pages_scanned"))
-    if mode == "ean" and summary.get("outcome") in {"daily_budget_exhausted", "preview_no_source_requests"}:
-        record["technical_status"] = "waiting"
-        record["exit_code"] = None
+    if mode == "ean":
+        record["metrics"].update(
+            intended_products=summary.get("selected"),
+            investigated_products=summary.get("investigated_products"),
+            unique_pages=summary.get("unique_pages"),
+            valid_gtins=summary.get("valid_eans"),
+            unique_valid_gtins=summary.get("unique_valid_gtins"),
+            products_with_valid_gtin=summary.get("valid_eans"),
+        )
+        if outcome == "success" and (summary.get("status") == "waiting" or
+                                     not write or summary.get("source_valid_gtins", 0) == 0):
+            record["technical_status"] = "waiting"
+            record["exit_code"] = None
+        elif outcome == "success" and write and summary.get("status") == "green":
+            # A source-confirmed GTIN with no errors is sufficient evidence
+            # for bootstrapping the normal functional-health comparison.
+            if summary.get("investigated_products", 0) > 0 and summary.get("source_valid_gtins", 0) > 0:
+                record["health_status"] = "gezond"
     return record
 
 

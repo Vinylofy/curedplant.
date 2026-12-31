@@ -40,6 +40,21 @@ class OnboardedWorkflowsTests(unittest.TestCase):
         self.assertEqual(record["scope_kind"], "full")
         self.assertEqual(record["metrics"]["unique_products"], 230)
 
+    def test_only_source_verified_ean_batch_resets_health_clock(self):
+        summary = {"status": "green", "selected": 1, "investigated_products": 1,
+                   "unique_pages": 1, "valid_eans": 1, "unique_valid_gtins": 1,
+                   "source_valid_gtins": 0}
+        with tempfile.TemporaryDirectory() as temp, patch("scripts.monitoring.onboarded_health.Path") as path:
+            path.return_value = Path(temp)
+            source = Path(temp) / "redcat_ca-ean-queue-summary.json"
+            source.write_text(json.dumps(summary))
+            cached = build_record("redcat_ca", "ean", "250", True, "success", "2026-12-31T00:00:00Z", "123")
+            summary["source_valid_gtins"] = 1
+            source.write_text(json.dumps(summary))
+            fresh = build_record("redcat_ca", "ean", "250", True, "success", "2026-12-31T00:00:00Z", "124")
+        self.assertEqual(cached["technical_status"], "waiting")
+        self.assertEqual(fresh["health_status"], "gezond")
+
 
 if __name__ == "__main__":
     unittest.main()

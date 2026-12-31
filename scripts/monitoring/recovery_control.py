@@ -166,6 +166,34 @@ def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str 
                 "record_loss": None,
                 "healthy_age_hours": round((now_dt - last_time).total_seconds() / 3600, 2),
             })
+    # Daily EAN batches are deliberately partial and must never be compared
+    # against a complete catalog for the 500-record rule. They can still prove
+    # that the individual EAN scraper functioned within the past 48 hours.
+    ean_batches: dict[str, list[dict[str, Any]]] = {}
+    for run in runs:
+        if run.get("function") == "ean" and run.get("run_type") == "onboarded-ean" and run.get("scope_kind") == "partial":
+            key = comparison_key(run)
+            ean_batches.setdefault(key, []).append(run)
+            assessment = assessments.get(run["run_id"], {})
+            if (assessment.get("health_status") == HEALTHY and
+                    run.get("technical_status") in {"success", "completed", "ok", "green"}):
+                healthy.setdefault(key, []).append(run)
+    for key, batch in ean_batches.items():
+        current = batch[-1]
+        history = healthy.get(key, [])
+        last_healthy = history[-1] if history else None
+        reference = last_healthy or batch[0]
+        reference_time = _dt(reference.get("ended_at")) or _dt(reference.get("started_at"))
+        if reference_time and now_dt - reference_time > timedelta(hours=HEALTHY_LIMIT_HOURS):
+            events.append({
+                "comparison_key": key, "trigger": NO_HEALTHY_48H,
+                "current_run_id": current["run_id"],
+                "baseline_run_id": last_healthy["run_id"] if last_healthy else None,
+                "normal_records": _record_value(last_healthy) if last_healthy else None,
+                "current_records": _record_value(current), "record_loss": None,
+                "healthy_age_hours": round((now_dt - reference_time).total_seconds() / 3600, 2),
+                "last_healthy_unknown": last_healthy is None,
+            })
     # A scraper may fail before it emits any metrics. Track its GitHub result
     # independently of the functional baseline, including partial EAN jobs.
     workflow_status = workflow_status or {}
@@ -198,7 +226,10 @@ def detect_incidents(raw_runs: Iterable[dict[str, Any]], *, now: datetime | str 
             key = old.get("comparison_key")
             if old.get("trigger") == "workflow_failed":
                 result = workflow_status.get(key, {})
-                if result.get("conclusion") == "success" and int(result["id"]) >= int(old["current_run_id"]):
+                functional = assessments.get(str(result.get("id")), {}).get("health_status") == HEALTHY
+                is_onboarded = Path(str(key)).name.startswith("onboarded-")
+                if (result.get("conclusion") == "success" and int(result["id"]) >= int(old["current_run_id"])
+                        and (not is_onboarded or functional)):
                     merged[incident_key] = {**old, "status": "closed", "closed_at": _iso(now_dt),
                                             "closed_by_run_id": str(result["id"])}
                 else:

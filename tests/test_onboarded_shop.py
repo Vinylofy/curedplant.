@@ -206,6 +206,7 @@ class OnboardedShopTests(unittest.TestCase):
 
         self.assertEqual(len(rows), 2)
         self.assertEqual(scan["pages_scanned"], 2)
+        self.assertTrue(all(row["availability"] == "unknown" for row in rows))
 
     def test_price_uses_stored_ean_without_reopening_detail_page(self):
         shop = {"domain": "demo.com", "currency": "USD",
