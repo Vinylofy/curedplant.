@@ -7,8 +7,8 @@
     "signature": "caf1b3af312e7c07c2327e2d46036faa07e77af468d53b857f6575e2e3f2c6cb"
   },
   "budget": {
-    "date": "2026-12-30",
-    "reserved": 4
+    "date": "2026-12-31",
+    "reserved": 100
   },
   "last_result": {
     "day": "2026-12-30",
