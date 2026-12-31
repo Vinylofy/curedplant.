@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "portlandmusiccompany_com",
   "cursor": {
-    "page": 5,
-    "seed": 0
+    "page": 21,
+    "seed": 0,
+    "page_size": 50
   },
   "budget_limit": 250,
   "budget": {
