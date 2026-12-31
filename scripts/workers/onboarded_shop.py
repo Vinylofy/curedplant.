@@ -41,6 +41,7 @@ FIELDS = (
 )
 EXCLUDE = re.compile(r"\b(?:used|pre[- ]?owned|second[- ]?hand|cd|compact disc|cassette|digital|mp3|download)\b", re.I)
 VINYL = re.compile(r"(?:\b(?:vinyl|lp|ep|record)\b|\b(?:7|10|12)\s*(?:[\"”']|in(?:ch(?:es)?)?\b))", re.I)
+NON_VINYL_TYPES = re.compile(r"(?:print(?:ed)? music|sheet music|books?|instruments?|musical instruments?|hand percussion|wireless mic systems?)", re.I)
 
 
 class SourceBlocked(RuntimeError):
@@ -120,6 +121,9 @@ class Source:
 
 
 def is_new_vinyl(product: dict, variant: dict) -> bool:
+    # A book or instrument can also have a 7/10/12-inch dimension.
+    if NON_VINYL_TYPES.fullmatch(str(product.get("product_type") or "").strip()):
+        return False
     text = " ".join(str(product.get(k) or "") for k in ("title", "product_type", "tags"))
     text += " " + str(variant.get("title") or "")
     return not EXCLUDE.search(text) and bool(VINYL.search(text))

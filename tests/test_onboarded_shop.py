@@ -84,6 +84,8 @@ class OnboardedShopTests(unittest.TestCase):
         self.assertTrue(is_new_vinyl({"title": 'Artist - Single 12"', "product_type": ""}, {}))
         self.assertFalse(is_new_vinyl({"title": "10 keys kid kalimba", "product_type": "instrument"}, {}))
         self.assertFalse(is_new_vinyl({"title": "12 stave music writing book", "product_type": "book"}, {}))
+        self.assertFalse(is_new_vinyl({"title": '12 Stave Music Writing Book 9 x 12"', "product_type": "Print Music"}, {}))
+        self.assertFalse(is_new_vinyl({"title": '12" steel tongue drum', "product_type": "Hand Percussion"}, {}))
         self.assertFalse(is_new_vinyl({"title": "Artist - Album", "product_type": "Used LP"}, {}))
         self.assertFalse(is_new_vinyl({"title": "Artist - Album", "product_type": "CD"}, {}))
 
