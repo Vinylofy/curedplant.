@@ -107,6 +107,42 @@ def onboarded_retry_evidence(workflow, run):
         return False
 
 
+def colouredvinyl_retry_safe(record, run):
+    """Never retry a restriction, partial scan, or uncertain price write."""
+    if not isinstance(record, dict):
+        return False
+    recovery = record.get("recovery")
+    diagnostics = record.get("source_diagnostics")
+    return (run.get("run_attempt") == 1 and str(record.get("run_id")) == str(run["id"]) and record.get("worker") == "colouredvinyl"
+            and record.get("write") is True and record.get("limit") == 0
+            and record.get("status") == "red" and record.get("source_returncode") not in (None, 0)
+            and record.get("database_writes") == 0 and isinstance(diagnostics, dict)
+            and diagnostics.get("stop_reason") == "request_failures" and isinstance(recovery, dict)
+            and recovery == {"version": 1, "phase": "source_before_import", "retry_safe": True,
+                             "reasons": ["network_timeout"]})
+
+
+def colouredvinyl_retry_evidence(run):
+    """Read the exact failed run's existing price verification artifact."""
+    try:
+        name = f"price-evidence-colouredvinyl-{run['id']}"
+        artifacts = api(f"runs/{int(run['id'])}/artifacts?per_page=100")["artifacts"]
+        matches = [item for item in artifacts if item.get("name") == name and not item.get("expired")]
+        if len(matches) != 1:
+            return False
+        blob = subprocess.check_output(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{int(matches[0]['id'])}/zip"])
+        if len(blob) > 2_000_000:
+            return False
+        with ZipFile(BytesIO(blob)) as archive:
+            files = [info for info in archive.infolist() if Path(info.filename).name == "summary.json"]
+            if len(files) != 1 or files[0].file_size > 100_000:
+                return False
+            record = json.loads(archive.read(files[0]))
+        return colouredvinyl_retry_safe(record, run)
+    except (subprocess.CalledProcessError, OSError, KeyError, TypeError, ValueError, BadZipFile):
+        return False
+
+
 def decision(runs, now):
     ordered = sorted(runs, key=lambda r: (r["created_at"], r["id"]), reverse=True)
     if not ordered:
@@ -169,6 +205,9 @@ def reconcile(now, apply=False):
             # A green retry is not proof of comparable functional output.
             # The health watchdog assesses the actual records separately.
             state = "retry succeeded; health verification pending"
+        elif file.name == "price-colouredvinyl.yml" and state == "retry":
+            if streak != 1 or not colouredvinyl_retry_evidence(latest):
+                state = "investigate"
         if path == WATCH:
             # A repair can be verified manually before the next scheduled check.
             checks = api("workflows/scraper-health-watchdog.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]

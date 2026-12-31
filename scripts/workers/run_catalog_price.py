@@ -137,6 +137,19 @@ def main() -> int:
                    started_at=started.isoformat(), source_returncode=source_returncode,
                    approved_source_run=args.approved_source_run,
                    run_id=os.environ.get("GITHUB_RUN_ID"), database_writes=0)
+    if args.worker == "colouredvinyl" and source_returncode and not args.approved_source_run:
+        diagnostic = Path("output/usf-colouredvinyl/listing-diagnostics.json")
+        try:
+            if diagnostic.stat().st_mtime >= started.timestamp() - 1:
+                source_summary = json.loads(diagnostic.read_text(encoding="utf-8"))["summary"]
+                reason = source_summary.get("stop_reason")
+                safe = reason == "request_failures" and source_summary.get("retry_safe_timeout") is True
+                summary["source_diagnostics"] = {"stop_reason": reason}
+                summary["recovery"] = {"version": 1, "phase": "source_before_import",
+                                       "retry_safe": safe,
+                                       "reasons": ["network_timeout"] if safe else []}
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # Missing or stale diagnostics never authorize a retry.
     if source_returncode:
         summary["status"] = "red"
         summary["errors"].append({"reason": "native_source_failed", "returncode": source_returncode})
@@ -170,6 +183,7 @@ def main() -> int:
         except Exception as exc:
             summary["status"] = "red"
             summary["errors"].append({"reason": "database_verification_failed", "error": str(exc)})
+    summary["error_count"] = len(summary["errors"])
     (directory / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str) + "\n")
     (directory / "validated-prices.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2, default=str) + "\n")
     print("[PRICE-VERIFICATION]", json.dumps({k:v for k,v in summary.items() if k != "samples"}, default=str), flush=True)

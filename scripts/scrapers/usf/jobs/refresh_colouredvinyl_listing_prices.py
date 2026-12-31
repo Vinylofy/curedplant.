@@ -28,9 +28,8 @@ from scripts.scrapers.usf.core.listing_price_sync import (
 )
 from scripts.scrapers.usf.core.models import DiscoveredLink
 
-# De listingscan gebruikt twee veiligheidslagen:
-# urllib3-retries binnen één request en de bestaande
-# paginaretries van de scraper zelf.
+# HTTP status responses are inspected before any page retry, so source
+# restrictions and challenge pages are never retried by urllib3.
 LISTING_REQUEST_TIMEOUT = (20, 60)
 
 
@@ -38,22 +37,16 @@ def _build_resilient_listing_session() -> requests.Session:
     session = requests.Session()
 
     retry = Retry(
-        total=4,
-        connect=4,
-        read=2,
-        status=3,
+        total=2,
+        connect=1,
+        read=1,
+        status=0,
         backoff_factor=2.0,
-        status_forcelist=(
-            408,
-            425,
-            429,
-            500,
-            502,
-            503,
-            504,
-        ),
+        status_forcelist=(),
         allowed_methods=frozenset({"GET", "HEAD"}),
-        respect_retry_after_header=True,
+        # A Retry-After response is returned to the caller, which stops; it
+        # must not trigger an implicit urllib3 retry first.
+        respect_retry_after_header=False,
         raise_on_status=False,
     )
 
@@ -102,6 +95,35 @@ CARD_SELECTORS = (
     ".products .product",
     "article.product",
 )
+
+
+def access_restriction(response) -> str | None:
+    """Recognize restrictions before parsing or retrying the page."""
+    if response.status_code in (401, 403, 429):
+        return f"http_{response.status_code}"
+    if str(response.headers.get("cf-mitigated", "")).casefold() == "challenge":
+        return "access_challenge"
+    body = response.text[:200_000]
+    if re.search(r"cf-chl-|/cdn-cgi/challenge-platform|<title>\s*(?:just a moment|one moment, please)|please wait while your request is being verified", body, re.I):
+        return "access_challenge"
+    return None
+
+
+def explicit_empty_catalog(html: str) -> bool:
+    """A blank/error page is never proof that the catalogue ended."""
+    soup = BeautifulSoup(html, "html.parser")
+    for node in soup.select(".woocommerce-info, .woocommerce-no-products-found"):
+        text = clean(node.get_text(" ", strip=True))
+        if re.search(r"no products were found|geen producten gevonden", text, re.I):
+            return True
+    return False
+
+
+def transient_timeout(exc: Exception) -> bool:
+    if isinstance(exc, (requests.ConnectTimeout, requests.ReadTimeout)):
+        return True
+    return (isinstance(exc, requests.ConnectionError)
+            and "ConnectTimeoutError" in str(exc) and "timed out" in str(exc).lower())
 
 
 def clean(value: object) -> str:
@@ -1257,6 +1279,7 @@ def main() -> int:
     page = args.start_page
     pages_fetched = 0
     consecutive_failures = 0
+    failure_reasons: list[bool] = []
     declared_last_page: int | None = None
     scan_completed_safely = False
     stop_reason = "not_started"
@@ -1288,6 +1311,7 @@ def main() -> int:
 
         except requests.RequestException as exc:
             consecutive_failures += 1
+            failure_reasons.append(transient_timeout(exc))
 
             print(
                 "[COLOUREDVINYL-LISTING-WARN]",
@@ -1312,6 +1336,14 @@ def main() -> int:
 
             time.sleep(args.sleep)
             continue
+
+        restriction = access_restriction(response)
+        if restriction:
+            stop_reason = restriction
+            page_diagnostics.append({"page": page, "status": response.status_code,
+                                     "stop_reason": restriction})
+            print("[COLOUREDVINYL-LISTING-BLOCK]", {"page": page, "reason": restriction}, flush=True)
+            break
 
         if response.status_code in {
             404,
@@ -1338,6 +1370,7 @@ def main() -> int:
 
         except requests.RequestException as exc:
             consecutive_failures += 1
+            failure_reasons.append(False)
 
             print(
                 "[COLOUREDVINYL-LISTING-WARN]",
@@ -1447,31 +1480,21 @@ def main() -> int:
             if (
                 args.max_pages == 0
                 and pages_fetched > 0
+                and explicit_empty_catalog(response.text)
             ):
                 scan_completed_safely = True
                 stop_reason = (
                     "empty_page_after_catalog"
                 )
             else:
-                stop_reason = "empty_page"
+                stop_reason = "unverified_empty_page"
 
             break
 
         if signature in signatures:
-            if (
-                args.max_pages == 0
-                and pages_fetched > 0
-            ):
-                scan_completed_safely = True
-                stop_reason = (
-                    "repeated_product_set"
-                )
-            else:
-                stop_reason = (
-                    "repeated_product_set_"
-                    "in_limited_run"
-                )
-
+            # A repeated page can be a broken pagination response. It is not
+            # proof that the full catalog was scanned.
+            stop_reason = "repeated_product_set"
             break
 
         signatures.add(signature)
@@ -1560,6 +1583,8 @@ def main() -> int:
             scan_completed_safely
         ),
         "stop_reason": stop_reason,
+        "retry_safe_timeout": (stop_reason == "request_failures" and bool(failure_reasons)
+                               and all(failure_reasons)),
         "missing_in_stock_prices": (
             len(
                 missing_in_stock_price_urls
@@ -1609,6 +1634,9 @@ def main() -> int:
         },
         flush=True,
     )
+
+    if not scan_completed_safely and stop_reason != "artificial_page_limit":
+        raise SystemExit(f"[ERROR] Coloured Vinyl catalogus niet veilig voltooid: {stop_reason}; geen databasewrites.")
 
     if not all_links:
         raise SystemExit(
