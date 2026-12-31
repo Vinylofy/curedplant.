@@ -5,6 +5,16 @@ from unittest.mock import Mock,MagicMock,patch
 from scripts.workers import album_offer_sources as src
 
 class AlbumSource(unittest.TestCase):
+ def test_rarekind_requires_listing_only_without_reopening_product_page(self):
+  row={**self.row(),'id':'queue','shop_domain':'rarekindrecords.co.uk',
+       'product_url':'https://rarekindrecords.co.uk/products/album',
+       'source_record':{},'match_result':{},'offer_id':None}
+  conn=MagicMock();conn.cursor.return_value.__enter__.return_value.fetchone.return_value=('token',)
+  with patch.object(src,'claim',return_value=([row],'token')),patch.object(src,'Transport') as transport:
+   self.assertEqual(src.collect(conn,1)['statuses'],{'source_review':1})
+   transport.assert_not_called()
+  calls=conn.cursor.return_value.__enter__.return_value.execute.call_args_list
+  self.assertTrue(any('rarekind_requires_listing_only_verification' in str(call.args) for call in calls))
  def row(self):return {'product_url':'https://shop.test/products/artist-album','shop_domain':'shop.test','source_product_id':'123','source_input':{'format':'LP'}}
  def html(self,**change):
   product={'@context':'https://schema.org','@type':'Product','url':self.row()['product_url'],'name':'Artist Album LP',

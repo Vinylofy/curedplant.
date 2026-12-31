@@ -315,6 +315,12 @@ def collect(conn,limit=50):
             domain=row['shop_domain'];record={};status='source_review';reason=None
             try:
                 if domain in stopped:raise RuntimeError('shop_access_paused')
+                # This mixed-condition shop has no proven listing-only source
+                # adapter yet. Its EAN lane already records product-page
+                # observations; the generic validator would reopen those pages
+                # and scan for EANs again. Hold for review instead.
+                if domain.lower().removeprefix('www.') == 'rarekindrecords.co.uk':
+                    raise ValueError('rarekind_requires_listing_only_verification')
                 if domain not in transports:
                     transports[domain]=Transport(domain);transports[domain].start(row['product_url'])
                 record=verify_source(row,transports[domain]);status='ean_routed' if record['route']=='EAN' else 'pending_match'
