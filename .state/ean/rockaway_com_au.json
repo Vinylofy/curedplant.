@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "rockaway_com_au",
   "cursor": {
-    "page": 11,
-    "seed": 0
+    "page": 12,
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
