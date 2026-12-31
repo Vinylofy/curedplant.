@@ -1,0 +1,25 @@
+name: Onboarded Reallygood Price
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Write production data"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "54 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_onboarded-shop-worker.yml
+    with:
+      shop: "reallygood_jp"
+      mode: "price"
+      limit: "0"
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
+    secrets: inherit

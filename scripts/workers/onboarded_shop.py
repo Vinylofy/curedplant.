@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib import error, request, robotparser
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 import psycopg
 
@@ -40,7 +40,7 @@ FIELDS = (
     "price", "currency", "availability", "format", "image_url", "scraped_at",
 )
 EXCLUDE = re.compile(r"\b(?:used|pre[- ]?owned|second[- ]?hand|cd|compact disc|cassette|digital|mp3|download)\b", re.I)
-VINYL = re.compile(r"\b(?:vinyl|lp|12\s*[\"”']?|7\s*[\"”']?|10\s*[\"”']?|ep|record)\b", re.I)
+VINYL = re.compile(r"(?:\b(?:vinyl|lp|ep|record)\b|\b(?:7|10|12)\s*(?:[\"”']|in(?:ch(?:es)?)?\b))", re.I)
 
 
 class SourceBlocked(RuntimeError):
@@ -83,6 +83,11 @@ class Source:
         parts = urlsplit(url)
         if parts.scheme != "https" or parts.netloc != self.shop["domain"]:
             raise SourceBlocked(f"out-of-scope URL: {url}")
+        # Shopify handles may contain non-ASCII characters. Preserve already
+        # encoded path bytes while encoding Unicode before urllib opens it.
+        url = urlunsplit((parts.scheme, parts.netloc,
+                          quote(parts.path, safe="/%:@!$&'()*+,;=-._~"),
+                          parts.query, parts.fragment))
         if check_robots and not self.rules.can_fetch(AGENT, url):
             raise SourceBlocked(f"robots.txt disallows: {url}")
         time.sleep(max(0.0, self.last_request + self.delay - time.monotonic()))
@@ -169,8 +174,11 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
     products_seen = 0
     variants_seen = 0
     observed = datetime.now(timezone.utc).isoformat()
+    page_size = int(shop.get("catalog_page_size", CATALOG_PAGE_SIZE))
+    if not 1 <= page_size <= CATALOG_PAGE_SIZE:
+        raise ValueError("Invalid shop catalog page size")
     for page in range(1, MAX_CATALOG_PAGES + 1):
-        payload = source.json(catalog_page_url(shop["catalog_route"], page))
+        payload = source.json(catalog_page_url(shop["catalog_route"], page, page_size))
         products = payload.get("products")
         if not isinstance(products, list):
             raise SourceBlocked("catalog response has no products list")
@@ -265,8 +273,10 @@ def catalogue_rows(shop: dict, source: Source, mode: str, detail_limit: int,
                 break
         if row_limit is not None and len(rows) >= row_limit:
             break
-        if (row_limit is not None and len(rows) >= row_limit) or len(products) < CATALOG_PAGE_SIZE:
+        if (row_limit is not None and len(rows) >= row_limit) or len(products) < page_size:
             break
+    else:
+        raise SourceBlocked(f"catalog page safety limit reached ({MAX_CATALOG_PAGES}); scan incomplete")
     scan = {"pages_scanned": pages_scanned, "products_seen": products_seen,
             "variants_seen": variants_seen, "rows_returned": len(rows),
             "detail_pages_fetched": detail_fetched}
@@ -384,10 +394,22 @@ def main() -> None:
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if args.write:
-        run_import(config, str(csv_path), mapper(config, allow_missing_price=args.mode == "ean"), dry_run=False,
-                   skip_prices=args.mode == "ean",
-                   rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
-                   summary_path=str(args.output / f"{args.shop}-import-summary.json"))
+        if args.mode == "price" and not rows:
+            raise SystemExit("No usable price records found; shop requires review")
+        # PostgreSQL deadlocks abort the transaction. Retry only that specific
+        # error, with a small bound; never retry an uncertain commit or network
+        # failure where duplicate history could otherwise be created.
+        for attempt in range(3):
+            try:
+                run_import(config, str(csv_path), mapper(config, allow_missing_price=args.mode == "ean"), dry_run=False,
+                           skip_prices=args.mode == "ean",
+                           rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
+                           summary_path=str(args.output / f"{args.shop}-import-summary.json"))
+                break
+            except psycopg.errors.DeadlockDetected:
+                if attempt == 2:
+                    raise
+                time.sleep(2 * (attempt + 1))
         if args.mode == "price":
             persisted = write_shipping_destinations(shop, shipping)
             print(f"Persisted {persisted} confirmed shipping destinations")

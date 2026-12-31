@@ -49,7 +49,10 @@ class OnboardedEanSource:
 
     def catalog(self, cursor: dict) -> tuple[list[dict], dict]:
         page = int(cursor.get("page", 1))
-        payload = self.source.json(catalog_page_url(self.shop["catalog_route"], page))
+        page_size = int(self.shop.get("catalog_page_size", CATALOG_PAGE_SIZE))
+        if not 1 <= page_size <= CATALOG_PAGE_SIZE:
+            raise ValueError("Invalid shop catalog page size")
+        payload = self.source.json(catalog_page_url(self.shop["catalog_route"], page, page_size))
         products = payload.get("products")
         if not isinstance(products, list):
             raise SourceBlocked("catalog response has no products list")
@@ -91,7 +94,7 @@ class OnboardedEanSource:
                     },
                 })
         following = {"page": page + 1, "seed": 0}
-        if not products or len(products) < CATALOG_PAGE_SIZE:
+        if not products or len(products) < page_size:
             following.update(exhausted=True)
         return rows, following
 
@@ -100,8 +103,13 @@ class OnboardedEanSource:
         handle = payload.get("handle")
         variant_id = str(payload.get("variant_id") or "")
         detail = self.source.json(f"{self.source.origin}/products/{handle}.js")
-        selected = next((candidate for candidate in detail.get("variants", [])
-                         if str(candidate.get("id")) == variant_id), {})
+        variants = detail.get("variants")
+        if not isinstance(variants, list):
+            raise SourceBlocked("detail response has no variants list")
+        selected = next((candidate for candidate in variants
+                         if isinstance(candidate, dict) and str(candidate.get("id")) == variant_id), None)
+        if selected is None:
+            raise SourceBlocked("listing variant missing from detail response")
         ean = variant_barcode(selected)
         artist, title = infer_artist_title(payload.get("artist_raw"), payload.get("title_raw"))
         if not artist:
@@ -114,6 +122,7 @@ class OnboardedEanSource:
             "format": payload.get("format") or "LP",
             "image_url": payload.get("image_url"),
             "domain": self.shop["domain"],
+            "country": self.shop["country"],
             "currency": self.shop["currency"],
             "available": selected.get("available"),
         }
@@ -145,19 +154,33 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
     progress.save(state)
     source = None
     try:
+        if allocated == 0:
+            summary["outcome"] = "daily_budget_exhausted"
+            return summary
         selected_by_url = {row["source_url"]: row for row in queue.candidates(shop_key, allocated)}
         cursor = state["cursor"]
+        shop = load_shop(shop_key)
+        new_page_size = int(shop.get("catalog_page_size", CATALOG_PAGE_SIZE))
+        old_page_size = int(cursor.get("page_size", CATALOG_PAGE_SIZE))
+        if old_page_size != new_page_size:
+            # Resume at or before the previous offset; registered URLs are
+            # deduplicated by the queue, so no known detail is reprocessed.
+            cursor["page"] = ((cursor["page"] - 1) * old_page_size) // new_page_size + 1
+            cursor.pop("exhausted", None)
+            cursor.pop("exhausted_on", None)
+        cursor["page_size"] = new_page_size
         exhausted_on = cursor.get("exhausted_on")
         if cursor.get("exhausted") and exhausted_on:
             exhausted_at = datetime.fromisoformat(exhausted_on).date()
             if datetime.now(timezone.utc).date() >= exhausted_at + timedelta(days=REVISIT_AFTER_DAYS):
-                cursor = state["cursor"] = {"page": 1, "seed": 0}
+                cursor = state["cursor"] = {"page": 1, "seed": 0, "page_size": new_page_size}
 
-        source = source_factory(load_shop(shop_key))
+        source = source_factory(shop)
         for _ in range(MAX_DISCOVERY_PAGES):
             if len(selected_by_url) >= allocated or cursor.get("exhausted"):
                 break
             rows, following = source.catalog(cursor)
+            following["page_size"] = new_page_size
             if following.get("exhausted"):
                 following["exhausted_on"] = today
             queue.register(shop_key, rows)
@@ -184,6 +207,12 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
                 summary["valid_eans"] += 1
             elif not result.get("error"):
                 summary["missing_ean"] += 1
+            # Stop on explicit source restrictions. Do not keep sending the
+            # remaining budget to a source that is blocking this worker.
+            if result.get("error") and re.search(r"\bHTTP (?:401|403|429)\b|robots\.txt disallows", result["error"]):
+                break
+        if summary["attempted"] and not summary["valid_eans"] and not summary["errors"]:
+            summary["errors"].append({"error": "No valid EAN in detail batch; source requires review"})
         summary["outcome"] = "completed" if not summary["errors"] else "partial"
     except Exception as exc:
         summary["errors"].append({"error": error_text(exc)})
@@ -193,6 +222,10 @@ def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
             source.close()
         summary["next_cursor"] = state["cursor"]
         summary["status"] = "red" if summary["errors"] else "green"
+        # A claim skip or an early source stop does not consume a detail check.
+        # Persist only after the run is done; if the runner dies mid-run the
+        # original reservation remains, safely preventing budget overspend.
+        state["budget"]["reserved"] -= allocated - summary["attempted"]
         progress.save(state)
         path = Path("output/onboarded") / f"{shop_key}-ean-queue-summary.json"
         path.parent.mkdir(parents=True, exist_ok=True)

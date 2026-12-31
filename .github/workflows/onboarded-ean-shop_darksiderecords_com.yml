@@ -1,0 +1,25 @@
+name: Onboarded Shop.Darksiderecords EAN
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Write production data"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_onboarded-shop-worker.yml
+    with:
+      shop: "shop_darksiderecords_com"
+      mode: "ean"
+      limit: "250"
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
+    secrets: inherit

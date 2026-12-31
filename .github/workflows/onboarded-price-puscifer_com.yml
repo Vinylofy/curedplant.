@@ -1,0 +1,25 @@
+name: Onboarded Puscifer Price
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Write production data"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "30 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_onboarded-shop-worker.yml
+    with:
+      shop: "puscifer_com"
+      mode: "price"
+      limit: "0"
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
+    secrets: inherit

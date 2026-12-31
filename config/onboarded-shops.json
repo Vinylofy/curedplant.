@@ -34,6 +34,7 @@
       "domain": "portlandmusiccompany.com",
       "country": "US",
       "currency": "USD",
+      "catalog_page_size": 50,
       "catalog_route": "https://portlandmusiccompany.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52621786978"
     },

@@ -10,13 +10,43 @@ from scripts.workers.onboarded_shop import (
     is_new_vinyl,
     mapper,
     variant_barcode,
+    Source,
+    SourceBlocked,
 )
 from scripts.importers.common import ImportConfig
 
 
 class OnboardedShopTests(unittest.TestCase):
+    def test_unicode_detail_handle_is_encoded_before_request(self):
+        source = object.__new__(Source)
+        source.shop = {"domain": "demo.com"}
+        source.last_request = 0
+        source.delay = 0
+        source.rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *_): return False
+            def read(self, *_): return b'{}'
+        with patch("scripts.workers.onboarded_shop.request.urlopen", return_value=Response()) as urlopen:
+            source.get("https://demo.com/products/hbo®-record.js")
+        self.assertIn("hbo%C2%AE-record.js", urlopen.call_args.args[0].full_url)
+
+    def test_full_catalogue_fails_closed_at_page_cap(self):
+        shop = {"domain": "demo.com", "currency": "USD", "catalog_route": "https://demo.com/products.json"}
+        class FakeSource:
+            origin = "https://demo.com"
+            rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+            def get(self, *_args, **_kwargs): return b'Shopify.currency = {"active":"USD"}'
+            def json(self, _url): return {"products": [{}] * CATALOG_PAGE_SIZE}
+        with patch("scripts.workers.onboarded_shop.verify_shipping", return_value={"status": "confirmed"}), \
+             patch("scripts.workers.onboarded_shop.MAX_CATALOG_PAGES", 2):
+            with self.assertRaisesRegex(SourceBlocked, "scan incomplete"):
+                catalogue_rows(shop, FakeSource(), "price", 0, None)
     def test_new_vinyl_filter_rejects_used_and_cd(self):
         self.assertTrue(is_new_vinyl({"title": "Artist - Album", "product_type": "Vinyl LP"}, {}))
+        self.assertTrue(is_new_vinyl({"title": 'Artist - Single 12"', "product_type": ""}, {}))
+        self.assertFalse(is_new_vinyl({"title": "10 keys kid kalimba", "product_type": "instrument"}, {}))
+        self.assertFalse(is_new_vinyl({"title": "12 stave music writing book", "product_type": "book"}, {}))
         self.assertFalse(is_new_vinyl({"title": "Artist - Album", "product_type": "Used LP"}, {}))
         self.assertFalse(is_new_vinyl({"title": "Artist - Album", "product_type": "CD"}, {}))
 

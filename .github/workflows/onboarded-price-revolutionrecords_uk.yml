@@ -1,0 +1,25 @@
+name: Onboarded Revolutionrecords.Uk Price
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Write production data"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "12 8 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    uses: ./.github/workflows/_onboarded-shop-worker.yml
+    with:
+      shop: "revolutionrecords_uk"
+      mode: "price"
+      limit: "0"
+      write: ${{ github.event_name == 'schedule' || inputs.write || false }}
+    secrets: inherit
