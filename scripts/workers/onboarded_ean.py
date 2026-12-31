@@ -171,7 +171,7 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
                "selected": 0, "attempted": 0, "valid_eans": 0,
                "missing_ean": 0, "technical_errors": 0, "discovery_pages": 0,
                "cached_variants": 0, "legacy_page_review": 0, "investigated_products": 0,
-               "source_valid_gtins": 0,
+               "source_valid_gtins": 0, "unavailable": 0,
                "errors": []}
     source = None
     try:
@@ -243,10 +243,16 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
                     source_checked = True
                     result = source.detail(row)
             except Exception as exc:
-                result = {"ean": None, "error": error_text(exc),
-                          "domain": source.shop["domain"]}
-                summary["technical_errors"] += 1
-                summary["errors"].append({"url": row["source_url"], "error": result["error"]})
+                message = error_text(exc)
+                if re.match(r"^HTTP (?:404|410):", message):
+                    result = {"ean": None, "unavailable": True,
+                              "domain": source.shop["domain"]}
+                    summary["unavailable"] += 1
+                else:
+                    result = {"ean": None, "error": message,
+                              "domain": source.shop["domain"]}
+                    summary["technical_errors"] += 1
+                    summary["errors"].append({"url": row["source_url"], "error": result["error"]})
             queue.finish(shop_key, row, result)
             summary["investigated_products"] += 1
             investigated_pages.add(product_id)
@@ -259,7 +265,7 @@ def execute(shop_key: str, limit: int = 0, *, write: bool = True,
                 summary["valid_eans"] += 1
                 summary["source_valid_gtins"] += int(source_checked)
                 unique_gtins.add(result["ean"])
-            elif not result.get("error"):
+            elif not result.get("error") and not result.get("unavailable"):
                 summary["missing_ean"] += 1
             # Stop on explicit source restrictions; never work around a block.
             if result.get("error") and re.search(r"\bHTTP (?:401|403|429)\b|robots\.txt disallows", result["error"]):

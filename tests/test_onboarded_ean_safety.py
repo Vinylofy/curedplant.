@@ -31,6 +31,26 @@ class Queue:
 
 
 class OnboardedEanSafetyTests(unittest.TestCase):
+    def test_removed_404_page_is_marked_unavailable_without_retry(self):
+        class MissingSource:
+            calls = 0
+            def __init__(self, shop): self.shop = shop
+            def detail(self, _row):
+                MissingSource.calls += 1
+                raise SourceBlocked("HTTP 404: https://demo.com/gone.js")
+            def close(self): pass
+        progress, queue = Progress(), Queue()
+        queue.rows = queue.rows[:1]
+        with tempfile.TemporaryDirectory() as output, \
+             patch("scripts.workers.onboarded_ean.Path") as path, \
+             patch("scripts.workers.onboarded_ean.load_shop", return_value={"domain": "demo.com"}):
+            from pathlib import Path
+            path.return_value = Path(output)
+            result = execute("demo", 1, progress=progress, queue=queue, source_factory=MissingSource, today="2026-12-31")
+        self.assertEqual(MissingSource.calls, 1)
+        self.assertEqual(result["unavailable"], 1)
+        self.assertEqual(result["technical_errors"], 0)
+        self.assertTrue(queue.finished[0][1]["unavailable"])
     def test_existing_exhausted_daily_ledger_does_not_block_new_run(self):
         class FakeSource:
             calls = 0
