@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "redhouserecords_co_uk",
   "cursor": {
-    "page": 3,
-    "seed": 0
+    "page": 4,
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
