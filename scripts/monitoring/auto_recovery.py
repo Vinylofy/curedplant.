@@ -165,6 +165,10 @@ def reconcile(now, apply=False):
         if file.name.startswith("onboarded-") and state == "retry":
             if streak != 1 or not onboarded_retry_evidence(file.name, latest):
                 state = "investigate"
+        elif file.name.startswith("onboarded-") and state == "recovered":
+            # A green retry is not proof of comparable functional output.
+            # The health watchdog assesses the actual records separately.
+            state = "retry succeeded; health verification pending"
         if path == WATCH:
             # A repair can be verified manually before the next scheduled check.
             checks = api("workflows/scraper-health-watchdog.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]
@@ -198,7 +202,7 @@ def reconcile(now, apply=False):
             problems.append(file.name)
             print(f"::error::{file.name} {state}, run {rid}, streak {streak}")
         elif state == "investigate":
-            print(f"::warning::{file.name} still needs investigation; automatic retry already exhausted, run {rid}, streak {streak}")
+            print(f"::warning::{file.name} requires investigation; no further automatic retry, run {rid}, streak {streak}")
         if state == "incomplete":
             print(f"::warning::{file.name} incomplete, run {rid}")
         link = f"[{rid}](https://github.com/{repo}/actions/runs/{rid})" if rid else "-"

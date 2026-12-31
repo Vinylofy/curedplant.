@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -152,6 +153,18 @@ class OnboardedRecoveryTests(unittest.TestCase):
                      patch.object(recovery, "onboarded_retry_evidence", return_value=safe), patch.object(recovery, "api") as api:
                     self.assertFalse(recovery.reconcile(NOW, apply=True))
                     api.assert_not_called()
+
+    def test_green_retry_does_not_claim_functional_recovery(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / WORKFLOW
+            file.write_text('on:\n  schedule:\n    - cron: "0 1 * * *"\n', encoding="utf-8")
+            run = scheduled_run(file.as_posix(), attempt=2, conclusion="success")
+            with patch.dict("os.environ", {"GITHUB_REPOSITORY": "a/b"}), \
+                 patch.object(recovery, "ROOT", folder), patch.object(recovery, "history", return_value=[run]), \
+                 patch("sys.stdout", new_callable=StringIO) as output:
+                self.assertFalse(recovery.reconcile(NOW, apply=True))
+                self.assertIn("health verification pending", output.getvalue())
+                self.assertNotIn("|recovered|", output.getvalue())
 
 
 if __name__ == "__main__":
