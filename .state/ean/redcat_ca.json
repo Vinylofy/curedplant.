@@ -3,7 +3,8 @@
   "shop": "redcat_ca",
   "cursor": {
     "page": 5,
-    "seed": 0
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
