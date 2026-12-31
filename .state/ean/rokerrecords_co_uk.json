@@ -2,9 +2,11 @@
   "version": 1,
   "shop": "rokerrecords_co_uk",
   "cursor": {
-    "page": 4,
+    "page": 5,
     "seed": 0,
-    "page_size": 250
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2026-12-31"
   },
   "budget_limit": 250,
   "budget": {
