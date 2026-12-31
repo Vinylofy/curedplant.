@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reconcile:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && !inputs.apply)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
