@@ -2,9 +2,11 @@
   "version": 1,
   "shop": "sixthgarden_com",
   "cursor": {
-    "page": 31,
+    "page": 32,
     "seed": 0,
-    "page_size": 250
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2026-12-31"
   },
   "budget_limit": 250,
   "budget": {
