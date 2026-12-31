@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import patch
+import psycopg
 from urllib.parse import parse_qs, urlsplit
+from urllib.error import HTTPError
 
 from scripts.workers.onboarded_shop import (
     CATALOG_PAGE_SIZE,
@@ -12,11 +14,46 @@ from scripts.workers.onboarded_shop import (
     variant_barcode,
     Source,
     SourceBlocked,
+    import_with_deadlock_retry,
 )
 from scripts.importers.common import ImportConfig
 
 
 class OnboardedShopTests(unittest.TestCase):
+    def test_deadlock_retry_is_bounded_and_other_errors_not_retried(self):
+        args = (ImportConfig("Demo", "demo.com", "US", "USD"), "file.csv", lambda *_: None)
+        kwargs = {"skip_prices": False, "rejects_path": "rejects.csv", "summary_path": "summary.json"}
+        with patch("scripts.workers.onboarded_shop.run_import", side_effect=[psycopg.errors.DeadlockDetected(), None]) as run, \
+             patch("scripts.workers.onboarded_shop.time.sleep"):
+            import_with_deadlock_retry(*args, **kwargs)
+            self.assertEqual(run.call_count, 2)
+        with patch("scripts.workers.onboarded_shop.run_import", side_effect=psycopg.OperationalError("connection lost")) as run:
+            with self.assertRaises(psycopg.OperationalError):
+                import_with_deadlock_retry(*args, **kwargs)
+            self.assertEqual(run.call_count, 1)
+
+    def test_transient_500_retries_once_but_429_does_not_retry(self):
+        source = object.__new__(Source)
+        source.shop = {"domain": "demo.com"}
+        source.last_request = 0
+        source.delay = 0
+        source.rules = type("Rules", (), {"can_fetch": lambda *_: True})()
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *_): return False
+            def read(self, *_): return b'{}'
+        err500 = HTTPError("https://demo.com/", 500, "error", {}, None)
+        with patch("scripts.workers.onboarded_shop.request.urlopen", side_effect=[err500, Response()]) as get, \
+             patch("scripts.workers.onboarded_shop.time.sleep"):
+            self.assertEqual(source.get("https://demo.com/"), b'{}')
+            self.assertEqual(get.call_count, 2)
+        err429 = HTTPError("https://demo.com/", 429, "error", {}, None)
+        with patch("scripts.workers.onboarded_shop.request.urlopen", side_effect=err429) as get, \
+             patch("scripts.workers.onboarded_shop.time.sleep"):
+            with self.assertRaisesRegex(SourceBlocked, "HTTP 429"):
+                source.get("https://demo.com/")
+            self.assertEqual(get.call_count, 1)
+
     def test_unicode_detail_handle_is_encoded_before_request(self):
         source = object.__new__(Source)
         source.shop = {"domain": "demo.com"}

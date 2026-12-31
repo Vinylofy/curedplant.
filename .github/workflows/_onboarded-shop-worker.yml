@@ -44,7 +44,11 @@ jobs:
           python-version: "3.12"
       - name: Install scraper dependencies
         run: python -m pip install -r requirements.txt
+      - name: Mark scraper start
+        id: health_start
+        run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Run Cured Plant-owned onboarded scraper
+        id: scrape
         run: |
           set -euo pipefail
           if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.limit }}" -gt 250 ]; then
@@ -71,6 +75,24 @@ jobs:
           else
             python -u -m scripts.workers.onboarded_shop "${args[@]}"
           fi
+      - name: Emit compact shop health evidence
+        if: always() && steps.health_start.outcome == 'success'
+        env:
+          SHOP: ${{ inputs.shop }}
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          WRITE_ENABLED: ${{ inputs.write }}
+          SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
+          STARTED_AT: ${{ steps.health_start.outputs.started_at }}
+        run: python -u -m scripts.monitoring.onboarded_health
+      - name: Upload compact shop health evidence
+        if: always() && steps.health_start.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-health-${{ inputs.shop }}-${{ inputs.mode }}-${{ github.run_id }}
+          path: output/scraper-health/runs/${{ inputs.shop }}-${{ inputs.mode }}.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload onboarded-shop evidence
         if: always()
         uses: actions/upload-artifact@v4

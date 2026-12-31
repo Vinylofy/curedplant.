@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from scripts.monitoring.auto_recovery import api, TARGET, FAILED
 
-ART = re.compile(r"scraper-health-(watchdog|[a-z0-9-]+-(?:price|ean))-(\d+)")
+ART = re.compile(r"scraper-health-(watchdog|[a-z0-9_-]+-(?:price|ean))-(\d+)")
 
 
 def pages(query, key):

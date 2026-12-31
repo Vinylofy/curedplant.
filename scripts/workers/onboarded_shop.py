@@ -90,18 +90,21 @@ class Source:
                           parts.query, parts.fragment))
         if check_robots and not self.rules.can_fetch(AGENT, url):
             raise SourceBlocked(f"robots.txt disallows: {url}")
-        time.sleep(max(0.0, self.last_request + self.delay - time.monotonic()))
-        self.last_request = time.monotonic()
-        try:
-            req = request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json,text/html"})
-            with request.urlopen(req, timeout=20) as response:
-                body = response.read(CAP + 1)
-        except error.HTTPError as exc:
-            if exc.code in (401, 403, 429):
+        for attempt in range(2):
+            time.sleep(max(0.0, self.last_request + self.delay - time.monotonic()))
+            self.last_request = time.monotonic()
+            try:
+                req = request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json,text/html"})
+                with request.urlopen(req, timeout=20) as response:
+                    body = response.read(CAP + 1)
+                break
+            except error.HTTPError as exc:
+                if attempt == 0 and exc.code in (500, 502, 503, 504):
+                    time.sleep(2)
+                    continue
                 raise SourceBlocked(f"HTTP {exc.code}: {url}") from exc
-            raise SourceBlocked(f"HTTP {exc.code}: {url}") from exc
-        except (OSError, ValueError) as exc:
-            raise SourceBlocked(f"{type(exc).__name__}: {url}") from exc
+            except (OSError, ValueError) as exc:
+                raise SourceBlocked(f"{type(exc).__name__}: {url}") from exc
         if len(body) > CAP:
             raise SourceBlocked(f"response exceeds bound: {url}")
         return body
@@ -347,6 +350,19 @@ def write_shipping_destinations(shop: dict, shipping: dict) -> int:
     return count
 
 
+def import_with_deadlock_retry(config, csv_path, mapper_fn, *, skip_prices, rejects_path, summary_path):
+    """Retry only PostgreSQL deadlocks, which abort the entire transaction."""
+    for attempt in range(3):
+        try:
+            return run_import(config, str(csv_path), mapper_fn, dry_run=False,
+                              skip_prices=skip_prices, rejects_path=str(rejects_path),
+                              summary_path=str(summary_path))
+        except psycopg.errors.DeadlockDetected:
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shop", required=True, help="key from config/onboarded-shops.json")
@@ -393,23 +409,16 @@ def main() -> None:
                "write": args.write, "csv": str(csv_path), "shipping": shipping, "scan": scan}
     (args.output / f"{args.shop}-{args.mode}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+    if not rows:
+        raise SystemExit("No usable records found; shop requires review")
     if args.write:
-        if args.mode == "price" and not rows:
-            raise SystemExit("No usable price records found; shop requires review")
         # PostgreSQL deadlocks abort the transaction. Retry only that specific
         # error, with a small bound; never retry an uncertain commit or network
         # failure where duplicate history could otherwise be created.
-        for attempt in range(3):
-            try:
-                run_import(config, str(csv_path), mapper(config, allow_missing_price=args.mode == "ean"), dry_run=False,
-                           skip_prices=args.mode == "ean",
-                           rejects_path=str(args.output / f"{args.shop}-rejects.csv"),
-                           summary_path=str(args.output / f"{args.shop}-import-summary.json"))
-                break
-            except psycopg.errors.DeadlockDetected:
-                if attempt == 2:
-                    raise
-                time.sleep(2 * (attempt + 1))
+        import_with_deadlock_retry(config, csv_path, mapper(config, allow_missing_price=args.mode == "ean"),
+                                   skip_prices=args.mode == "ean",
+                                   rejects_path=args.output / f"{args.shop}-rejects.csv",
+                                   summary_path=args.output / f"{args.shop}-import-summary.json")
         if args.mode == "price":
             persisted = write_shipping_destinations(shop, shipping)
             print(f"Persisted {persisted} confirmed shipping destinations")

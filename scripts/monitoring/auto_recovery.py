@@ -10,7 +10,7 @@ import subprocess
 
 ROOT = ".github/workflows/"
 WATCH = ROOT + "scraper-health-watchdog.yml"
-TARGET = re.compile(r"(?:price-[a-z0-9-]+|ean-detail-[a-z0-9-]+|groovespin-catalog|album-offer-sources|rarevinyl-source-write|bol-feed-shadow)\.yml")
+TARGET = re.compile(r"(?:price-[a-z0-9-]+|ean-detail-[a-z0-9-]+|onboarded-(?:ean|price)-[a-z0-9_]+|groovespin-catalog|album-offer-sources|rarevinyl-source-write|bol-feed-shadow)\.yml")
 FAILED = {"failure", "timed_out"}
 
 
@@ -23,13 +23,14 @@ def api(path, method="GET"):
 
 def history(now):
     since = (now - timedelta(days=4)).date()
-    for page in range(1, 11):
+    for page in range(1, 101):
         data = api(f"runs?branch=main&event=schedule&created=%3E%3D{since}&per_page=100&page={page}")
-        if data["total_count"] > 1000:
+        if data["total_count"] > 10000:
             raise RuntimeError("Scheduled run window incomplete")
         yield from data["workflow_runs"]
         if len(data["workflow_runs"]) < 100:
             return
+    raise RuntimeError("Scheduled run window exceeded pagination bound")
 
 
 def decision(runs, now):
@@ -78,6 +79,10 @@ def reconcile(now, apply=False):
         state, streak = decision(runs, now)
         latest = max(runs, key=lambda r: (r["created_at"], r["id"]), default={})
         rid = latest.get("id")
+        # Source errors can include 403/429. The onboarded worker must not be
+        # retried blindly until the existing logs identify a safe cause.
+        if file.name.startswith("onboarded-") and state == "retry":
+            state = "investigate"
         if path == WATCH:
             # A repair can be verified manually before the next scheduled check.
             checks = api("workflows/scraper-health-watchdog.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]
