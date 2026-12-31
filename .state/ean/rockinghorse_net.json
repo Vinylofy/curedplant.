@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "rockinghorse_net",
   "cursor": {
-    "page": 6,
-    "seed": 0
+    "page": 7,
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
