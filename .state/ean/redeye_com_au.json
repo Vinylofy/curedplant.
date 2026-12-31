@@ -2,8 +2,9 @@
   "version": 1,
   "shop": "redeye_com_au",
   "cursor": {
-    "page": 5,
-    "seed": 0
+    "page": 6,
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
