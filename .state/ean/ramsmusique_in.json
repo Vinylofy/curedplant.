@@ -2,8 +2,11 @@
   "version": 1,
   "shop": "ramsmusique_in",
   "cursor": {
-    "page": 6,
-    "seed": 0
+    "page": 7,
+    "seed": 0,
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2026-12-31"
   },
   "budget_limit": 250,
   "budget": {
