@@ -3,7 +3,8 @@
   "shop": "rarekindrecords_co_uk",
   "cursor": {
     "page": 4,
-    "seed": 0
+    "seed": 0,
+    "page_size": 250
   },
   "budget_limit": 250,
   "budget": {
