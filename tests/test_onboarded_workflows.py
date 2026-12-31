@@ -48,7 +48,7 @@ class OnboardedWorkflowsTests(unittest.TestCase):
         self.assertEqual(len(starts["ean"]), active)
         self.assertEqual(len(starts["price"]), active)
         for matrix in ("onboarded-ean.yml", "onboarded-shops.yml"):
-            self.assertNotIn("  schedule:", (ROOT / ".github/workflows" / matrix).read_text(encoding="utf-8"))
+            self.assertFalse((ROOT / ".github/workflows" / matrix).exists())
 
     def test_onboarded_workflows_and_artifacts_are_visible_to_monitoring(self):
         self.assertIsNotNone(TARGET.fullmatch("onboarded-ean-redcat_ca.yml"))
