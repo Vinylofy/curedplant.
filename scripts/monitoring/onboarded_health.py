@@ -8,7 +8,7 @@ from scripts.monitoring.emit_run_summary import compact_summary
 
 def build_record(shop, mode, limit, write, outcome, started_at, run_id):
     root = Path("output/onboarded")
-    filename = f"{shop}-ean-queue-summary.json" if mode == "ean" and write else f"{shop}-{mode}.json"
+    filename = f"{shop}-ean-queue-summary.json" if mode == "ean" else f"{shop}-{mode}.json"
     source = root / filename
     scope = "full" if mode == "price" and limit == "0" and write else "partial"
     record = compact_summary(source, function=mode, shop_id=shop, scraper_id=shop,
@@ -22,7 +22,7 @@ def build_record(shop, mode, limit, write, outcome, started_at, run_id):
         scan = summary.get("scan") or {}
         record["metrics"].update(unique_products=rows, accepted_products=rows,
                                  valid_price_observations=rows, unique_pages=scan.get("pages_scanned"))
-    if mode == "ean" and summary.get("outcome") == "daily_budget_exhausted":
+    if mode == "ean" and summary.get("outcome") in {"daily_budget_exhausted", "preview_no_source_requests"}:
         record["technical_status"] = "waiting"
         record["exit_code"] = None
     return record

@@ -27,6 +27,20 @@ class Queue:
 
 
 class OnboardedEanSafetyTests(unittest.TestCase):
+    def test_preview_reads_queue_without_source_or_progress_writes(self):
+        progress, queue = Progress(), Queue()
+        initial = copy.deepcopy(progress.state)
+        with tempfile.TemporaryDirectory() as output, \
+             patch("scripts.workers.onboarded_ean.Path") as path, \
+             patch("scripts.workers.onboarded_ean.load_shop", side_effect=AssertionError("no source access")):
+            from pathlib import Path
+            path.return_value = Path(output)
+            result = execute("demo", 3, write=False, progress=progress, queue=queue, today="2026-12-31")
+        self.assertEqual(result["selected"], 3)
+        self.assertEqual(result["attempted"], 0)
+        self.assertEqual(progress.state, initial)
+        self.assertEqual(queue.finished, [])
+
     def test_missing_variant_is_technical_failure_not_permanent_no_ean(self):
         source = object.__new__(OnboardedEanSource)
         source.source = type("Source", (), {"origin": "https://demo.com", "json": lambda *_: {"variants": []}})()

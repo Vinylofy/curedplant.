@@ -70,8 +70,10 @@ jobs:
             fi
             args+=(--write)
           fi
-          if [ "${{ inputs.mode }}" = "ean" ] && [ "${{ inputs.write }}" = "true" ]; then
-            python -u -m scripts.workers.onboarded_ean --shop "${{ inputs.shop }}" --limit "${{ inputs.limit }}" --write
+          if [ "${{ inputs.mode }}" = "ean" ]; then
+            ean_args=(--shop "${{ inputs.shop }}" --limit "${{ inputs.limit }}")
+            if [ "${{ inputs.write }}" = "true" ]; then ean_args+=(--write); fi
+            python -u -m scripts.workers.onboarded_ean "${ean_args[@]}"
           else
             python -u -m scripts.workers.onboarded_shop "${args[@]}"
           fi

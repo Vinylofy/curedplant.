@@ -7,6 +7,7 @@ again; only pending URLs consume the daily budget.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -134,7 +135,23 @@ class OnboardedEanSource:
 def execute(shop_key: str, limit: int = DAILY_LIMIT, *, write: bool = True,
             progress=None, queue=None, source_factory=OnboardedEanSource, today=None) -> dict:
     if not write:
-        raise ValueError("Onboarded EAN queue requires --write for durable progress")
+        # A preview must not visit product pages: without a persisted budget it
+        # could repeat known pages or exceed the shop's real daily limit.
+        progress, queue = progress or GitHubProgress(shop_key), queue or EanQueue()
+        state = copy.deepcopy(progress.load())
+        if int(state.get("budget_limit", 0)) < DAILY_LIMIT:
+            state["budget_limit"] = DAILY_LIMIT
+        state = validate_state(state, shop_key)
+        allocated = reserve(state, limit, today or day_key())
+        selected = queue.candidates(shop_key, allocated) if allocated else []
+        summary = {"shop": shop_key, "requested": limit, "selected": len(selected),
+                   "attempted": 0, "valid_eans": 0, "technical_errors": 0,
+                   "errors": [], "outcome": "preview_no_source_requests", "status": "waiting"}
+        path = Path("output/onboarded") / f"{shop_key}-ean-queue-summary.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+        return summary
     if not 1 <= limit <= DAILY_LIMIT:
         raise ValueError(f"onboarded EAN limit must be 1..{DAILY_LIMIT}")
     progress = progress or GitHubProgress(shop_key)
