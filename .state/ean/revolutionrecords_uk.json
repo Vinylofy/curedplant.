@@ -2,9 +2,11 @@
   "version": 1,
   "shop": "revolutionrecords_uk",
   "cursor": {
-    "page": 21,
+    "page": 22,
     "seed": 0,
-    "page_size": 250
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2027-01-01"
   },
   "budget_limit": 250,
   "budget": {
