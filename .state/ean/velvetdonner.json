@@ -2,11 +2,9 @@
   "version": 1,
   "shop": "velvetdonner",
   "cursor": {
-    "page": 1,
+    "page": 2,
     "seed": 0,
-    "exhausted": true,
-    "signature": "d037de9f85aeec925b599c8a47106a525b33f152f00a35b6fac2522fa5031277",
-    "exhausted_on": "2026-12-25"
+    "signature": "c2963e94edfa2391c3802b4036b857554920a705bed03ad90e95a20e24f541a0"
   },
   "budget": {
     "date": "2027-01-01",
