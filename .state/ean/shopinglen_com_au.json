@@ -2,9 +2,11 @@
   "version": 1,
   "shop": "shopinglen_com_au",
   "cursor": {
-    "page": 33,
+    "page": 34,
     "seed": 0,
-    "page_size": 250
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2027-01-01"
   },
   "budget_limit": 250,
   "budget": {
