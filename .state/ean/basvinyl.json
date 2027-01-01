@@ -9,8 +9,8 @@
     "exhausted_on": "2026-12-31"
   },
   "budget": {
-    "date": "2026-12-31",
-    "reserved": 26
+    "date": "2027-01-01",
+    "reserved": 500
   },
   "last_result": {
     "day": "2026-12-31",
