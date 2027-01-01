@@ -381,6 +381,78 @@
       "currency": "JPY",
       "catalog_route": "https://sixthgarden.com/collections/all/products.json?limit=20&page=1",
       "source_run": "52694412938"
+    },
+    {
+      "key": "sosrecords_co_uk",
+      "name": "Sosrecords",
+      "domain": "sosrecords.co.uk",
+      "country": "BE",
+      "currency": "GBP",
+      "catalog_route": "https://sosrecords.co.uk/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "sound_merch_com_au",
+      "name": "Sound Merch",
+      "domain": "sound-merch.com.au",
+      "country": "BE",
+      "currency": "AUD",
+      "catalog_route": "https://sound-merch.com.au/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "soundslikevinyl_com",
+      "name": "Soundslikevinyl",
+      "domain": "soundslikevinyl.com",
+      "country": "BE",
+      "currency": "USD",
+      "catalog_route": "https://soundslikevinyl.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "spectrumcityshop_com",
+      "name": "Spectrumcityshop",
+      "domain": "spectrumcityshop.com",
+      "country": "BE",
+      "currency": "EUR",
+      "catalog_route": "https://spectrumcityshop.com/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "spindizzyrecords_com",
+      "name": "Spindizzyrecords",
+      "domain": "spindizzyrecords.com",
+      "country": "BE",
+      "currency": "EUR",
+      "catalog_route": "https://spindizzyrecords.com/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "spotrecords_ch",
+      "name": "Spotrecords.Ch",
+      "domain": "spotrecords.ch",
+      "country": "BE",
+      "currency": "CHF",
+      "catalog_route": "https://spotrecords.ch/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "steamboat_ie",
+      "name": "Steamboat.Ie",
+      "domain": "steamboat.ie",
+      "country": "BE",
+      "currency": "EUR",
+      "catalog_route": "https://steamboat.ie/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
+    },
+    {
+      "key": "store_consouling_be",
+      "name": "Store.Consouling.Be",
+      "domain": "store.consouling.be",
+      "country": "BE",
+      "currency": "EUR",
+      "catalog_route": "https://store.consouling.be/collections/all/products.json?limit=20&page=1",
+      "source_run": "52915645982"
     }
   ]
 }
