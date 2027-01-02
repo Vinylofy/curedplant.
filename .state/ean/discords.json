@@ -7,8 +7,8 @@
     "signature": "21fecb88c3eba268e5131e8b3a25f071159d5259ae36505547af13bceef70d1c"
   },
   "budget": {
-    "date": "2027-01-01",
-    "reserved": 40
+    "date": "2027-01-02",
+    "reserved": 20000
   },
   "last_result": {
     "day": "2027-01-01",
