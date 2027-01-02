@@ -2,9 +2,10 @@
   "version": 1,
   "shop": "dgmoutlet",
   "cursor": {
-    "page": 30,
+    "page": 1,
     "seed": 0,
-    "signature": "029212b25d17dfe07e7108eea8056e6a564c80b93609acab900767c38e64fade"
+    "exhausted": true,
+    "exhausted_on": "2027-01-02"
   },
   "budget": {
     "date": "2027-01-02",
