@@ -2,9 +2,11 @@
   "version": 1,
   "shop": "reallygood_jp",
   "cursor": {
-    "page": 24,
+    "page": 25,
     "seed": 0,
-    "page_size": 250
+    "exhausted": true,
+    "page_size": 250,
+    "exhausted_on": "2027-01-02"
   },
   "budget_limit": 250,
   "budget": {
